@@ -892,8 +892,6 @@ function navItem(label,count,icon,active,onclick,color){
 function renderSide(){
   var st=stats(),c=st.c,box=$("side");box.textContent="";
   box.appendChild(h("div",{class:"side-head"},[h("span",{text:"Bộ lọc nhanh"}),ico("filter",16)]));
-  if(S.canWrite)box.appendChild(h("button",{type:"button",class:"btn wide",onclick:function(){openDlg("add")}},[ico("plus",16),"Thêm thiết bị"]));
-  if(S.canWrite)box.appendChild(h("button",{type:"button",class:"btn wide",onclick:openImport},[ico("upload",16),"Nhập từ Excel"]));
   var onList=S.view==="list";
   var nav=h("div",{class:"nav"});
   [["all","Tất cả thiết bị","list",c.all,null],["overdue","Quá hạn","alert",c.overdue,"var(--crit)"],["soon","Sắp đến hạn","clock",c.soon,"var(--warn-mark)"],["ok","Còn hạn","check",c.ok,"var(--ok-mark)"],["fail","Không đạt","ban",c.fail,"var(--crit)"]].forEach(function(d){
@@ -1205,7 +1203,7 @@ function renderRail(){
   warnSel.value=String(S.warn);
   warnSel.addEventListener("change",function(){S.warn=parseInt(this.value,10)||30;try{localStorage.setItem(LS_WARN,String(S.warn))}catch(e){}render()});
   var acts=[];
-  if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm"]));
+  if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm TB"]));
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:openImport},[ico("upload",14),"Nhập Excel"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openNotice},[ico("doc",14),"Tạo thông báo thử nghiệm"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:exportExcel},[ico("download",14),"Xuất Excel"]));
