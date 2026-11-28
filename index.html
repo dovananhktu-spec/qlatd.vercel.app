@@ -894,7 +894,6 @@ function renderSide(){
   box.appendChild(h("div",{class:"side-head"},[h("span",{text:"Bộ lọc nhanh"}),ico("filter",16)]));
   if(S.canWrite)box.appendChild(h("button",{type:"button",class:"btn wide",onclick:function(){openDlg("add")}},[ico("plus",16),"Thêm thiết bị"]));
   if(S.canWrite)box.appendChild(h("button",{type:"button",class:"btn wide",onclick:openImport},[ico("upload",16),"Nhập từ Excel"]));
-  if(S.items.length)box.appendChild(h("button",{type:"button",class:"btn wide",onclick:openNotice},[ico("doc",16),"Thông báo thử nghiệm"]));
   var onList=S.view==="list";
   var nav=h("div",{class:"nav"});
   [["all","Tất cả thiết bị","list",c.all,null],["overdue","Quá hạn","alert",c.overdue,"var(--crit)"],["soon","Sắp đến hạn","clock",c.soon,"var(--warn-mark)"],["ok","Còn hạn","check",c.ok,"var(--ok-mark)"],["fail","Không đạt","ban",c.fail,"var(--crit)"]].forEach(function(d){
@@ -1208,7 +1207,7 @@ function renderRail(){
   var acts=[];
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm"]));
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:openImport},[ico("upload",14),"Nhập Excel"]));
-  if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openNotice},[ico("doc",14),"Tạo thông báo"]));
+  if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openNotice},[ico("doc",14),"Tạo thông báo thử nghiệm"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:exportExcel},[ico("download",14),"Xuất Excel"]));
   var body=[
     h("div",{class:"avatar"},[ico("bolt",30)]),
