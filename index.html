@@ -1208,7 +1208,7 @@ function renderRail(){
   var acts=[];
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm"]));
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:openImport},[ico("upload",14),"Nhập Excel"]));
-  if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openNotice},[ico("doc",14),"Thông báo"]));
+  if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openNotice},[ico("doc",14),"Tạo thông báo"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:exportExcel},[ico("download",14),"Xuất Excel"]));
   var body=[
     h("div",{class:"avatar"},[ico("bolt",30)]),
@@ -1238,10 +1238,6 @@ function renderRail(){
       ])
     ]));
   });
-  if(up.length){
-    var first=up[0],fp=PLANTS[S.plant]?S.plant:first.it.plant,fd=first.i.next>todayISO()?first.i.next:todayISO();
-    upKids.push(h("button",{type:"button",class:"btn sm",id:"upNotice",onclick:function(){openNotice({plant:fp,date:fd})}},[ico("doc",14),"Tạo thông báo"]));
-  }
   box.appendChild(h("section",{class:"card rcard"},upKids));
 
   var dueWeek=rows().filter(function(r){return r.i.next&&r.i.days>=0&&r.i.days<=7}).length;
