@@ -845,7 +845,7 @@ function writeErrText(ex){
   var c=ex&&ex.code;
   if(c==="read_only")return "Mã của bạn chỉ có quyền xem, không sửa được sổ.";
   if(c==="bad_delete_code")return "Mật khẩu xóa không đúng.";
-  if(c==="unauthorized")return "Mã truy cập không đúng hoặc đã đổi. Bấm “Đổi mã” để nhập lại.";
+  if(c==="unauthorized")return "Mã truy cập không đúng hoặc đã đổi. Hãy nhập lại mã.";
   if(c==="network")return "Không kết nối được Google Sheets. Kiểm tra mạng rồi thử lại.";
   if(c==="busy")return "Google Sheets đang bận. Thử lại sau ít giây.";
   if(c==="cors")return "Google không cho trang đọc kết quả. Kiểm tra bản triển khai đã để “Ai có quyền truy cập: Bất kỳ ai” chưa.";
@@ -1205,7 +1205,6 @@ function renderRail(){
     h("h2",{class:"pname",text:S.plant==="all"?"Dụng cụ an toàn điện":plantLabel(S.plant)}),
     h("div",{class:"handle"},["Ủng, găng, sào, thảm cách điện",h("span",{class:"chip"+((S.mode==="db"||S.mode==="sheet")?" live":"")},[h("span",{class:"dot"}),live])])
   ];
-  if(S.mode==="sheet")acts.push(h("button",{type:"button",class:"btn sm",onclick:function(){openGate("")}},["Đổi mã"]));
   if(acts.length)body.push(h("div",{class:"r-actions"},acts));
   body.push(h("div",{class:"tiles"},[
     h("div",{class:"tile"},[h("div",{class:"k",text:"Hôm nay"}),h("div",{class:"v",text:fmt(today)}),h("div",{class:"k",text:WEEKDAYS[new Date().getDay()]})]),
