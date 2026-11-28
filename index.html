@@ -403,7 +403,7 @@ dialog::backdrop{background:rgba(8,14,22,.55)}
   <div class="imp-main">
     <ol class="imp-steps">
       <li>Tải <button type="button" class="linkbtn" id="impTpl">file Excel mẫu</button>, điền mỗi thiết bị một dòng (hoặc dùng file bạn đã xuất ra từ trang này).</li>
-      <li>Cột bắt buộc: <b>Loại thiết bị</b>, <b>Số hiệu</b>, <b>Ngày thử nghiệm</b> (dạng 31/12/2026). Cột nào không có trong file thì sổ giữ nguyên.</li>
+      <li>Cột bắt buộc: <b>Loại thiết bị</b>, <b>Số hiệu</b>, <b>Ngày thử nghiệm</b> (dạng 31/12/2026). Cột <b>Mã hiệu</b> tùy chọn, nhập vào sẽ hiện ở cột Mã hiệu của danh sách. Cột nào không có trong file thì sổ giữ nguyên.</li>
       <li>Chọn file bên dưới. Thiết bị đã có trong sổ (cùng nhà máy, loại, số hiệu) sẽ được <b>cập nhật đúng theo file</b>: ô nào bạn sửa hoặc để trống thì sổ đổi theo, và trang báo rõ từng thay đổi trước khi lưu. Ngày thử mới hơn thì lần thử cũ được lưu vào lịch sử.</li>
     </ol>
     <label for="impPlant" class="imp-f"><span>Nhà máy dùng khi file không ghi nhà máy</span>
@@ -1120,7 +1120,7 @@ function renderListBody(box){
       h("button",{type:"button",class:"btn",onclick:function(){S.status="all";S.type="all";S.q="";render()}},["Bỏ bộ lọc"])]));
     return;
   }
-  var heads=["Loại","Số hiệu","Điện áp","Vị trí đặt","Ngày thử","Hạn thử tiếp","Trạng thái",""];
+  var heads=["Loại","Số hiệu","Mã hiệu","Điện áp","Vị trí đặt","Ngày thử","Hạn thử tiếp","Trạng thái",""];
   if(S.plant==="all")heads.unshift("Nhà máy");
   var thead=h("thead",{},[h("tr",{},heads.map(function(t){return h("th",{text:t,scope:"col"})}))]);
   var tbody=h("tbody");
@@ -1135,7 +1135,8 @@ function renderListBody(box){
       :(r.i.bad?["—"]:[fmt(r.i.next),h("span",{class:"sub",text:rel(r.i.days)})]);
     var cells=[
       cell("Loại",[h("span",{class:"tname"},[h("i",{style:"--c:"+typeColor(it.type)}),typeLabel(it.type)])]),
-      cell("Số hiệu",[h("span",{class:"serial",text:it.serial||"—"}),it.model?h("span",{class:"sub",text:it.model}):null,it.sample?h("span",{class:"tag",text:"Mẫu"}):null]),
+      cell("Số hiệu",[h("span",{class:"serial",text:it.serial||"—"}),it.sample?h("span",{class:"tag",text:"Mẫu"}):null]),
+      cell("Mã hiệu",[it.model||"—"]),
       cell("Điện áp",[it.voltage||"—"],"num"),
       cell("Vị trí đặt",[it.location||"—"]),
       cell("Ngày thử",[fmt(it.testDate)],"num"),
