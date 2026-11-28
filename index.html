@@ -1072,7 +1072,7 @@ function viewOverview(){
   v.appendChild(h("div",{class:"kpis"},[
     kpi("Tổng thiết bị",c.all,"shield",byPlant||plantLabel(S.plant),"flat","Số thiết bị đang có trong sổ","total"),
     kpi("Cần thử nghiệm",need,"calendar",c.overdue?c.overdue+" quá hạn · "+c.soon+" sắp đến hạn":(c.soon?c.soon+" sắp đến hạn":"Không có việc tồn đọng"),c.overdue?"bad":(c.soon?"warn":"up"),"Thiết bị quá hạn hoặc đến hạn trong "+S.warn+" ngày tới",c.overdue?"bad":(c.soon?"warn":"ok")),
-    kpi("Còn hạn",valid,"check",pct==null?"Chưa có dữ liệu":pct+"% tổng số",pct===100?"up":"flat","Thiết bị đạt và còn hạn thử, chưa đến mốc nhắc "+S.warn+" ngày","ok")
+    kpi("Còn hạn",valid,"check",c.all?valid+"/"+c.all+" thiết bị":"Chưa có dữ liệu",pct===100?"up":"flat","Thiết bị đạt và còn hạn thử, chưa đến mốc nhắc "+S.warn+" ngày","ok")
   ]));
   if(!S.loaded){v.appendChild(h("p",{class:"a-sub",text:"Đang tải danh sách…"}));return v}
   if(!c.all){v.appendChild(emptyState());return v}
