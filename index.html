@@ -21,6 +21,7 @@
   --fg:#12161D;
   --muted:#667085;
   --line:#E4E7EC;
+  --p1:#0E7C86;--p2:#7C4DA8;
   --accent:#2A78D6;
   --accent-fg:#FFFFFF;
   --accent-soft:#E8F1FC;
@@ -53,7 +54,7 @@
     --t-boot:#9085E9;--t-glove:#D95926;--t-pole:#199E70;--t-mat:#C98500;--t-pen:#D55181;
     --crit:#E66767;--warn-mark:#C98500;--ok-mark:#199E70;
     --bad:#FF8A80;--bad-bg:#3A1C1A;--warn:#F2C24B;--warn-bg:#352A0E;--warn-line:#C99A1D;--ok:#6FD39A;--ok-bg:#13301F;
-    --hatch:rgba(255,255,255,.09);--dot:rgba(255,255,255,.18);
+    --p1:#4FC3CC;--p2:#B794E0;--hatch:rgba(255,255,255,.09);--dot:rgba(255,255,255,.18);
     --g1:#4A2A37;--g2:#25355E;--g3:#4C3F1D;
     color-scheme:dark;
   }
@@ -64,7 +65,7 @@
   --t-boot:#9085E9;--t-glove:#D95926;--t-pole:#199E70;--t-mat:#C98500;--t-pen:#D55181;
   --crit:#E66767;--warn-mark:#C98500;--ok-mark:#199E70;
   --bad:#FF8A80;--bad-bg:#3A1C1A;--warn:#F2C24B;--warn-bg:#352A0E;--warn-line:#C99A1D;--ok:#6FD39A;--ok-bg:#13301F;
-  --hatch:rgba(255,255,255,.09);--dot:rgba(255,255,255,.18);
+  --p1:#4FC3CC;--p2:#B794E0;--hatch:rgba(255,255,255,.09);--dot:rgba(255,255,255,.18);
   --g1:#4A2A37;--g2:#25355E;--g3:#4C3F1D;
   color-scheme:dark;
 }
@@ -144,6 +145,11 @@ svg{flex:none}
 .kpi-val{font-size:36px;line-height:1.15;font-weight:600;margin-top:8px;font-variant-numeric:tabular-nums}
 .kpi-delta{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;margin-top:4px;color:var(--muted)}
 .kpi-delta.up{color:var(--ok)}
+.k-total .kpi-top .l,.k-total .kpi-delta{color:var(--accent);font-weight:600}
+.k-ok .kpi-top .l,.k-ok .kpi-delta{color:var(--ok);font-weight:600}
+.k-warn .kpi-top .l,.k-warn .kpi-delta{color:var(--warn);font-weight:600}
+.k-bad .kpi-top .l,.k-bad .kpi-delta{color:var(--bad);font-weight:600}
+.k-total .kpi-val{color:var(--accent)}.k-ok .kpi-val{color:var(--ok)}.k-warn .kpi-val{color:var(--warn)}.k-bad .kpi-val{color:var(--bad)}
 .kpi-delta.bad{color:var(--bad)}
 .kpi-delta.warn{color:var(--warn)}
 
@@ -187,6 +193,9 @@ svg{flex:none}
 .pbtn{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:500}
 .pbtn:hover{background:var(--surface-2)}
 .pbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.pbtn.p-ialy{--pc:var(--p1);color:var(--pc);border-color:var(--pc)}
+.pbtn.p-ialymr{--pc:var(--p2);color:var(--pc);border-color:var(--pc)}
+.pbtn.p-ialy[aria-pressed="true"],.pbtn.p-ialymr[aria-pressed="true"]{background:var(--pc);border-color:var(--pc);color:var(--accent-fg,#fff)}
 .pbtn .pc{font-variant-numeric:tabular-nums;opacity:.8;font-size:12.5px}
 .pbtn .pbad{background:var(--bad-bg);color:var(--bad);border-radius:999px;padding:0 8px;font-size:12px;font-weight:600}
 .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
@@ -658,7 +667,7 @@ function plantBar(){
   });
   var defs=[["all","Tất cả nhà máy"]].concat(PLANT_KEYS.map(function(k){return [k,PLANTS[k].label]}));
   return h("div",{class:"plantbar",role:"group","aria-label":"Chọn nhà máy"},defs.map(function(d){
-    return h("button",{type:"button",class:"pbtn","aria-pressed":S.plant===d[0]?"true":"false",onclick:function(){setPlant(d[0])}},[
+    return h("button",{type:"button",class:"pbtn"+(PLANTS[d[0]]?" p-"+d[0]:""),"aria-pressed":S.plant===d[0]?"true":"false",onclick:function(){setPlant(d[0])}},[
       h("span",{class:"pn",text:d[1]}),
       h("span",{class:"pc",text:String(counts[d[0]])}),
       bad[d[0]]?h("span",{class:"pbad",text:bad[d[0]]+" cần xử lý"}):null
@@ -935,9 +944,9 @@ function renderMain(){
 }
 
 /* Tổng quan */
-function kpi(label,value,icon,delta,tone,tip){
+function kpi(label,value,icon,delta,tone,tip,hue){
   var dIc=tone==="up"?"upright":(tone==="flat"?null:"alert");
-  return h("div",{class:"kpi"},[
+  return h("div",{class:"kpi"+(hue?" k-"+hue:"")},[
     h("div",{class:"kpi-top"},[h("span",{class:"l"},[label,h("span",{title:tip,"aria-label":tip},[ico("info",14)])]),h("span",{class:"kpi-ic"},[ico(icon,16)])]),
     h("div",{class:"kpi-val",text:String(value)}),
     h("div",{class:"kpi-delta "+tone},[dIc?ico(dIc,14):null,delta])
@@ -1064,9 +1073,9 @@ function viewOverview(){
   var byPlant=S.plant==="all"?PLANT_KEYS.map(function(k){return plantShort(k)+" "+S.items.filter(function(i){return i.plant===k}).length}).join(" · "):"";
   v.appendChild(h("h2",{class:"sec",text:"Tổng quan"}));
   v.appendChild(h("div",{class:"kpis"},[
-    kpi("Tổng thiết bị",c.all,"shield",byPlant||plantLabel(S.plant),"flat","Số thiết bị đang có trong sổ"),
-    kpi("Cần thử nghiệm",need,"calendar",c.overdue?c.overdue+" quá hạn · "+c.soon+" sắp đến hạn":(c.soon?c.soon+" sắp đến hạn":"Không có việc tồn đọng"),c.overdue?"bad":(c.soon?"warn":"up"),"Thiết bị quá hạn hoặc đến hạn trong "+S.warn+" ngày tới"),
-    kpi("Còn hạn",valid,"check",pct==null?"Chưa có dữ liệu":pct+"% tổng số",pct===100?"up":"flat","Thiết bị đạt và còn hạn thử, chưa đến mốc nhắc "+S.warn+" ngày")
+    kpi("Tổng thiết bị",c.all,"shield",byPlant||plantLabel(S.plant),"flat","Số thiết bị đang có trong sổ","total"),
+    kpi("Cần thử nghiệm",need,"calendar",c.overdue?c.overdue+" quá hạn · "+c.soon+" sắp đến hạn":(c.soon?c.soon+" sắp đến hạn":"Không có việc tồn đọng"),c.overdue?"bad":(c.soon?"warn":"up"),"Thiết bị quá hạn hoặc đến hạn trong "+S.warn+" ngày tới",c.overdue?"bad":(c.soon?"warn":"ok")),
+    kpi("Còn hạn",valid,"check",pct==null?"Chưa có dữ liệu":pct+"% tổng số",pct===100?"up":"flat","Thiết bị đạt và còn hạn thử, chưa đến mốc nhắc "+S.warn+" ngày","ok")
   ]));
   if(!S.loaded){v.appendChild(h("p",{class:"a-sub",text:"Đang tải danh sách…"}));return v}
   if(!c.all){v.appendChild(emptyState());return v}
