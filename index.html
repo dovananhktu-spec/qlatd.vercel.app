@@ -1222,7 +1222,7 @@ function renderRail(){
   box.appendChild(h("section",{class:"card prof"},[h("div",{class:"banner"}),h("div",{class:"prof-body"},body)]));
 
   var up=rows().filter(function(r){return r.i.next}).sort(function(a,b){return a.i.next<b.i.next?-1:(a.i.next>b.i.next?1:0)}).slice(0,3);
-  var upKids=[h("h3",{text:"Sắp tới"})];
+  var upKids=[h("h3",{text:"Cần xử lý"})];
   if(!up.length)upKids.push(h("p",{class:"up-s",text:"Chưa có lịch thử nào."}));
   up.forEach(function(r){
     var col=r.i.status==="overdue"?"var(--crit)":(r.i.status==="soon"?"var(--warn-mark)":"var(--accent)");
