@@ -298,6 +298,7 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 .pbar i{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--fg);transform:translate(-50%,-50%)}
 .rcard{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .rcard h3{font-size:14.5px;font-weight:600}
+.up-list{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto}
 .up-row{display:flex;align-items:center;gap:12px}
 .up-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);color:var(--c)}
 .up-t{font-weight:500;min-width:0;overflow-wrap:anywhere}
@@ -1221,20 +1222,24 @@ function renderRail(){
   body.push(h("div",{class:"prog"},[h("div",{class:"prog-top"},[h("span",{text:"Tỷ lệ còn hạn"}),h("b",{text:pct==null?"—":pct+"%"})]),pb]));
   box.appendChild(h("section",{class:"card prof"},[h("div",{class:"banner"}),h("div",{class:"prof-body"},body)]));
 
-  var up=rows().filter(function(r){return r.i.next}).sort(function(a,b){return a.i.next<b.i.next?-1:(a.i.next>b.i.next?1:0)}).slice(0,3);
+  var up=rows().filter(function(r){return r.i.next&&(r.i.status==="overdue"||r.i.status==="soon")}).sort(function(a,b){return a.i.next<b.i.next?-1:(a.i.next>b.i.next?1:0)});
   var upKids=[h("h3",{text:"Cần xử lý"})];
-  if(!up.length)upKids.push(h("p",{class:"up-s",text:"Chưa có lịch thử nào."}));
-  up.forEach(function(r){
-    var col=r.i.status==="overdue"?"var(--crit)":(r.i.status==="soon"?"var(--warn-mark)":"var(--accent)");
-    var icn=r.i.status==="overdue"?"alert":(r.i.status==="soon"?"clock":"calendar");
-    upKids.push(h("div",{class:"up-row"},[
-      h("span",{class:"up-ic",style:"--c:"+col},[ico(icn,18)]),
-      h("div",{style:"min-width:0"},[
-        h("div",{class:"up-t"},[TYPES[r.it.type]?TYPES[r.it.type].short:"TB"," · ",h("span",{class:"serial",text:r.it.serial||"—"}),(S.plant==="all"&&PLANTS[r.it.plant])?" · "+PLANTS[r.it.plant].short:""]),
-        h("div",{class:"up-s",text:WEEKDAYS[wkOf(r.i.next)]+", "+fmt(r.i.next)+" · "+rel(r.i.days)})
-      ])
-    ]));
-  });
+  if(!up.length){
+    upKids.push(h("p",{class:"up-s",text:"Không có thiết bị quá hạn hoặc sắp đến hạn."}));
+  }else{
+    var upRows=up.map(function(r){
+      var col=r.i.status==="overdue"?"var(--crit)":(r.i.status==="soon"?"var(--warn-mark)":"var(--accent)");
+      var icn=r.i.status==="overdue"?"alert":(r.i.status==="soon"?"clock":"calendar");
+      return h("div",{class:"up-row"},[
+        h("span",{class:"up-ic",style:"--c:"+col},[ico(icn,18)]),
+        h("div",{style:"min-width:0"},[
+          h("div",{class:"up-t"},[TYPES[r.it.type]?TYPES[r.it.type].short:"TB"," · ",h("span",{class:"serial",text:r.it.serial||"—"})].concat((S.plant==="all"&&PLANTS[r.it.plant])?[" · ",h("span",{style:"white-space:nowrap",text:PLANTS[r.it.plant].short})]:[])),
+          h("div",{class:"up-s",text:WEEKDAYS[wkOf(r.i.next)]+", "+fmt(r.i.next)+" · "+rel(r.i.days)})
+        ])
+      ]);
+    });
+    upKids.push(h("div",{class:"up-list"},upRows));
+  }
   box.appendChild(h("section",{class:"card rcard"},upKids));
 
   var dueWeek=rows().filter(function(r){return r.i.next&&r.i.days>=0&&r.i.days<=7}).length;
