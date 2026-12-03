@@ -241,9 +241,10 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 .seg button:hover{background:var(--surface-2)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg)}
 .tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
-.tbl{width:100%;border-collapse:collapse;min-width:860px}
-.tbl th{text-align:left;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
-.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{text-align:left;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 8px;border-bottom:1px solid var(--line);background:var(--surface-2);overflow-wrap:break-word}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px;overflow-wrap:break-word}
+.tbl td.num{white-space:normal}
 .tbl tbody tr:last-child td{border-bottom:0}
 .tbl td:first-child{box-shadow:inset 4px 0 0 var(--stripe,transparent)}
 .tbl tr.r-fail,.tbl tr.r-overdue{--stripe:var(--crit)}
@@ -1119,7 +1120,9 @@ function renderListBody(box){
     return;
   }
   var heads=["Loại","Số hiệu","Mã hiệu","Điện áp","Vị trí đặt","Ngày thử","Hạn thử tiếp","Trạng thái",""];
-  if(S.plant==="all")heads.unshift("Nhà máy");
+  var colW=[9,10,8,6,14,10,11,13,19];
+  if(S.plant==="all"){heads.unshift("Nhà máy");colW=[8,8,9,7,6,12,9,10,12,19]}
+  var colgroup=h("colgroup",{},colW.map(function(w){return h("col",{style:"width:"+w+"%"})}));
   var thead=h("thead",{},[h("tr",{},heads.map(function(t){return h("th",{text:t,scope:"col"})}))]);
   var tbody=h("tbody");
   list.forEach(function(r){
@@ -1145,7 +1148,7 @@ function renderListBody(box){
     if(S.plant==="all")cells.unshift(cell("Nhà máy",[plantShort(it.plant)]));
     tbody.appendChild(h("tr",{class:"r-"+r.i.status},cells));
   });
-  box.appendChild(h("div",{class:"tbl-wrap"},[h("table",{class:"tbl"},[thead,tbody])]));
+  box.appendChild(h("div",{class:"tbl-wrap"},[h("table",{class:"tbl"},[colgroup,thead,tbody])]));
 }
 
 /* Lịch thử */
@@ -1211,7 +1214,7 @@ function renderRail(){
   var body=[
     h("div",{class:"avatar"},[ico("bolt",30)]),
     h("h2",{class:"pname",text:S.plant==="all"?"Dụng cụ an toàn điện":plantLabel(S.plant)}),
-    h("div",{class:"handle"},["Ủng, găng, sào, thảm cách điện",h("span",{class:"chip"+((S.mode==="db"||S.mode==="sheet")?" live":"")},[h("span",{class:"dot"}),live])])
+    h("div",{class:"handle"},["Ủng, găng, bút, sào, thảm cách điện",h("span",{class:"chip"+((S.mode==="db"||S.mode==="sheet")?" live":"")},[h("span",{class:"dot"}),live])])
   ];
   if(acts.length)body.push(h("div",{class:"r-actions"},acts));
   body.push(h("div",{class:"tiles"},[
