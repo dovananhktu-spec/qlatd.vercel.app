@@ -376,6 +376,14 @@ input,select,textarea{background:#FFFFFF}
 .dash-sub{color:var(--muted);font-size:13px;margin-top:4px;max-width:70ch}
 .crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:2px}
 .crumb .link{padding:2px 0}
+.warn-i{display:inline-flex;align-items:center;gap:4px;cursor:help}
+.warn-i svg{color:var(--accent)}
+.dash-acts-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.warn-hint{display:flex;align-items:flex-start;gap:6px;font-size:12.5px;color:var(--muted);max-width:760px;text-align:left;margin:0;padding:6px 10px;border-radius:8px;background:var(--accent-soft)}
+.warn-hint svg{flex:none;margin-top:2px;color:var(--accent)}
+.warn-hint b{color:var(--fg)}
+.warn-hint .wh-soon{color:#DC2626}
+.warn-hint .wh-ok{color:var(--ok)}
 .dash-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .dash-acts select{width:auto;min-height:30px;padding:2px 8px;font-size:13px}
 .dash-acts label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
@@ -1219,6 +1227,7 @@ function countStatus(list){var c={all:list.length,ok:0,soon:0,overdue:0,fail:0};
 function warnSelect(){
   var sel=h("select",{"aria-label":"Nhắc trước bao nhiêu ngày"},[15,30,45,60].map(function(n){return h("option",{value:String(n),text:n+" ngày"})}));
   sel.value=String(S.warn);
+  sel.setAttribute("data-tip","Thiết bị còn ≤ "+S.warn+" ngày tới hạn thử được tính là Sắp đến hạn; còn trên "+S.warn+" ngày là Còn hạn.");
   sel.addEventListener("change",function(){S.warn=parseInt(this.value,10)||30;try{localStorage.setItem(LS_WARN,String(S.warn))}catch(e){}render()});
   return sel;
 }
@@ -1248,7 +1257,8 @@ function dashTop(){
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:openImport},[ico("upload",14),"Nhập Excel"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openBatchPicker,title:"Chọn đợt thử nghiệm của từng nhà máy"},[ico("doc",14),"Tạo thông báo thử nghiệm"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:exportExcel},[ico("download",14),"Xuất Excel"]));
-  acts.push(h("label",{},["Nhắc trước",warnSelect()]));
+  var wtip="Thiết bị còn ≤ "+S.warn+" ngày tới hạn thử được tính là Sắp đến hạn; còn trên "+S.warn+" ngày là Còn hạn. Đổi số ngày để nhắc sớm hoặc muộn hơn.";
+  acts.push(h("label",{class:"warn-lb","data-tip":wtip},[h("span",{class:"warn-i"},["Nhắc trước",ico("info",14)]),warnSelect()]));
   return h("div",{class:"dash-top"},[left,h("div",{class:"dash-acts"},acts)]);
 }
 function statusSegs(c,onclick){return ST_ORDER.map(function(st){return {label:STATUS_LABEL[st],n:c[st],color:ST_COLOR[st],onclick:onclick?function(){onclick(st)}:null}})}
