@@ -1036,6 +1036,10 @@ function renderSide(){
     tn.appendChild(navItem(TYPES[k].label,c.type[k],TYPES[k].icon,onList&&S.type===k,function(){S.type=k;S.status="all";setView("list")},TYPES[k].color));
   });
   box.appendChild(tn);
+  box.appendChild(h("div",{class:"side-sec",text:"Chu kỳ thử mặc định"}));
+  [["Ủng, găng, bút","6 tháng"],["Sào","12 tháng"],["Thảm","24 tháng"]].forEach(function(d){
+    box.appendChild(h("div",{class:"side-note"},[h("span",{text:d[0]}),h("b",{text:d[1]})]));
+  });
   if(S.canWrite&&S.items.some(function(i){return i.sample===true}))
     box.appendChild(h("div",{style:"padding-top:12px"},[h("button",{type:"button",class:"btn sm wide",onclick:clearSamples},["Xóa dữ liệu mẫu"])]));
 }
