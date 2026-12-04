@@ -337,6 +337,11 @@ dialog::backdrop{background:rgba(8,14,22,.55)}
 .tb-tbl .tb-late{color:var(--bad);font-weight:600}
 .tb-tpl{color:var(--accent)!important;margin-bottom:4px!important}
 .tb-note{margin:0;color:var(--muted);font-size:13px}
+.dash-title-row{display:flex;align-items:center;gap:12px}
+.home-btn{flex:none;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#FB923C,#F97316 55%,#EA580C);box-shadow:0 6px 16px rgba(249,115,22,.38);transition:transform .15s,box-shadow .15s}
+.home-btn:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(249,115,22,.48)}
+.home-btn:focus-visible{outline:3px solid #7C3AED;outline-offset:3px}
+.home-btn svg{stroke-width:2.2}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:500;z-index:70;max-width:calc(100vw - 32px)}
 
 
@@ -785,6 +790,7 @@ function h(tag,props,kids){
 var NS="http://www.w3.org/2000/svg";
 var ICONS={
   plus:"M12 5v14M5 12h14",
+  home:"M4 11.5L12 4l8 7.5M6.5 9.5V20h4v-5.5h3V20h4V9.5",
   doc:"M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
   grid:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
   list:"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
@@ -1263,7 +1269,7 @@ function dashTop(){
   var left=h("div",{},[
     all?null:h("nav",{class:"crumb","aria-label":"Đường dẫn"},[
       h("button",{type:"button",class:"link",onclick:function(){openPlant("all")}},["Dashboard chung"]),h("span",{text:"›"}),h("span",{text:plantLabel(S.plant)})]),
-    h("h2",{class:"dash-title",text:all?"Dashboard chung":"Dashboard "+plantLabel(S.plant)}),
+    h("div",{class:"dash-title-row"},[h("button",{type:"button",class:"home-btn","aria-label":"Về Dashboard chung","data-tip":"Về Dashboard chung",onclick:goHome},[ico("home",22)]),h("h2",{class:"dash-title",text:all?"Dashboard chung":"Dashboard "+plantLabel(S.plant)})]),
     h("p",{class:"dash-sub",text:all
       ?"Tất cả dụng cụ an toàn điện của Nhà máy Ialy và Nhà máy Ialy mở rộng. Bấm vào ô nhà máy để mở dashboard riêng."
       :"Thiết bị của "+plantLabel(S.plant)+". Bấm vào số liệu để xem danh sách chi tiết."})
@@ -2592,6 +2598,13 @@ function render(){
 }
 
 /* ---------- Khởi động ---------- */
+function goHome(){
+  S.plant="all";S.status="all";S.type="all";S.q="";
+  try{localStorage.setItem(LS_PLANT,"all")}catch(e){}
+  setView("overview");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})}catch(e){window.scrollTo(0,0)}
+}
 function wire(){
   try{var w=parseInt(localStorage.getItem(LS_WARN),10);if([15,30,45,60].indexOf(w)>=0)S.warn=w}catch(e){}
   /* Mỗi lần mở trang: luôn bắt đầu ở Dashboard chung 2 nhà máy */
