@@ -491,6 +491,24 @@ button.nx-hr:hover{color:var(--fg)}
 .nx-rt:hover{box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
 .nx-rt b{font-size:26px;line-height:1.1;color:color-mix(in srgb,var(--c) 78%,#1B1640);font-variant-numeric:tabular-nums}
 .nx-rt span{font-size:11.5px;color:var(--muted)}
+.nx-bts{display:flex;flex-direction:column;gap:8px;max-height:520px;flex:1}
+.nx-bt{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:12px;background:#fff}
+.nx-bt:hover{box-shadow:0 4px 14px rgba(76,29,149,.08)}
+.nx-bt-d{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;padding:6px 0;background:color-mix(in srgb,var(--pc) 12%,#fff);color:color-mix(in srgb,var(--pc) 75%,#1B1640)}
+.nx-bt-d b{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.nx-bt-d span{font-size:11px;font-weight:600}
+.nx-bt.over .nx-bt-d{background:var(--bad-bg);color:var(--crit)}
+.nx-bt-m{min-width:0;display:flex;flex-direction:column;gap:2px}
+.nx-bt-t{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13.5px}
+.nx-bt-date{font-weight:700}
+.nx-bt-p{color:color-mix(in srgb,var(--pc) 80%,#1B1640);font-weight:600}
+.nx-bt-t b{margin-left:auto;font-variant-numeric:tabular-nums}
+.nx-bt-s{font-size:12.5px;color:var(--fg)}
+.nx-bt-w{font-size:12px;color:var(--muted)}
+.nx-bt.soon .nx-bt-w{color:#DC2626;font-weight:600}
+.nx-bt.over .nx-bt-w{color:var(--crit);font-weight:600}
+.nx-bt-btn{white-space:nowrap}
+@container main (max-width:620px){.nx-bt{grid-template-columns:52px minmax(0,1fr)}.nx-bt-btn{grid-column:1/-1}}
 .nx-list{display:flex;flex-direction:column}
 .nx-scroll{max-height:330px;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:#A78BFA rgba(91,62,190,.08);border-radius:8px}
 .nx-scroll::-webkit-scrollbar{width:8px}
@@ -1471,6 +1489,44 @@ function nxGauge(v,max){
   sv.appendChild(svgEl("text",{x:cx+r,y:cy+24,"text-anchor":"middle",class:"gl"},String(max)));
   return sv;
 }
+/* Đợt thử nghiệm sắp tới: gom theo nhà máy + ngày đến hạn; quá hạn gom một đợt mỗi nhà máy */
+function nxBatches(list){
+  var map={},lim=addMonths(todayISO(),12);
+  list.forEach(function(it){
+    if(!PLANTS[it.plant]||it.sample===true)return;
+    var i=info(it);if(i.status==="fail"||!i.next)return;
+    var over=i.status==="overdue";if(!over&&i.next>lim)return;
+    var key=it.plant+"|"+(over?"overdue":i.next);
+    var b=map[key]||(map[key]={plant:it.plant,date:over?null:i.next,over:over,items:[],first:i.next,days:i.days});
+    b.items.push(it);if(i.next<b.first){b.first=i.next;b.days=i.days}
+  });
+  var bs=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){
+    if(a.over!==b.over)return a.over?-1:1;
+    var x=a.over?a.first:a.date,y=b.over?b.first:b.date;
+    return x<y?-1:(x>y?1:PLANT_KEYS.indexOf(a.plant)-PLANT_KEYS.indexOf(b.plant));
+  });
+  var nDev=0;bs.forEach(function(b){nDev+=b.items.length});
+  var rowsEl=bs.map(function(b){
+    var cnt={};b.items.forEach(function(it){cnt[it.type]=(cnt[it.type]||0)+1});
+    var mix=TYPE_KEYS.filter(function(k){return cnt[k]}).map(function(k){return cnt[k]+" "+TYPES[k].short.toLowerCase()}).join(", ");
+    var d=b.over?b.first:b.date;
+    var when=b.over?"Hạn từ "+fmt(b.first)+" · quá "+(-b.days)+" ngày":WEEKDAYS[wkOf(d)]+" · "+rel(b.days);
+    var noticeDate=b.over?todayISO():b.date;
+    return h("div",{class:"nx-bt"+(b.over?" over":(b.days<=S.warn?" soon":"")),style:"--pc:"+({ialy:"#2563EB",ialymr:"#8B5CF6"})[b.plant]},[
+      h("div",{class:"nx-bt-d"},b.over?[h("b",{text:"!"}),h("span",{text:"Quá hạn"})]:[h("b",{text:d.slice(8,10)}),h("span",{text:"Th "+(+d.slice(5,7))+"/"+d.slice(2,4)})]),
+      h("div",{class:"nx-bt-m"},[
+        h("div",{class:"nx-bt-t"},[b.over?null:h("span",{class:"nx-bt-date",text:fmt(d)}),h("span",{class:"nx-bt-p",text:PLANTS[b.plant].label}),h("b",{text:b.items.length+" thiết bị"})]),
+        h("div",{class:"nx-bt-s",text:mix}),
+        h("div",{class:"nx-bt-w",text:when})
+      ]),
+      h("button",{type:"button",class:"btn sm nx-bt-btn",onclick:function(){openNotice({plant:b.plant,date:noticeDate,only:b.items.map(function(it){return it.id})})}},[ico("doc",14),"Tạo thông báo"])
+    ]);
+  });
+  var body=rowsEl.length?h("div",{class:"nx-scroll nx-bts",tabindex:"0","aria-label":bs.length+" đợt thử nghiệm, cuộn để xem thêm"},rowsEl)
+    :h("p",{class:"d-note",text:"Không có đợt thử nghiệm nào trong 12 tháng tới."});
+  return nxCard("w c7","Đợt thử nghiệm sắp tới",h("span",{class:"nx-tot",text:bs.length+" đợt · "+nDev+" thiết bị"}),[
+    h("p",{class:"d-note",style:"margin-top:-6px",text:"Gom theo nhà máy và ngày đến hạn trong 12 tháng tới. Bấm “Tạo thông báo” để lập văn bản cho đúng đợt đó."}),body]);
+}
 function nxHeat(list){
   var cols=dueCols(12),mat={},dts={},max=1,total=0;
   var hp=PLANT_KEYS.filter(function(pk){return list.some(function(it){return it.plant===pk})});
@@ -1540,8 +1596,8 @@ function viewOverview(){
   var bigLeg=function(sr){var t=0;sr.vals.forEach(function(x){t+=x});return h("span",{class:"nx-big",style:"--c:"+sr.color},[h("i",{class:"sq"}),h("span",{text:sr.name}),h("b",{text:String(t)})])};
   g.appendChild(nxCard("w nx-due","Hạn thử 12 tháng tới",null,
     [h("div",{class:"nx-bigs"},stk.map(bigLeg)),nxStack(stk,cols),h("p",{class:"d-note",text:(stk.length>1?"Phần xanh dương: "+stk[0].name+" · Phần tím nhạt: "+stk[1].name+" · Số trên đầu cột là tổng. ":"")+"Rê chuột vào cột để xem ngày đến hạn cụ thể. Cột đầu tiên là thiết bị đã quá hạn."})]));
-  /* Hàng 3: bản đồ nhiệt + cần xử lý */
-  g.appendChild(nxHeat(items));
+  /* Hàng 3: đợt thử nghiệm sắp tới + cần xử lý */
+  g.appendChild(nxBatches(items));
   g.appendChild(nxReview(c));
   v.appendChild(g);
   if(all){
@@ -1940,7 +1996,9 @@ function openNotice(arg){
   Object.keys(TB_F).forEach(function(k){$(TB_F[k]).value=typeof saved[k]==="string"?saved[k]:TB_DEF[k]});
   $("tbPlant").value=pre&&PLANTS[pre.plant]?pre.plant:(PLANTS[S.plant]?S.plant:(PLANTS[saved.plant]?saved.plant:""));
   $("tbDate").value=pre&&validISO(pre.date)?pre.date:todayISO();$("tbIssue").value=todayISO();$("tbNo").value="";
-  TB.off={};TB.busy=false;tbErr("");renderNotice();
+  TB.off={};TB.busy=false;tbErr("");
+  if(pre&&Array.isArray(pre.only)){tbGroups($("tbPlant").value,$("tbDate").value).forEach(function(g){g.items.forEach(function(it){if(pre.only.indexOf(it.id)<0)TB.off[it.id]=1})})}
+  renderNotice();
   var d=$("tbDlg");try{d.showModal()}catch(e){d.setAttribute("open","")}
 }
 function closeNotice(){if(TB.busy)return;var d=$("tbDlg");try{d.close()}catch(e){d.removeAttribute("open")}}
