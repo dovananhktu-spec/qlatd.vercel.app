@@ -1031,8 +1031,6 @@ function renderSide(){
   box.appendChild(tn);
   if(S.canWrite&&S.items.some(function(i){return i.sample===true}))
     box.appendChild(h("div",{style:"padding-top:12px"},[h("button",{type:"button",class:"btn sm wide",onclick:clearSamples},["Xóa dữ liệu mẫu"])]));
-  box.appendChild(h("div",{class:"goal"},[h("span",{class:"side-sec",text:"Thiết bị còn hạn"}),goalRing(c.ok,c.all),
-    h("p",{},[h("b",{text:String(c.ok)})," trên "+c.all+" thiết bị"+(S.plant==="all"?"":" của "+plantShort(S.plant))])]));
 }
 
 /* ---------- Khung giữa ---------- */
@@ -1488,20 +1486,6 @@ function viewOverview(){
   var bigLeg=function(sr){var t=0;sr.vals.forEach(function(x){t+=x});return h("span",{class:"nx-big",style:"--c:"+sr.color},[h("i",{class:"sq"}),h("span",{text:sr.name}),h("b",{text:String(t)})])};
   g.appendChild(nxCard("w nx-due","Hạn thử 12 tháng tới",null,
     [h("div",{class:"nx-bigs"},stk.map(bigLeg)),nxStack(stk,cols),h("p",{class:"d-note",text:(stk.length>1?"Phần xanh dương: "+stk[0].name+" · Phần tím nhạt: "+stk[1].name+" · Số trên đầu cột là tổng. ":"")+"Cột đầu tiên là số thiết bị đã quá hạn. Đơn vị: thiết bị."})]));
-  /* Hàng 2: radar theo loại, thanh cấp điện áp, nhà máy / vị trí, đồng hồ còn hạn */
-  var axes=TYPE_KEYS.map(function(k){return TYPES[k].short});
-  var rser=all?PLANT_KEYS.map(function(k){return {name:PLANTS[k].label,color:P_COL[k],vals:TYPE_KEYS.map(function(t){return S.items.filter(function(it){return it.plant===k&&it.type===t}).length})}})
-    :[{name:"Tổng số",color:"#A78BFA",vals:TYPE_KEYS.map(function(t){return items.filter(function(it){return it.type===t}).length})},
-      {name:"Còn hạn",color:"#2DD4BF",vals:TYPE_KEYS.map(function(t){return st.rows.filter(function(r){return r.it.type===t&&r.i.status==="ok"}).length})}];
-  g.appendChild(nxCard("c3","So sánh theo loại",h("div",{class:"nx-lg"},rser.map(function(s){return h("span",{style:"--c:"+s.color},[h("i"),all?PLANTS[PLANT_KEYS[rser.indexOf(s)]].short:s.name])})),[nxRadar(axes,rser)]));
-  var volt=groupTop(items,function(it){return voltShort(it.voltage)||"Chưa ghi"},6);
-  g.appendChild(nxCard("c3","Theo cấp điện áp",h("span",{class:"nx-tot",text:c.all}),[nxBars(volt,"#22D3EE","#A78BFA")]));
-  if(all)g.appendChild(nxPlants());
-  else{
-    var loc=groupTop(items,function(it){return (it.location||"").trim()||"Chưa ghi"},6);
-    g.appendChild(nxCard("c4","Theo vị trí đặt",h("span",{class:"nx-tot",text:c.all}),[nxBars(loc,"#8B5CF6","#E879F9")]));
-  }
-  g.appendChild(nxCard("c2 nx-gauge","Thiết bị còn hạn",null,[nxGauge(c.ok,c.all),h("div",{class:"nx-gsub"},[h("span",{},["Cần thử nghiệm ",h("b",{text:String(c.overdue+c.soon)})]),h("span",{},["Không đạt ",h("b",{text:String(c.fail)})])])]));
   /* Hàng 3: bản đồ nhiệt + cần xử lý */
   g.appendChild(nxHeat(items));
   g.appendChild(nxReview(c));
