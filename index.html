@@ -2344,9 +2344,11 @@ function render(){
 /* ---------- Khởi động ---------- */
 function wire(){
   try{var w=parseInt(localStorage.getItem(LS_WARN),10);if([15,30,45,60].indexOf(w)>=0)S.warn=w}catch(e){}
-  try{var pl=localStorage.getItem(LS_PLANT);if(PLANTS[pl])S.plant=pl}catch(e){}
-  var hv=viewFromHash();if(hv)S.view=hv;
-  window.addEventListener("hashchange",function(){var v=viewFromHash();if(v&&v!==S.view){S.view=v;render()}});
+  /* Mỗi lần mở trang: luôn bắt đầu ở Dashboard chung 2 nhà máy */
+  S.plant="all";S.view="overview";
+  try{localStorage.setItem(LS_PLANT,"all")}catch(e){}
+  try{if(location.hash)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  window.addEventListener("hashchange",function(){var v=viewFromHash()||"overview";if(v!==S.view){S.view=v;render()}});
   $("f").addEventListener("submit",onSubmit);
   $("btnDel").addEventListener("click",onDelete);
   $("impTpl").addEventListener("click",downloadTemplate);$("impFile").addEventListener("change",onImpFile);$("impPlant").addEventListener("change",onImpPlant);
