@@ -1366,12 +1366,9 @@ function nxStack(series,cols){
   cols.forEach(function(c,i){
     var x=X(i),g=svgEl("g",{class:"nx-col"});
     var all=mergeDates(series.map(function(s){return s.dates?s.dates[i]:{}})),days=Object.keys(all).sort();
-    var tip=(i?c.full:"Quá hạn")+" — "+tot[i]+" thiết bị"+(series.length>1?" ("+series.map(function(s){return s.name.replace("Nhà máy ","")+" "+s.vals[i]}).join(", ")+")":"");
-    days.forEach(function(d){
-      var parts=series.filter(function(s){return s.dates&&s.dates[i][d]}).map(function(s){return (series.length>1?s.name.replace("Nhà máy ","")+": ":"")+s.dates[i][d]});
-      tip+="\n• "+(d==="none"?"Chưa có ngày thử":(i?"Ngày ":"Hạn ")+fmt(d))+" — "+parts.join(", ");
-    });
-    g.appendChild(svgEl("rect",{x:f1(x-slot/2+3),y:T-6,width:f1(slot-6),height:f1(ih+6),rx:10,class:"nx-hov","data-tip":tip}));
+    var tip=days.map(function(d){return d==="none"?"Chưa có ngày thử":"Ngày "+fmt(d)}).join("\n");
+    var hv={x:f1(x-slot/2+3),y:T-6,width:f1(slot-6),height:f1(ih+6),rx:10,class:"nx-hov"};if(tip)hv["data-tip"]=tip;
+    g.appendChild(svgEl("rect",hv));
     var base=0,top=series.length-1;while(top>0&&!series[top].vals[i])top--;
     series.forEach(function(s,si){
       var v=s.vals[i];if(!v)return;
@@ -1479,9 +1476,8 @@ function nxHeat(list){
     mat[k].forEach(function(n,j){
       if(!n){kids.push(h("span",{class:"cell"}));return}
       var pc=Math.round(30+70*n/max),bg=j?"color-mix(in srgb,"+(n/max>.66?"#E879F9":"#8B5CF6")+" "+pc+"%,transparent)":"color-mix(in srgb,#FB7185 "+pc+"%,transparent)";
-      var tip=TYPES[k].label+" · "+(j?cols[j].full:"Quá hạn")+": "+n+" thiết bị";
-      Object.keys(dts[k][j]).sort().forEach(function(d){tip+="\n• "+(d==="none"?"Chưa có ngày thử":(j?"Ngày ":"Hạn ")+fmt(d))+" — "+dts[k][j][d]+" thiết bị"});
-      kids.push(h("button",{type:"button",class:"cell",style:"color:"+(pc<60?"#1B1640":"#fff")+";background:"+bg+(n===max?";box-shadow:0 0 12px "+(j?"#E879F9":"#FB7185"):""),"data-tip":tip,"aria-label":tip.replace(/\n/g,". "),
+      var tip=Object.keys(dts[k][j]).sort().map(function(d){return d==="none"?"Chưa có ngày thử":"Ngày "+fmt(d)}).join("\n");
+      kids.push(h("button",{type:"button",class:"cell",style:"color:"+(pc<60?"#1B1640":"#fff")+";background:"+bg+(n===max?";box-shadow:0 0 12px "+(j?"#E879F9":"#FB7185"):""),"data-tip":tip,"aria-label":TYPES[k].label+", "+(j?cols[j].full:"quá hạn")+": "+n+" thiết bị. "+tip.replace(/\n/g,", "),
         onclick:j?function(){setView("schedule")}:function(){goList("overdue",k)}},[String(n)]));
     });
   });
