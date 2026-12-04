@@ -1354,7 +1354,7 @@ function nxCombo(bar,line,cols){
 /* Cột chồng: series[0] ở dưới, series[1] ở trên */
 var STACK_COL={ialy:"#2563EB",ialymr:"#C4B5FD"};
 function nxStack(series,cols){
-  var W=900,H=286,L=34,R=10,T=30,B=52,iw=W-L-R,ih=H-T-B,n=cols.length,max=0;
+  var W=900,H=270,L=34,R=10,T=30,B=36,iw=W-L-R,ih=H-T-B,n=cols.length,max=0;
   var tot=cols.map(function(c,i){var t=0;series.forEach(function(s){t+=s.vals[i]});if(t>max)max=t;return t});
   var yMax=Math.max(4,Math.ceil(max*1.12/4)*4);
   function X(i){return L+iw*(i+.5)/n}function Y(v){return T+ih*(1-v/yMax)}
@@ -1384,8 +1384,6 @@ function nxStack(series,cols){
     if(!tot[i])g.appendChild(svgEl("rect",{x:f1(x-bw/2),y:f1(Y(0)-2),width:f1(bw),height:2,rx:1,fill:"rgba(91,62,190,.18)",style:"pointer-events:none"}));
     else g.appendChild(svgEl("text",{x:x,y:f1(Y(tot[i])-8),"text-anchor":"middle",class:"vl",style:"fill:"+(i?"#1B1640":"#BE123C")},String(tot[i])));
     g.appendChild(svgEl("text",{x:x,y:H-B+20,"text-anchor":"middle",class:"ax",style:(i?"":"fill:#E11D48;font-weight:600;")+"pointer-events:none"},c.label));
-    var dl=dateLabel(all,!i);
-    if(dl)g.appendChild(svgEl("text",{x:x,y:H-B+37,"text-anchor":"middle",class:"dt",style:(i?"":"fill:#E11D48;")+"pointer-events:none"},dl));
     sv.appendChild(g);
   });
   return sv;
@@ -1474,8 +1472,7 @@ function nxHeat(list){
   TYPE_KEYS.forEach(function(k){var sub=list.filter(function(it){return it.type===k});mat[k]=dueVals(sub,cols);dts[k]=dueDates(sub,cols);mat[k].forEach(function(v,j){if(v>max)max=v;if(j)total+=v})});
   var colDates=cols.map(function(c,j){return mergeDates(TYPE_KEYS.map(function(k){return dts[k][j]}))});
   var kids=[h("span")].concat(cols.map(function(c,j){
-    var dl=dateLabel(colDates[j],!j,true);
-    return h("span",{class:"hd"+(j?"":" o"),title:c.full},[h("span",{text:j?c.label:"Quá hạn"}),dl?h("small",{text:dl}):null]);
+    return h("span",{class:"hd"+(j?"":" o"),title:c.full,text:j?c.label:"Quá hạn"});
   }));
   TYPE_KEYS.forEach(function(k){
     kids.push(h("span",{class:"rw",text:TYPES[k].short}));
@@ -1538,7 +1535,7 @@ function viewOverview(){
   var stk=ser.map(function(sr,i){var k=all?PLANT_KEYS[i]:S.plant;return {name:sr.name,color:STACK_COL[k]||"#2563EB",vals:sr.vals,dates:dueDates(all?S.items.filter(function(it){return it.plant===k}):items,cols)}});
   var bigLeg=function(sr){var t=0;sr.vals.forEach(function(x){t+=x});return h("span",{class:"nx-big",style:"--c:"+sr.color},[h("i",{class:"sq"}),h("span",{text:sr.name}),h("b",{text:String(t)})])};
   g.appendChild(nxCard("w nx-due","Hạn thử 12 tháng tới",null,
-    [h("div",{class:"nx-bigs"},stk.map(bigLeg)),nxStack(stk,cols),h("p",{class:"d-note",text:(stk.length>1?"Phần xanh dương: "+stk[0].name+" · Phần tím nhạt: "+stk[1].name+" · Số trên đầu cột là tổng. ":"")+"Dòng nhỏ dưới tháng là ngày đến hạn thực tế; rê chuột vào cột để xem từng ngày. Cột đầu tiên là thiết bị đã quá hạn."})]));
+    [h("div",{class:"nx-bigs"},stk.map(bigLeg)),nxStack(stk,cols),h("p",{class:"d-note",text:(stk.length>1?"Phần xanh dương: "+stk[0].name+" · Phần tím nhạt: "+stk[1].name+" · Số trên đầu cột là tổng. ":"")+"Rê chuột vào cột để xem ngày đến hạn cụ thể. Cột đầu tiên là thiết bị đã quá hạn."})]));
   /* Hàng 3: bản đồ nhiệt + cần xử lý */
   g.appendChild(nxHeat(items));
   g.appendChild(nxReview(c));
