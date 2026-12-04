@@ -538,6 +538,10 @@ button.nx-hr:hover{color:var(--fg)}
 .nx-li small{display:block;color:var(--muted);font-size:12px}
 .nx-li .r{text-align:right;font-size:12px;color:var(--muted)}
 @container main (min-width:720px){
+  .nx-batch-card,.nx-rv-card{height:600px}
+  .nx-batch-card .nx-bts,.nx-rv-card .nx-scroll{flex:1 1 0;min-height:0;max-height:none}
+}
+@container main (min-width:720px){
   .nx-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
   .nx-card{grid-column:span 6}
   .nx-card.w{grid-column:span 12}
@@ -1618,7 +1622,7 @@ function nxReview(c){
       h("span",{},[h("span",{class:"serial",text:it.serial||"—"}),h("small",{text:typeLabel(it.type)+(S.plant==="all"&&PLANTS[it.plant]?" · "+PLANTS[it.plant].short:"")})]),
       h("span",{class:"r"},[h("span",{class:"pill p-"+r.i.status,text:STATUS_LABEL[r.i.status]}),h("small",{text:when})])]);
   }):[h("p",{class:"d-note",text:"Không có thiết bị cần xử lý."})]);
-  return nxCard("w c5","Cần xử lý",h("button",{type:"button",class:"nx-link",onclick:function(){setView("schedule")}},["Xem lịch thử",ico("upright",14)]),[h("div",{class:"nx-rts"},tiles),
+  return nxCard("w c5 nx-rv-card","Cần xử lý",h("button",{type:"button",class:"nx-link",onclick:function(){setView("schedule")}},["Xem lịch thử",ico("upright",14)]),[h("div",{class:"nx-rts"},tiles),
     top.length?h("div",{class:"nx-scroll-h"},[h("span",{text:"Tất cả "+top.length+" thiết bị cần xử lý"}),top.length>5?h("span",{text:"Cuộn để xem thêm ↓"}):null]):null,list]);
 }
 function viewOverview(){
