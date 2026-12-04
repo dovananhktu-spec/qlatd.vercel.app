@@ -492,6 +492,19 @@ button.nx-hr:hover{color:var(--fg)}
 .nx-rt b{font-size:26px;line-height:1.1;color:color-mix(in srgb,var(--c) 78%,#1B1640);font-variant-numeric:tabular-nums}
 .nx-rt span{font-size:11.5px;color:var(--muted)}
 .nx-h3n{margin-left:10px;font-weight:700;color:#4338CA;font-variant-numeric:tabular-nums}
+.bp-dlg{width:min(760px,calc(100vw - 24px))}
+.bp-note{margin:12px 18px 0;color:var(--muted);font-size:13px}
+.bp-body{padding:12px 18px 16px;display:flex;flex-direction:column;gap:18px}
+.bp-sec{display:flex;flex-direction:column;gap:10px}
+.bp-h{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--pc) 35%,transparent)}
+.bp-h h3{font-size:15px;font-weight:700;color:color-mix(in srgb,var(--pc) 80%,#1B1640)}
+.bp-dot{width:10px;height:10px;border-radius:50%;background:var(--pc)}
+.bp-n{margin-left:auto;font-weight:700;font-size:13px;color:var(--fg)}
+.bp-sec .bp-list{max-height:none;flex:none;overflow:visible}
+.bp-h{position:sticky;top:0;z-index:2;background:#fff;padding-top:6px}
+.nx-batch-card{scroll-margin-top:16px}
+.nx-batch-card.flash{animation:nxFlash 1.6s ease-out}
+@keyframes nxFlash{0%,40%{box-shadow:0 0 0 3px #8B5CF6,0 0 28px rgba(139,92,246,.45)}100%{box-shadow:var(--glow-sh)}}
 .nx-bts{display:flex;flex-direction:column;gap:8px;max-height:520px;flex:1}
 .nx-bt{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--pc);border-radius:12px;background:#fff}
 .nx-bt:hover{box-shadow:0 4px 14px rgba(76,29,149,.08)}
@@ -596,6 +609,12 @@ button.nx-hr:hover{color:var(--fg)}
     <label for="impPw" id="impPwRow" class="imp-f" hidden><span>Mật khẩu xóa (cần vì có thiết bị bị xóa)</span><input type="password" id="impPw" autocomplete="off" maxlength="100" placeholder="Mật khẩu xóa"></label>
   </div>
   <div class="dlg-foot"><span class="spacer"></span><button type="button" class="btn" id="impCancel">Đóng</button><button type="button" class="btn primary" id="impGo" disabled>Nhập vào sổ</button></div>
+</dialog>
+<dialog id="btDlg" aria-labelledby="btTitle" class="bp-dlg">
+  <div class="dlg-head"><h2 id="btTitle">Chọn đợt thử nghiệm để tạo thông báo</h2><button type="button" class="icon-btn" id="btClose" aria-label="Đóng">&times;</button></div>
+  <p class="bp-note">Thiết bị được gom theo nhà máy và ngày đến hạn trong 12 tháng tới. Bấm “Tạo thông báo” ở đợt cần lập văn bản.</p>
+  <div id="btBody" class="bp-body"></div>
+  <div class="dlg-foot"><button type="button" class="btn" id="btFree">Tự chọn nhà máy và ngày</button><span class="spacer"></span><button type="button" class="btn" id="btCancel">Đóng</button></div>
 </dialog>
 <dialog id="tbDlg" aria-labelledby="tbTitle">
   <div class="dlg-head"><h2 id="tbTitle">Thông báo thử nghiệm dụng cụ an toàn</h2><button type="button" class="icon-btn" id="tbClose" aria-label="Đóng">&times;</button></div>
@@ -1198,6 +1217,17 @@ function warnSelect(){
   sel.addEventListener("change",function(){S.warn=parseInt(this.value,10)||30;try{localStorage.setItem(LS_WARN,String(S.warn))}catch(e){}render()});
   return sel;
 }
+/* Nút "Tạo thông báo thử nghiệm" ở đầu dashboard: cuộn tới mục Đợt thử nghiệm sắp tới */
+function goBatches(){
+  var card=document.querySelector(".nx-batch-card");
+  if(!card){openNotice();return}
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash");
+  setTimeout(function(){card.classList.remove("flash")},1800);
+  var btn=card.querySelector(".nx-bt-btn");
+  if(btn)setTimeout(function(){try{btn.focus({preventScroll:true})}catch(e){btn.focus()}},reduce?0:450);
+}
 function dashTop(){
   var all=S.plant==="all";
   var left=h("div",{},[
@@ -1211,7 +1241,7 @@ function dashTop(){
   var acts=[];
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm primary",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm thiết bị"]));
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:openImport},[ico("upload",14),"Nhập Excel"]));
-  if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openNotice},[ico("doc",14),"Tạo thông báo thử nghiệm"]));
+  if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openBatchPicker,title:"Chọn đợt thử nghiệm của từng nhà máy"},[ico("doc",14),"Tạo thông báo thử nghiệm"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:exportExcel},[ico("download",14),"Xuất Excel"]));
   acts.push(h("label",{},["Nhắc trước",warnSelect()]));
   return h("div",{class:"dash-top"},[left,h("div",{class:"dash-acts"},acts)]);
@@ -1491,7 +1521,7 @@ function nxGauge(v,max){
   return sv;
 }
 /* Đợt thử nghiệm sắp tới: gom theo nhà máy + ngày đến hạn; quá hạn gom một đợt mỗi nhà máy */
-function nxBatches(list){
+function computeBatches(list){
   var map={},lim=addMonths(todayISO(),12);
   list.forEach(function(it){
     if(!PLANTS[it.plant]||it.sample===true)return;
@@ -1501,35 +1531,57 @@ function nxBatches(list){
     var b=map[key]||(map[key]={plant:it.plant,date:over?null:i.next,over:over,items:[],first:i.next,days:i.days});
     b.items.push(it);if(i.next<b.first){b.first=i.next;b.days=i.days}
   });
-  var bs=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){
+  return Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){
     if(a.over!==b.over)return a.over?-1:1;
     var x=a.over?a.first:a.date,y=b.over?b.first:b.date;
     return x<y?-1:(x>y?1:PLANT_KEYS.indexOf(a.plant)-PLANT_KEYS.indexOf(b.plant));
   });
-  var nDev=0;bs.forEach(function(b){nDev+=b.items.length});
-  var rowsEl=bs.map(function(b){
-    var cnt={};b.items.forEach(function(it){cnt[it.type]=(cnt[it.type]||0)+1});
-    var mix=TYPE_KEYS.filter(function(k){return cnt[k]}).map(function(k){return cnt[k]+" "+TYPES[k].short.toLowerCase()}).join(", ");
-    var d=b.over?b.first:b.date;
-    var when=b.over?"Hạn từ "+fmt(b.first)+" · quá "+(-b.days)+" ngày":WEEKDAYS[wkOf(d)]+" · "+rel(b.days);
-    var noticeDate=b.over?todayISO():b.date;
-    return h("div",{class:"nx-bt"+(b.over?" over":(b.days<=S.warn?" soon":"")),style:"--pc:"+({ialy:"#2563EB",ialymr:"#8B5CF6"})[b.plant]},[
-      h("div",{class:"nx-bt-d"},b.over?[h("b",{text:"!"}),h("span",{text:"Quá hạn"})]:[h("b",{text:d.slice(8,10)}),h("span",{text:"Th "+(+d.slice(5,7))+"/"+d.slice(2,4)})]),
-      h("div",{class:"nx-bt-m"},[
-        h("div",{class:"nx-bt-t"},[b.over?null:h("span",{class:"nx-bt-date",text:fmt(d)}),h("span",{class:"nx-bt-p",text:PLANTS[b.plant].label}),h("b",{text:b.items.length+" thiết bị"})]),
-        h("div",{class:"nx-bt-s",text:mix}),
-        h("div",{class:"nx-bt-w",text:when})
-      ]),
-      h("button",{type:"button",class:"btn sm nx-bt-btn",onclick:function(){openNotice({plant:b.plant,date:noticeDate,only:b.items.map(function(it){return it.id})})}},[ico("doc",14),"Tạo thông báo"])
-    ]);
-  });
+}
+var BT_COL={ialy:"#2563EB",ialymr:"#8B5CF6"};
+function batchRow(b,before,showPlant){
+  var cnt={};b.items.forEach(function(it){cnt[it.type]=(cnt[it.type]||0)+1});
+  var mix=TYPE_KEYS.filter(function(k){return cnt[k]}).map(function(k){return cnt[k]+" "+TYPES[k].short.toLowerCase()}).join(", ");
+  var d=b.over?b.first:b.date;
+  var when=b.over?"Hạn từ "+fmt(b.first)+" · quá "+(-b.days)+" ngày":WEEKDAYS[wkOf(d)]+" · "+rel(b.days);
+  var noticeDate=b.over?todayISO():b.date;
+  return h("div",{class:"nx-bt"+(b.over?" over":(b.days<=S.warn?" soon":"")),style:"--pc:"+BT_COL[b.plant]},[
+    h("div",{class:"nx-bt-d"},b.over?[h("b",{text:"!"}),h("span",{text:"Quá hạn"})]:[h("b",{text:d.slice(8,10)}),h("span",{text:"Th "+(+d.slice(5,7))+"/"+d.slice(2,4)})]),
+    h("div",{class:"nx-bt-m"},[
+      h("div",{class:"nx-bt-t"},[b.over?null:h("span",{class:"nx-bt-date",text:fmt(d)}),showPlant===false?null:h("span",{class:"nx-bt-p",text:PLANTS[b.plant].label}),h("b",{text:b.items.length+" thiết bị"})]),
+      h("div",{class:"nx-bt-s",text:mix}),
+      h("div",{class:"nx-bt-w",text:when})
+    ]),
+    h("button",{type:"button",class:"btn sm nx-bt-btn",onclick:function(){if(before)before();openNotice({plant:b.plant,date:noticeDate,only:b.items.map(function(it){return it.id})})}},[ico("doc",14),"Tạo thông báo"])
+  ]);
+}
+/* Đợt thử nghiệm sắp tới: gom theo nhà máy + ngày đến hạn; quá hạn gom một đợt mỗi nhà máy */
+function nxBatches(list){
+  var bs=computeBatches(list),nDev=0;bs.forEach(function(b){nDev+=b.items.length});
+  var rowsEl=bs.map(function(b){return batchRow(b)});
   var body=rowsEl.length?h("div",{class:"nx-scroll nx-bts",tabindex:"0","aria-label":bs.length+" đợt thử nghiệm, cuộn để xem thêm"},rowsEl)
     :h("p",{class:"d-note",text:"Không có đợt thử nghiệm nào trong 12 tháng tới."});
-  var bc=nxCard("w c7","Đợt thử nghiệm sắp tới:",null,[
+  var bc=nxCard("w c7 nx-batch-card","Đợt thử nghiệm sắp tới:",null,[
     h("p",{class:"d-note",style:"margin-top:-6px",text:"Gom theo nhà máy và ngày đến hạn trong 12 tháng tới. Bấm “Tạo thông báo” để lập văn bản cho đúng đợt đó."}),body]);
   bc.querySelector("h3").appendChild(h("span",{class:"nx-h3n",text:bs.length+" đợt - "+nDev+" thiết bị"}));
   return bc;
 }
+/* Cửa sổ chọn đợt: mở từ nút "Tạo thông báo thử nghiệm" ở đầu dashboard */
+function closeBatchPicker(){var d=$("btDlg");try{d.close()}catch(e){d.removeAttribute("open")}}
+function openBatchPicker(){
+  var box=$("btBody");box.textContent="";
+  var bs=computeBatches(scoped()),plants=PLANT_KEYS.filter(function(k){return S.plant==="all"||S.plant===k});
+  plants.forEach(function(k){
+    var mine=bs.filter(function(b){return b.plant===k}),n=0;mine.forEach(function(b){n+=b.items.length});
+    var sec=h("section",{class:"bp-sec",style:"--pc:"+BT_COL[k]},[
+      h("div",{class:"bp-h"},[h("span",{class:"bp-dot"}),h("h3",{text:PLANTS[k].label}),h("span",{class:"bp-n",text:mine.length?mine.length+" đợt - "+n+" thiết bị":"Không có đợt nào"})])
+    ]);
+    if(mine.length)sec.appendChild(h("div",{class:"nx-bts bp-list"},mine.map(function(b){return batchRow(b,closeBatchPicker,false)})));
+    else sec.appendChild(h("p",{class:"d-note",text:"Không có thiết bị nào quá hạn hoặc đến hạn trong 12 tháng tới."}));
+    box.appendChild(sec);
+  });
+  var d=$("btDlg");try{d.showModal()}catch(e){d.setAttribute("open","")}
+}
+
 function nxHeat(list){
   var cols=dueCols(12),mat={},dts={},max=1,total=0;
   var hp=PLANT_KEYS.filter(function(pk){return list.some(function(it){return it.plant===pk})});
@@ -2491,6 +2543,9 @@ function wire(){
   $("impGo").addEventListener("click",runImport);$("impCancel").addEventListener("click",closeImport);$("impClose").addEventListener("click",closeImport);
   $("impDlg").addEventListener("click",function(e){if(e.target===this)closeImport()});
   wireNotice();
+  $("btClose").addEventListener("click",closeBatchPicker);$("btCancel").addEventListener("click",closeBatchPicker);
+  $("btFree").addEventListener("click",function(){closeBatchPicker();openNotice()});
+  $("btDlg").addEventListener("click",function(e){if(e.target===this)closeBatchPicker()});
   $("btnCancel").addEventListener("click",closeDlg);
   $("dlgClose").addEventListener("click",closeDlg);
   $("dlg").addEventListener("click",function(e){if(e.target===this)closeDlg()});
