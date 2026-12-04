@@ -1206,14 +1206,14 @@ function nxCard(cls,title,right,kids){
 }
 function nxKpi(label,val,sub,icon,color,onclick){
   return h("button",{type:"button",class:"nx-kpi",style:"--c:"+color,onclick:onclick},[
-    h("span",{class:"nx-kt"},[h("span",{class:"nx-kl",text:label}),h("b",{class:"nx-kv",text:String(val)}),h("span",{class:"nx-ks",text:sub})]),
+    h("span",{class:"nx-kt"},[h("span",{class:"nx-kl",text:label}),h("b",{class:"nx-kv",text:String(val)}),(Array.isArray(sub)?h("span",{class:"nx-ks"},sub):h("span",{class:"nx-ks",text:sub}))]),
     h("span",{class:"nx-ki"},[ico(icon,22)])
   ]);
 }
 function nxKpis(c,list){
   var ym=todayISO().slice(0,7),month=0;
   list.forEach(function(it){var i=info(it);if(i.next&&i.next.slice(0,7)===ym)month++});
-  var sub1=S.plant==="all"?PLANT_KEYS.map(function(k){return plantShort(k)+" "+S.items.filter(function(i){return i.plant===k}).length}).join(" · "):"Trong sổ nhà máy";
+  var sub1=S.plant==="all"?PLANT_KEYS.map(function(k){return h("span",{style:"display:block;white-space:nowrap",text:plantShort(k)+": "+S.items.filter(function(i){return i.plant===k}).length})}):"Trong sổ nhà máy";
   return h("div",{class:"nx-kpis"},[
     nxKpi("Tổng thiết bị",c.all,sub1,"shield","#22D3EE",function(){goList("all")}),
     nxKpi("Còn hạn",c.ok,"trên "+c.all+" thiết bị","check",ST_COLOR.ok,function(){goList("ok")}),
