@@ -354,7 +354,7 @@ input,select,textarea{background:#FFFFFF}
 .main{container-type:inline-size;container-name:main}
 .app.wide{grid-template-columns:232px minmax(0,1fr)}
 .app.wide .rail{display:none}
-@media (min-width:901px){.tabs,.plantbar{display:none}}
+@media (min-width:901px){.tabs,.plantbar{display:none}.mhead .mtitle{display:none}.mhead{justify-content:flex-end}}
 /* Thanh bên */
 .brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
 .brand-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#67E8F9,#8B5CF6);box-shadow:0 0 18px rgba(34,211,238,.5)}
@@ -1032,7 +1032,7 @@ function goalRing(v,max){
 }
 function renderSide(){
   var st=stats(),c=st.c,box=$("side");box.textContent="";
-  box.appendChild(h("div",{class:"brand"},[h("span",{class:"brand-ic"},[ico("bolt",20)]),h("div",{},[h("b",{text:"Dụng cụ an toàn"}),h("span",{text:"Ialy · Ialy mở rộng"})])]));
+  box.appendChild(h("div",{class:"brand"},[h("span",{class:"brand-ic"},[ico("bolt",20)]),h("div",{},[h("b",{text:"Sổ dụng cụ cách điện"}),h("span",{text:"Ialy · Ialy mở rộng"})])]));
   var nav=h("nav",{class:"nav","aria-label":"Chế độ xem"});
   VIEWS.forEach(function(v){
     nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){if(v[0]==="overview"&&S.plant!=="all"){S.plant="all";try{localStorage.setItem(LS_PLANT,"all")}catch(e){}}setView(v[0])}},[ico(v[3],17),v[0]==="overview"?"Dashboard chung":v[2]]));
