@@ -499,7 +499,7 @@ button.nx-hr:hover{color:var(--fg)}
 .bp-h{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--pc) 35%,transparent)}
 .bp-h h3{font-size:15px;font-weight:700;color:color-mix(in srgb,var(--pc) 80%,#1B1640)}
 .bp-dot{width:10px;height:10px;border-radius:50%;background:var(--pc)}
-.bp-n{margin-left:auto;font-weight:700;font-size:13px;color:var(--fg)}
+.bp-n{margin-left:4px;font-weight:700;font-size:15px;color:var(--fg);font-variant-numeric:tabular-nums}
 .bp-sec .bp-list{max-height:none;flex:none;overflow:visible}
 .bp-h{position:sticky;top:0;z-index:2;background:#fff;padding-top:6px}
 .nx-batch-card{scroll-margin-top:16px}
@@ -1573,7 +1573,7 @@ function openBatchPicker(){
   plants.forEach(function(k){
     var mine=bs.filter(function(b){return b.plant===k}),n=0;mine.forEach(function(b){n+=b.items.length});
     var sec=h("section",{class:"bp-sec",style:"--pc:"+BT_COL[k]},[
-      h("div",{class:"bp-h"},[h("span",{class:"bp-dot"}),h("h3",{text:PLANTS[k].label}),h("span",{class:"bp-n",text:mine.length?mine.length+" đợt - "+n+" thiết bị":"Không có đợt nào"})])
+      h("div",{class:"bp-h"},[h("span",{class:"bp-dot"}),h("h3",{text:PLANTS[k].label+":"}),h("span",{class:"bp-n",text:mine.length?mine.length+" đợt - "+n+" thiết bị":"Không có đợt nào"})])
     ]);
     if(mine.length)sec.appendChild(h("div",{class:"nx-bts bp-list"},mine.map(function(b){return batchRow(b,closeBatchPicker,false)})));
     else sec.appendChild(h("p",{class:"d-note",text:"Không có thiết bị nào quá hạn hoặc đến hạn trong 12 tháng tới."}));
