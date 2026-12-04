@@ -427,6 +427,7 @@ input,select,textarea{background:#FFFFFF}
 .nx-dn.v svg{width:64%;max-width:170px}
 .nx-dn.v .nx-leg{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:2px 6px}
 .nx-glow{filter:drop-shadow(0 2px 4px color-mix(in srgb,var(--gc,#8B5CF6) 45%,transparent))}
+.nx-card>.nx-link{margin-top:auto;padding-top:8px;border-top:1px solid var(--line);align-self:stretch;justify-content:center}
 .nx-link{appearance:none;border:0;background:transparent;color:var(--accent);font-weight:600;font-size:12.5px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 0;align-self:flex-start}
 /* Vành khuyên + chú giải */
 .nx-dn{display:flex;align-items:center;gap:14px;flex:1}
@@ -1140,7 +1141,7 @@ function emptyState(){
 }
 var ST_ORDER=["ok","soon","overdue","fail"];
 var ST_COLOR={ok:"#14B8A6",soon:"#F59E0B",overdue:"#E11D48",fail:"#C026D3"};
-var P_COL={ialy:"#06B6D4",ialymr:"#D946EF"};
+var P_COL={ialy:"#0891B2",ialymr:"#C026D3"};
 var NX_PAL=["#22D3EE","#A78BFA","#E879F9","#60A5FA","#2DD4BF","#F472B6","#94A3B8"];
 var NX_ID=0;
 function svgEl(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
@@ -1378,15 +1379,20 @@ function viewOverview(){
   /* Hàng 1: vành khuyên theo loại + tình trạng; sau đó biểu đồ hạn thử */
   var ser=all?PLANT_KEYS.map(function(k){return {name:PLANTS[k].label,color:P_COL[k],vals:dueVals(S.items.filter(function(it){return it.plant===k}),cols)}})
     :[{name:plantLabel(S.plant),color:P_COL[S.plant]||"#22D3EE",vals:dueVals(items,cols)}];
-  g.appendChild(nxDonutCard("c6","Theo loại thiết bị",h("span",{class:"nx-tot",text:c.all+" thiết bị"}),typeSegs(items),c.all,"thiết bị"));
   if(all){
-    var sp=PLANTS[S.dnPlant]?S.dnPlant:"all",sl=sp==="all"?S.items:S.items.filter(function(it){return it.plant===sp}),sc=countStatus(sl);
-    var tabs=h("div",{class:"nx-tabs",role:"group","aria-label":"Chọn nhà máy"},[["all","Tất cả"],["ialy","Ialy"],["ialymr","Ialy MR"]].map(function(d){
-      return h("button",{type:"button","aria-pressed":sp===d[0]?"true":"false",onclick:function(){S.dnPlant=d[0];render()}},[d[1]]);
-    }));
-    var segs=statusSegs(sc,function(x){if(sp!=="all"){S.plant=sp;try{localStorage.setItem(LS_PLANT,sp)}catch(e){}}goList(x)});
-    g.appendChild(nxDonutCard("c6","Tình trạng",tabs,segs,sc.all,"thiết bị",sp!=="all"?h("button",{type:"button",class:"nx-link",onclick:function(){openPlant(sp)}},["Mở dashboard "+PLANTS[sp].label,ico("upright",14)]):null));
+    var plantStatus=function(k){
+      return function(x){if(k!=="all"){S.plant=k;try{localStorage.setItem(LS_PLANT,k)}catch(e){}}goList(x)};
+    };
+    var ac=countStatus(S.items);
+    g.appendChild(nxDonutCard("c4","Tất cả 2 nhà máy",h("span",{class:"nx-tot",text:ac.all+" thiết bị"}),statusSegs(ac,plantStatus("all")),ac.all,"thiết bị",
+      h("button",{type:"button",class:"nx-link",onclick:function(){goList("all")}},["Xem danh sách thiết bị",ico("upright",14)])));
+    PLANT_KEYS.forEach(function(k){
+      var pc=countStatus(S.items.filter(function(it){return it.plant===k}));
+      g.appendChild(nxDonutCard("c4",PLANTS[k].label,h("span",{class:"nx-tot",text:pc.all+" thiết bị"}),statusSegs(pc,plantStatus(k)),pc.all,"thiết bị",
+        h("button",{type:"button",class:"nx-link",style:"color:"+P_COL[k],onclick:function(){openPlant(k)}},["Mở dashboard "+PLANTS[k].label,ico("upright",14)])));
+    });
   }else{
+    g.appendChild(nxDonutCard("c6","Theo loại thiết bị",h("span",{class:"nx-tot",text:c.all+" thiết bị"}),typeSegs(items),c.all,"thiết bị"));
     g.appendChild(nxDonutCard("c6","Tình trạng",null,statusSegs(c,function(x){goList(x)}),c.all,"thiết bị"));
   }
   g.appendChild(nxCard("w","Hạn thử 12 tháng tới",h("div",{class:"nx-lg"},ser.map(function(s){var t=0;s.vals.forEach(function(x){t+=x});return h("span",{style:"--c:"+s.color},[h("i"),s.name+" ",h("b",{text:String(t)})])})),[nxLine(ser,cols,true)]));
