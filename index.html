@@ -1262,6 +1262,13 @@ function dateLabel(obj,overdue,daysOnly){
   return ks[0].slice(8,10)+"–"+last;
 }
 function mergeDates(arr){var o={};arr.forEach(function(x){for(var k in x)o[k]=(o[k]||0)+x[k]});return o}
+function dateTip(groups,j){
+  var all=mergeDates(groups.map(function(g){return g.dates[j]})),days=Object.keys(all).sort();
+  return days.map(function(d){
+    var parts=groups.filter(function(g){return g.dates[j][d]}).map(function(g){return g.name+": "+g.dates[j][d]+" thiết bị"});
+    return (d==="none"?"Chưa có ngày thử":"Ngày "+fmt(d))+" – "+parts.join(" · ");
+  }).join("\n");
+}
 function dueVals(list,cols){
   var v=cols.map(function(){return 0});
   list.forEach(function(it){
@@ -1366,7 +1373,7 @@ function nxStack(series,cols){
   cols.forEach(function(c,i){
     var x=X(i),g=svgEl("g",{class:"nx-col"});
     var all=mergeDates(series.map(function(s){return s.dates?s.dates[i]:{}})),days=Object.keys(all).sort();
-    var tip=days.map(function(d){return d==="none"?"Chưa có ngày thử":"Ngày "+fmt(d)}).join("\n");
+    var tip=dateTip(series.filter(function(s){return s.dates}).map(function(s){return {name:s.name.replace("Nhà máy ",""),dates:s.dates}}),i);
     var hv={x:f1(x-slot/2+3),y:T-6,width:f1(slot-6),height:f1(ih+6),rx:10,class:"nx-hov"};if(tip)hv["data-tip"]=tip;
     g.appendChild(svgEl("rect",hv));
     var base=0,top=series.length-1;while(top>0&&!series[top].vals[i])top--;
@@ -1466,7 +1473,8 @@ function nxGauge(v,max){
 }
 function nxHeat(list){
   var cols=dueCols(12),mat={},dts={},max=1,total=0;
-  TYPE_KEYS.forEach(function(k){var sub=list.filter(function(it){return it.type===k});mat[k]=dueVals(sub,cols);dts[k]=dueDates(sub,cols);mat[k].forEach(function(v,j){if(v>max)max=v;if(j)total+=v})});
+  var hp=PLANT_KEYS.filter(function(pk){return list.some(function(it){return it.plant===pk})});
+  TYPE_KEYS.forEach(function(k){var sub=list.filter(function(it){return it.type===k});mat[k]=dueVals(sub,cols);dts[k]=dueDates(sub,cols);dts[k].byPlant=hp.map(function(pk){return {name:plantShort(pk),dates:dueDates(sub.filter(function(it){return it.plant===pk}),cols)}});mat[k].forEach(function(v,j){if(v>max)max=v;if(j)total+=v})});
   var colDates=cols.map(function(c,j){return mergeDates(TYPE_KEYS.map(function(k){return dts[k][j]}))});
   var kids=[h("span")].concat(cols.map(function(c,j){
     return h("span",{class:"hd"+(j?"":" o"),title:c.full,text:j?c.label:"Quá hạn"});
@@ -1476,7 +1484,7 @@ function nxHeat(list){
     mat[k].forEach(function(n,j){
       if(!n){kids.push(h("span",{class:"cell"}));return}
       var pc=Math.round(30+70*n/max),bg=j?"color-mix(in srgb,"+(n/max>.66?"#E879F9":"#8B5CF6")+" "+pc+"%,transparent)":"color-mix(in srgb,#FB7185 "+pc+"%,transparent)";
-      var tip=Object.keys(dts[k][j]).sort().map(function(d){return d==="none"?"Chưa có ngày thử":"Ngày "+fmt(d)}).join("\n");
+      var tip=dateTip(dts[k].byPlant,j);
       kids.push(h("button",{type:"button",class:"cell",style:"color:"+(pc<60?"#1B1640":"#fff")+";background:"+bg+(n===max?";box-shadow:0 0 12px "+(j?"#E879F9":"#FB7185"):""),"data-tip":tip,"aria-label":TYPES[k].label+", "+(j?cols[j].full:"quá hạn")+": "+n+" thiết bị. "+tip.replace(/\n/g,", "),
         onclick:j?function(){setView("schedule")}:function(){goList("overdue",k)}},[String(n)]));
     });
