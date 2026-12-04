@@ -1001,14 +1001,14 @@ function renderSide(){
   box.appendChild(h("div",{class:"brand"},[h("span",{class:"brand-ic"},[ico("bolt",20)]),h("div",{},[h("b",{text:"Dụng cụ an toàn"}),h("span",{text:"Ialy · Ialy mở rộng"})])]));
   var nav=h("nav",{class:"nav","aria-label":"Chế độ xem"});
   VIEWS.forEach(function(v){
-    nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){setView(v[0])}},[ico(v[3],17),v[0]==="overview"?"Dashboard":v[2]]));
+    nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){if(v[0]==="overview"&&S.plant!=="all"){S.plant="all";try{localStorage.setItem(LS_PLANT,"all")}catch(e){}}setView(v[0])}},[ico(v[3],17),v[0]==="overview"?"Dashboard":v[2]]));
   });
   box.appendChild(nav);
   box.appendChild(h("div",{class:"side-sec",text:"Nhà máy"}));
   var pn=h("div",{class:"nav"});
-  [["all",S.view==="overview"?"Dashboard chung":"Tất cả nhà máy","grid",S.items.length,null]].concat(PLANT_KEYS.map(function(k){
+  PLANT_KEYS.map(function(k){
     return [k,PLANTS[k].label,"shield",S.items.filter(function(i){return i.plant===k}).length,k==="ialy"?"var(--p1)":"var(--p2)"];
-  })).forEach(function(d){pn.appendChild(navItem(d[1],d[3],d[2],S.plant===d[0],function(){setPlant(d[0])},d[4]))});
+  }).forEach(function(d){pn.appendChild(navItem(d[1],d[3],d[2],S.plant===d[0],function(){setPlant(S.plant===d[0]?"all":d[0])},d[4]))});
   box.appendChild(pn);
   box.appendChild(h("div",{class:"side-sec",text:"Bộ lọc nhanh"}));
   var onList=S.view==="list";
