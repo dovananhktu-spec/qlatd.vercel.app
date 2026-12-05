@@ -1663,7 +1663,6 @@ function viewOverview(){
   if(!S.loaded){v.appendChild(h("p",{class:"a-sub",text:"Đang tải danh sách…"}));return v}
   var st=stats(),c=st.c,items=scoped();
   if(!c.all){v.appendChild(emptyState());return v}
-  v.appendChild(nxKpis(c,items));
   var g=h("div",{class:"nx-grid"}),cols=dueCols(11);
   /* Hàng 1: vành khuyên theo loại + tình trạng; sau đó biểu đồ hạn thử */
   var ser=all?PLANT_KEYS.map(function(k){return {name:PLANTS[k].label,color:P_COL[k],vals:dueVals(S.items.filter(function(it){return it.plant===k}),cols)}})
