@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Ứng dụng tra cứu thời hạn sử dụng dụng cụ an toàn điện</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322D3EE'/%3E%3Cstop offset='1' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url%28%23g%29'/%3E%3Cpath d='M17.5 5L9 18h6l-1.5 9L23 14h-6z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -172,6 +173,16 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 .tbl th{text-align:left;font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:9px 8px;border-bottom:1px solid var(--line);background:var(--surface-2);overflow-wrap:break-word}
 .tbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px;overflow-wrap:break-word}
 .tbl td.num{white-space:normal}
+.btn.xs{min-height:26px;padding:0 9px;font-size:12px;font-weight:600;border-radius:7px;gap:4px}
+.tbl .acts{gap:4px}
+.tbl td.stt{color:var(--muted);font-weight:600;text-align:center;padding-left:4px;padding-right:4px}
+.tbl th:first-child{text-align:center;white-space:nowrap;padding-left:4px;padding-right:4px;letter-spacing:0}
+.tbl td.date{white-space:nowrap;font-size:12.5px;padding-left:6px;padding-right:6px}
+.tbl td.date .sub{white-space:nowrap}
+.tbl td:has(.pill){padding-left:6px;padding-right:4px}
+.tbl .pill{font-size:11.5px;padding:1px 8px;gap:4px}
+.tbl .pill::before{width:6px;height:6px}
+.tbl .p-soon::before{width:auto;height:auto;font-size:12px}
 .tbl tbody tr:last-child td{border-bottom:0}
 .tbl td:first-child{box-shadow:inset 4px 0 0 var(--stripe,transparent)}
 .tbl tr.r-fail,.tbl tr.r-overdue{--stripe:var(--crit)}
@@ -1355,17 +1366,18 @@ function renderListBody(box){
     return;
   }
   var heads=["Loại","Số hiệu","Mã hiệu","Điện áp","Vị trí đặt","Ngày thử","Hạn thử tiếp","Trạng thái",""];
-  var colW=[9,10,8,6,14,10,11,13,19];
-  if(S.plant==="all"){heads.unshift("Nhà máy");colW=[8,8,9,7,6,12,9,10,12,19]}
+  var colW=[10,11,9,6,12,10,11,12,15];
+  if(S.plant==="all"){heads.unshift("Nhà máy");colW=[7,9,10,8,6,9,10,11,12,14]}
+  heads.unshift("Stt");colW.unshift(4);
   var colgroup=h("colgroup",{},colW.map(function(w){return h("col",{style:"width:"+w+"%"})}));
   var thead=h("thead",{},[h("tr",{},heads.map(function(t){return h("th",{text:t,scope:"col"})}))]);
   var tbody=h("tbody");
-  list.forEach(function(r){
+  list.forEach(function(r,idx){
     var it=r.it;
     var acts=S.canWrite
-      ?[h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("retest",it.id)}},["Ghi thử nghiệm"]),
-        h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("edit",it.id)}},["Chi tiết"])]
-      :[h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("edit",it.id)}},["Xem"])];
+      ?[h("button",{type:"button",class:"btn xs",onclick:function(){openDlg("retest",it.id)}},["Ghi thử nghiệm"]),
+        h("button",{type:"button",class:"btn xs",onclick:function(){openDlg("edit",it.id)}},["Chi tiết"])]
+      :[h("button",{type:"button",class:"btn xs",onclick:function(){openDlg("edit",it.id)}},["Xem"])];
     var nextKids=r.i.status==="fail"
       ?["—",h("span",{class:"sub",text:"Cần thử lại hoặc loại bỏ"})]
       :(r.i.bad?["—"]:[fmt(r.i.next),h("span",{class:"sub",text:rel(r.i.days)})]);
@@ -1375,12 +1387,13 @@ function renderListBody(box){
       cell("Mã hiệu",[it.model||"—"]),
       cell("Điện áp",[it.voltage||"—"],"num"),
       cell("Vị trí đặt",[it.location||"—"]),
-      cell("Ngày thử",[fmt(it.testDate)],"num"),
-      cell("Hạn thử tiếp",nextKids,"num"),
+      cell("Ngày thử",[fmt(it.testDate)],"num date"),
+      cell("Hạn thử tiếp",nextKids,"num date"),
       cell("Trạng thái",[h("span",{class:"pill p-"+r.i.status,text:STATUS_LABEL[r.i.status]})]),
       h("td",{class:"cell-acts"},[h("div",{class:"acts"},acts)])
     ];
     if(S.plant==="all")cells.unshift(cell("Nhà máy",[plantShort(it.plant)]));
+    cells.unshift(cell("Stt",[String(idx+1)],"num stt"));
     tbody.appendChild(h("tr",{class:"r-"+r.i.status},cells));
   });
   box.appendChild(h("div",{class:"tbl-wrap"},[h("table",{class:"tbl"},[colgroup,thead,tbody])]));
