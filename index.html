@@ -335,11 +335,9 @@ input,select,textarea{background:#FFFFFF}
 @media (max-width:900px){.dash-chips{display:none}}
 .dash-top>div:first-child{display:flex;flex-direction:column;gap:12px;flex:1 1 520px;min-width:0}
 .dash-top .dash-sub{margin-top:-6px}
-.today-tile{position:relative;overflow:hidden;min-width:0;padding:7px 14px 7px 12px;border:0;border-radius:10px;color:#fff;background:linear-gradient(135deg,#06B6D4 0%,#6366F1 55%,#A855F7 100%);box-shadow:0 6px 14px rgba(99,102,241,.28)}
-.today-tile::after{content:"";position:absolute;right:-14px;top:-14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16)}
-.today-tile .k{color:rgba(255,255,255,.9);font-size:11px;line-height:1.3;display:flex;align-items:center;gap:5px}
-.today-tile .v{font-size:15px;font-weight:800;line-height:1.25;color:#fff;letter-spacing:.01em}
-.today-tile .k svg{color:#fff}
+.today-tile{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;min-height:30px;border-radius:999px;color:#fff;font-size:12.5px;line-height:1;white-space:nowrap;background:linear-gradient(90deg,#06B6D4,#6366F1 60%,#A855F7);box-shadow:0 4px 10px rgba(99,102,241,.25)}
+.today-tile span{opacity:.92}
+.today-tile b{font-weight:800;font-size:13px;letter-spacing:.01em}
 .dash-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .dash-acts select{width:auto;min-height:30px;padding:2px 8px;font-size:13px}
 .dash-acts label{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
@@ -611,7 +609,7 @@ input,select,textarea{background:#FFFFFF}
   <form id="gateForm" novalidate>
     <div class="dlg-head"><h2 id="gateTitle">Nhập mã truy cập</h2></div>
     <div class="grid">
-      <p class="span" style="margin:0;color:var(--muted)">Sổ dụng cụ cách điện dùng chung. Nhập mã do người quản lý sổ cấp để xem hoặc nhập liệu.</p>
+      <p class="span" style="margin:0;color:var(--muted)">Ứng dụng tra cứu thời hạn sử dụng dụng cụ an toàn điện dùng chung. Nhập mã do người quản lý sổ cấp để xem hoặc nhập liệu.</p>
       <p class="span" id="gateInfo" style="margin:0;color:var(--muted);font-size:12.5px;overflow-wrap:anywhere"></p>
       <label class="span" for="gateCode"><span>Mã truy cập</span><input id="gateCode" type="password" autocomplete="current-password" maxlength="100"></label>
     </div>
@@ -1095,7 +1093,7 @@ function dashTop(){
   var wtip="Thiết bị còn ≤ "+S.warn+" ngày tới hạn thử được tính là Sắp đến hạn; còn trên "+S.warn+" ngày là Còn hạn. Đổi số ngày để nhắc sớm hoặc muộn hơn.";
   acts.push(h("label",{class:"warn-lb","data-tip":wtip},[h("span",{class:"warn-i"},["Nhắc trước",ico("info",14)]),warnSelect()]));
   var today=todayISO();
-  var dayTile=h("div",{class:"tile today-tile","aria-label":"Hôm nay "+fmt(today)},[h("div",{class:"k"},[ico("calendar",12),"Hôm nay"]),h("div",{class:"v",text:fmt(today)}),h("div",{class:"k",text:WEEKDAYS[new Date().getDay()]})]);
+  var dayTile=h("div",{class:"today-tile","aria-label":"Hôm nay, "+WEEKDAYS[new Date().getDay()]+" "+fmt(today),"data-tip":"Hôm nay"},[ico("calendar",13),h("span",{text:WEEKDAYS[new Date().getDay()]+","}),h("b",{text:fmt(today)})]);
   var t=S.syncedAt,upd=t?"Cập nhật lúc "+pad(t.getHours())+":"+pad(t.getMinutes()):"Đang tải…";
   var live=S.mode==="db"?"Đồng bộ":(S.mode==="sheet"?"Google Sheets":(S.mode==="local"?"Cục bộ":"Đang kết nối"));
   var chips=h("div",{class:"dash-chips"},[h("span",{class:"chip"},[ico("clock",14),upd]),h("span",{class:"chip"+((S.mode==="db"||S.mode==="sheet")?" live":"")},[h("span",{class:"dot"}),live])]);
