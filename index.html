@@ -175,6 +175,8 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 .tbl td.num{white-space:normal}
 .btn.xs{min-height:23px;padding:0 7px;font-size:11px;font-weight:600;border-radius:6px;gap:3px}
 .tbl .acts{gap:4px}
+.tbl td.volt,.imp-tbl td.volt{white-space:nowrap;overflow-wrap:normal;word-break:keep-all}
+@media (min-width:761px){.tbl td.volt{padding-left:3px;padding-right:3px}}
 .tbl td.stt{color:var(--muted);font-weight:600}
 .tbl td.date{white-space:nowrap;font-size:12.5px}
 .tbl td.date .sub{white-space:nowrap}
@@ -1384,8 +1386,8 @@ function renderListBody(box){
     return;
   }
   var heads=["Loại","Số hiệu","Mã hiệu","Điện áp","Vị trí đặt","Ngày thử","Hạn thử tiếp","Trạng thái",""];
-  var colW=[10,11,9,6,12,10,11,12,15];
-  if(S.plant==="all"){heads.unshift("Nhà máy");colW=[7,9,10,8,6,9,10,11,12,14]}
+  var colW=[10,11,9,8,10,10,11,12,15];
+  if(S.plant==="all"){heads.unshift("Nhà máy");colW=[7,9,10,8,8,7,10,11,12,14]}
   heads.unshift("Stt");colW.unshift(4);
   var colgroup=h("colgroup",{},colW.map(function(w){return h("col",{style:"width:"+w+"%"})}));
   var thead=h("thead",{},[h("tr",{},heads.map(function(t){return h("th",{text:t,scope:"col"})}))]);
@@ -1403,7 +1405,7 @@ function renderListBody(box){
       cell("Loại",[h("span",{class:"tname"},[h("i",{style:"--c:"+typeColor(it.type)}),typeLabel(it.type)])]),
       cell("Số hiệu",[h("span",{class:"serial",text:it.serial||"—"}),it.sample?h("span",{class:"tag",text:"Mẫu"}):null]),
       cell("Mã hiệu",[it.model||"—"]),
-      cell("Điện áp",[it.voltage||"—"],"num"),
+      cell("Điện áp",[voltText(it.voltage)||"—"],"num volt"),
       cell("Vị trí đặt",[it.location||"—"]),
       cell("Ngày thử",[fmt(it.testDate)],"num date"),
       cell("Hạn thử tiếp",nextKids,"num date"),
@@ -1731,6 +1733,8 @@ var TB_ROMAN=["I","II","III","IV","V","VI","VII","VIII"];
 var TB={off:{},busy:false};
 function monthEnd(iso){var p=iso.split("-"),d=new Date(Date.UTC(+p[0],+p[1],0));return isoOf(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
 function voltNum(v){var m=/(\d+(?:[.,]\d+)?)/.exec(String(v||""));return m?parseFloat(m[1].replace(",",".")):-1}
+/* Hiển thị điện áp trên web: "26,5 kV", "40 kV", "0,4 kV" — số và kV luôn nằm liền nhau */
+function voltText(v){var t=String(v||"").trim();if(!t)return "";return t.replace(/\s*kv$/i,"\u00a0kV")}
 function voltShort(v){return String(v||"").trim().replace(/\s+kv$/i,"kV")}
 /* Thiết bị của nhà máy đã chọn: quá hạn, chưa có ngày thử, hoặc hạn thử đến hết tháng của ngày thử nghiệm. Bỏ thiết bị "Không đạt" và dữ liệu mẫu. */
 function tbGroups(plant,date){
@@ -1781,7 +1785,7 @@ function renderNotice(){
       var cb=h("input",{type:"checkbox","aria-label":"Đưa "+it.serial+" vào thông báo"});cb.checked=!TB.off[it.id];
       cb.addEventListener("change",function(){if(this.checked)delete TB.off[it.id];else TB.off[it.id]=1;renderNotice()});
       tb.appendChild(h("tr",{class:TB.off[it.id]?"tb-off":""},[
-        h("td",{class:"tb-c"},[cb]),h("td",{text:voltShort(it.voltage)||"—"}),h("td",{text:it.serial||"—"}),h("td",{text:it.model||"/"}),h("td",{text:it.location||"—"}),
+        h("td",{class:"tb-c"},[cb]),h("td",{class:"volt",text:voltText(it.voltage)||"—"}),h("td",{text:it.serial||"—"}),h("td",{text:it.model||"/"}),h("td",{text:it.location||"—"}),
         h("td",{class:late?"tb-late":"",text:i.next?fmt(i.next)+(late?" (quá hạn)":""):"Chưa có ngày thử"})
       ]));
     });
