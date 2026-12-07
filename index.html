@@ -289,8 +289,6 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 .hv-gx{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:12px;font-weight:600;padding:3px 9px;border-radius:8px;cursor:pointer}
 .hv-gx:hover{background:#fff;color:var(--bad)}
 .hv-gx[disabled]{opacity:.5;cursor:wait}
-.btn.danger-o{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
-.btn.danger-o:hover{background:var(--bad-bg)}
 .hv-tbl tr.hv-r-ialy td{background:color-mix(in srgb,var(--p1) 5%,#fff)}
 .hv-tbl tr.hv-r-ialymr td{background:color-mix(in srgb,#7C3AED 5%,#fff)}
 .hv-tbl tr.hv-alt.hv-r-ialy td{background:color-mix(in srgb,var(--p1) 14%,#fff)}
@@ -1590,14 +1588,6 @@ function histPurge(jobs,doneMsg){
   })(0);
 }
 function histOld(it){return Array.isArray(it.history)?it.history.filter(function(e){return e&&validISO(e.testDate)}):[]}
-function purgeAllHistory(){
-  var jobs=[],cnt=0;
-  scoped().forEach(function(it){var o=histOld(it);if(o.length||(Array.isArray(it.history)&&it.history.length)){jobs.push({it:it,keep:[]});cnt+=o.length}});
-  if(!jobs.length){toast("Không có lần thử cũ nào để xóa");return}
-  var where=S.plant==="all"?"cả 2 nhà máy":plantLabel(S.plant);
-  if(!window.confirm("XÓA TOÀN BỘ LỊCH SỬ THỬ NGHIỆM CŨ – "+where.toUpperCase()+"\n\nSẽ xóa "+cnt+" lần thử cũ của "+jobs.length+" dụng cụ.\nNgày thử hiện tại, kết quả, hạn thử và mọi thông tin khác của dụng cụ được giữ nguyên.\n\nKhông thể hoàn tác. Bấm OK để xóa."))return;
-  histPurge(jobs,"Đã xóa "+cnt+" lần thử cũ của "+jobs.length+" dụng cụ");
-}
 function purgeBatch(g){
   var jobs=[];
   g.list.forEach(function(e){if(e.cur)return;var it=e.it;jobs.push({it:it,keep:histOld(it).filter(function(x){return x.testDate!==g.date})})});
@@ -1625,7 +1615,7 @@ function viewHistory(){
   v.appendChild(kp);
   var search=h("div",{class:"search"},[ico("search",16),h("input",{id:"hq",type:"search",placeholder:"Tìm số hiệu, vị trí, số biên bản, đơn vị thử…","aria-label":"Tìm trong lịch sử thử nghiệm",autocomplete:"off",value:S.hQ,oninput:function(){S.hQ=this.value;renderHistBody()}})]);
   v.appendChild(h("div",{class:"hv-filters"},[
-    h("div",{class:"hv-frow"},[search,S.canWrite?h("button",{type:"button",class:"btn sm danger-o",disabled:S.hBusy?"":null,onclick:purgeAllHistory,"data-tip":"Xóa các lần thử cũ trong lịch sử của "+(S.plant==="all"?"cả 2 nhà máy":plantLabel(S.plant))+". Ngày thử hiện tại giữ nguyên."},[ico("trash",14),S.hBusy?"Đang xóa…":"Xóa toàn bộ lịch sử cũ"]):null]),
+    h("div",{class:"hv-frow"},[search]),
     h("div",{class:"hv-frow"},[
       h("div",{class:"hv-f"},[h("span",{class:"hv-fl",text:"Năm"}),histSeg("Lọc theo năm","hYear",[["all","Tất cả"]].concat(ys.map(function(y){return [y,y]})))]),
       h("div",{class:"hv-f"},[h("span",{class:"hv-fl",text:"Loại"}),histSeg("Lọc theo loại dụng cụ","hType",[["all","Tất cả"],["boot","Ủng"],["glove","Găng"],["pen","Bút"],["pole","Sào"],["mat","Thảm"]])]),
