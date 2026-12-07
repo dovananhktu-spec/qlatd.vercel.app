@@ -236,7 +236,8 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 
 
 /* Lịch thử: số dụng cụ trong tiêu đề nhóm */
-.grp-n{text-transform:none;letter-spacing:0;font-weight:500}
+.grp-h:not(.bad)>span:first-child{color:var(--fg);font-weight:700}
+.grp-n{text-transform:none;letter-spacing:0;font-weight:700;font-size:13px}
 /* Lịch sử thử nghiệm */
 .ok-t{color:var(--ok);font-weight:600}
 .bad-t{color:var(--bad);font-weight:600}
@@ -1501,7 +1502,7 @@ function viewSchedule(){
     byMonth[key].list.push(r);
   });
   groups.forEach(function(g){
-    var box=h("section",{class:"grp"},[h("div",{class:"grp-h"+(g.bad?" bad":"")},[h("span",{},[g.title,h("span",{class:"grp-n",text:" - có "+g.list.length+" dụng cụ "+(g.fail?"cần thử lại hoặc loại bỏ":"cần thử nghiệm")})])])]);
+    var box=h("section",{class:"grp"},[h("div",{class:"grp-h"+(g.bad?" bad":"")},[h("span",{},[g.title,h("span",{class:"grp-n",text:" - Có "+g.list.length+" dụng cụ "+(g.fail?"cần thử lại hoặc loại bỏ":"cần thử nghiệm")})])])]);
     g.list.forEach(function(r,si){
       var it=r.it,hasDate=!!r.i.next;
       var when=r.i.status==="fail"?"Kết quả không đạt ngày "+fmt(it.testDate):(r.i.bad?"Thiếu ngày thử nghiệm hợp lệ":"Hạn "+fmt(r.i.next)+" · "+rel(r.i.days));
