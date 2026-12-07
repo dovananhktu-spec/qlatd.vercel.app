@@ -275,8 +275,21 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 .hv-cap{margin:0;font-size:12.5px;color:var(--muted)}
 .hv-tbl{max-height:none}
 .hv-tbl thead th{position:sticky;top:0;z-index:1}
-.hv-tbl tr.hv-alt td{background:color-mix(in srgb,var(--surface-2) 70%,transparent)}
-.hv-tbl tr.hv-first td{border-top:2px solid color-mix(in srgb,var(--accent) 35%,var(--line))}
+/* Mỗi đợt: một dòng tiêu đề đậm màu nhà máy; các đợt xen kẽ nền trắng / nền tím rõ rệt */
+.hv-tbl tr.hv-grow td{padding:0;background:transparent;border-top:14px solid var(--surface)}
+.hv-tbl tbody tr.hv-grow:first-child td{border-top:0}
+.hv-gh{--pc:var(--accent);display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 14px;background:var(--pc);color:#fff;text-align:left}
+.hv-ialy .hv-gh{--pc:var(--p1)}.hv-ialymr .hv-gh{--pc:var(--p2)}
+.hv-gno{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.25)}
+.hv-gd{font-size:15px}
+.hv-gp{font-weight:600}
+.hv-gt{opacity:.9;font-size:13px}
+.hv-gs{margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+.hv-gs .pill{background:#fff}
+.hv-tbl tr.hv-r-ialy td{background:color-mix(in srgb,var(--p1) 5%,#fff)}
+.hv-tbl tr.hv-r-ialymr td{background:color-mix(in srgb,var(--p2) 5%,#fff)}
+.hv-tbl tr.hv-alt.hv-r-ialy td{background:color-mix(in srgb,var(--p1) 14%,#fff)}
+.hv-tbl tr.hv-alt.hv-r-ialymr td{background:color-mix(in srgb,var(--p2) 14%,#fff)}
 .hv-tbl td.date b{display:block;font-weight:600}
 .hv-tbl td.date .sub{font-size:11px}
 .hv-tbl td{vertical-align:middle}
@@ -579,6 +592,10 @@ input,select,textarea{background:#FFFFFF}
   .tbl td.cell-acts::before{content:none}
   .srow{grid-template-columns:22px 44px minmax(0,1fr)}
   .srow .pill,.srow .btn{grid-column:3;justify-self:start}
+  .hv-tbl tr.hv-grow{border:0;padding:0;background:none;margin:16px 0 8px;border-radius:10px;overflow:hidden}
+  .hv-tbl tr.hv-grow td{display:block;padding:0;border:0}
+  .hv-tbl tr.hv-grow td::before{content:none}
+  .hv-gs{margin-left:0}
   .hv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hv-kpi:last-child{grid-column:1/-1}
 }
@@ -1620,7 +1637,15 @@ function renderHistBody(box,kp){
   var tot=colW.reduce(function(x,y){return x+y},0);
   var tbody=h("tbody"),stt=0;
   keys.forEach(function(k,gi){
-    var g=groups[k];
+    var g=groups[k],gf=g.list.filter(function(e){return e.result==="fail"}).length;
+    var gc={};g.list.forEach(function(e){gc[e.it.type]=(gc[e.it.type]||0)+1});
+    tbody.appendChild(h("tr",{class:"hv-grow hv-"+g.plant+(gi%2?" hv-alt":"")},[h("td",{colspan:String(heads.length)},[h("div",{class:"hv-gh"},[
+      h("span",{class:"hv-gno",text:"Đợt "+(gi+1)}),
+      h("b",{class:"hv-gd",text:WEEKDAYS[wkOf(g.date)]+", "+fmt(g.date)}),
+      h("span",{class:"hv-gp",text:plantLabel(g.plant)}),
+      h("span",{class:"hv-gt",text:TYPE_KEYS.filter(function(t){return gc[t]}).map(function(t){return gc[t]+" "+TYPES[t].short.toLowerCase()}).join(", ")}),
+      h("span",{class:"hv-gs"},[h("b",{text:g.list.length+" dụng cụ"}),h("span",{class:"pill "+(gf?"p-fail":"p-ok"),text:gf?gf+" không đạt":"Tất cả đạt"})])
+    ])])]));
     g.list.sort(function(x,y){var t=TYPE_KEYS.indexOf(x.it.type)-TYPE_KEYS.indexOf(y.it.type);return t||String(x.it.serial||"").localeCompare(String(y.it.serial||""),"vi",{numeric:true})});
     g.list.forEach(function(e,ri){
       var it=e.it,ds=ord[it.id]||[],n=ds.indexOf(e.date)+1;stt++;
@@ -1640,10 +1665,10 @@ function renderHistBody(box,kp){
         cell("Kết quả",[h("span",{class:"pill "+(e.result==="fail"?"p-fail":"p-ok"),text:e.result==="fail"?"Không đạt":"Đạt"})]),
         h("td",{class:"cell-acts"},[h("div",{class:"acts"},[h("button",{type:"button",class:"btn xs",onclick:function(){openDlg("edit",it.id)}},["Xem"])])])
       ]);
-      tbody.appendChild(h("tr",{class:(e.result==="fail"?"r-fail":"r-ok")+(gi%2?" hv-alt":"")+(ri===0&&gi>0?" hv-first":"")},cells));
+      tbody.appendChild(h("tr",{class:(e.result==="fail"?"r-fail":"r-ok")+" hv-r-"+it.plant+(gi%2?" hv-alt":"")},cells));
     });
   });
-  box.appendChild(h("p",{class:"hv-cap"},["Mỗi dòng là một lần thử. Các dòng cùng nền là cùng một đợt thử (cùng ngày, cùng nhà máy)."]));
+  box.appendChild(h("p",{class:"hv-cap"},["Mỗi dòng là một lần thử. Mỗi đợt thử (cùng ngày, cùng nhà máy) có một thanh tiêu đề màu riêng: xanh là Nhà máy Ialy, hồng là Nhà máy Ialy mở rộng; các đợt xen kẽ nền nhạt và nền đậm."]));
   box.appendChild(h("div",{class:"tbl-wrap hv-tbl"},[h("table",{class:"tbl"},[
     h("colgroup",{},colW.map(function(w){return h("col",{style:"width:"+(w/tot*100).toFixed(2)+"%"})})),
     h("thead",{},[h("tr",{},heads.map(function(t){return h("th",{text:t,scope:"col"})}))]),
