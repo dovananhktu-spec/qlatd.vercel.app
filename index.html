@@ -235,6 +235,8 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 .s-when{color:var(--muted);font-size:12.5px}
 
 
+/* Lịch thử: số dụng cụ trong tiêu đề nhóm */
+.grp-n{text-transform:none;letter-spacing:0;font-weight:500}
 /* Lịch sử thử nghiệm */
 .ok-t{color:var(--ok);font-weight:600}
 .bad-t{color:var(--bad);font-weight:600}
@@ -596,25 +598,25 @@ input,select,textarea{background:#FFFFFF}
 </div>
 
 <dialog id="impDlg" aria-labelledby="impTitle">
-  <div class="dlg-head"><h2 id="impTitle">Nhập thiết bị từ Excel</h2><button type="button" class="icon-btn" id="impClose" aria-label="Đóng">&times;</button></div>
+  <div class="dlg-head"><h2 id="impTitle">Nhập dụng cụ từ Excel</h2><button type="button" class="icon-btn" id="impClose" aria-label="Đóng">&times;</button></div>
   <div class="imp-main">
     <ol class="imp-steps">
-      <li>Tải <button type="button" class="linkbtn" id="impTpl">file Excel mẫu</button>, điền mỗi thiết bị một dòng (hoặc dùng file bạn đã xuất ra từ trang này).</li>
-      <li>Cột bắt buộc: <b>Loại thiết bị</b>, <b>Số hiệu</b>, <b>Ngày thử nghiệm</b> (dạng 31/12/2026). Cột <b>Mã hiệu</b> tùy chọn, nhập vào sẽ hiện ở cột Mã hiệu của danh sách. Cột nào không có trong file thì sổ giữ nguyên.</li>
-      <li>Chọn file bên dưới. Thiết bị đã có trong sổ (cùng nhà máy, loại, số hiệu) sẽ được <b>cập nhật đúng theo file</b>: ô nào bạn sửa hoặc để trống thì sổ đổi theo, và trang báo rõ từng thay đổi trước khi lưu. Ngày thử mới hơn thì lần thử cũ được lưu vào lịch sử.</li>
+      <li>Tải <button type="button" class="linkbtn" id="impTpl">file Excel mẫu</button>, điền mỗi dụng cụ một dòng (hoặc dùng file bạn đã xuất ra từ trang này).</li>
+      <li>Cột bắt buộc: <b>Loại dụng cụ</b>, <b>Số hiệu</b>, <b>Ngày thử nghiệm</b> (dạng 31/12/2026). Cột <b>Mã hiệu</b> tùy chọn, nhập vào sẽ hiện ở cột Mã hiệu của danh sách. Cột nào không có trong file thì sổ giữ nguyên.</li>
+      <li>Chọn file bên dưới. Dụng cụ đã có trong sổ (cùng nhà máy, loại, số hiệu) sẽ được <b>cập nhật đúng theo file</b>: ô nào bạn sửa hoặc để trống thì sổ đổi theo, và trang báo rõ từng thay đổi trước khi lưu. Ngày thử mới hơn thì lần thử cũ được lưu vào lịch sử.</li>
     </ol>
     <label for="impPlant" class="imp-f"><span>Nhà máy dùng khi file không ghi nhà máy</span>
       <select id="impPlant"><option value="">Không chọn</option><option value="ialy">Nhà máy Ialy</option><option value="ialymr">Nhà máy Ialy mở rộng</option></select></label>
     <label for="impFile" class="imp-f"><span>File Excel (.xlsx)</span><input type="file" id="impFile" accept=".xlsx"></label>
     <p class="err" id="impErr" role="alert" hidden style="margin:0"></p>
     <div id="impBody"></div>
-    <label for="impPw" id="impPwRow" class="imp-f" hidden><span>Mật khẩu xóa (cần vì có thiết bị bị xóa)</span><input type="password" id="impPw" autocomplete="off" maxlength="100" placeholder="Mật khẩu xóa"></label>
+    <label for="impPw" id="impPwRow" class="imp-f" hidden><span>Mật khẩu xóa (cần vì có dụng cụ bị xóa)</span><input type="password" id="impPw" autocomplete="off" maxlength="100" placeholder="Mật khẩu xóa"></label>
   </div>
   <div class="dlg-foot"><span class="spacer"></span><button type="button" class="btn" id="impCancel">Đóng</button><button type="button" class="btn primary" id="impGo" disabled>Nhập vào sổ</button></div>
 </dialog>
 <dialog id="btDlg" aria-labelledby="btTitle" class="bp-dlg">
   <div class="dlg-head"><h2 id="btTitle">Chọn đợt thử nghiệm để tạo thông báo</h2><button type="button" class="icon-btn" id="btClose" aria-label="Đóng">&times;</button></div>
-  <p class="bp-note">Thiết bị được gom theo nhà máy và ngày đến hạn trong 12 tháng tới. Bấm “Tạo thông báo” ở đợt cần lập văn bản.</p>
+  <p class="bp-note">Dụng cụ được gom theo nhà máy và ngày đến hạn trong 12 tháng tới. Bấm “Tạo thông báo” ở đợt cần lập văn bản.</p>
   <div id="btBody" class="bp-body"></div>
   <div class="dlg-foot"><button type="button" class="btn" id="btFree">Tự chọn nhà máy và ngày</button><span class="spacer"></span><button type="button" class="btn" id="btCancel">Đóng</button></div>
 </dialog>
@@ -655,7 +657,7 @@ input,select,textarea{background:#FFFFFF}
           <option value="ialymr">Nhà máy Ialy mở rộng</option>
         </select>
       </label>
-      <label for="fType"><span>Loại thiết bị</span>
+      <label for="fType"><span>Loại dụng cụ</span>
         <select id="fType">
           <option value="boot">Ủng cách điện</option>
           <option value="glove">Găng tay cách điện</option>
@@ -682,10 +684,10 @@ input,select,textarea{background:#FFFFFF}
     <p class="err" id="fErr" role="alert" hidden></p>
     <div class="hist" id="hist" hidden></div>
     <div class="delbox" id="delBox" hidden>
-      <label for="fDelPw"><span>Mật khẩu xóa (nhập mật khẩu rồi bấm “Xóa thiết bị”)</span><input id="fDelPw" type="password" autocomplete="off" maxlength="100" placeholder="Mật khẩu xóa"></label>
+      <label for="fDelPw"><span>Mật khẩu xóa (nhập mật khẩu rồi bấm “Xóa dụng cụ”)</span><input id="fDelPw" type="password" autocomplete="off" maxlength="100" placeholder="Mật khẩu xóa"></label>
     </div>
     <div class="dlg-foot">
-      <button type="button" class="btn danger" id="btnDel">Xóa thiết bị</button>
+      <button type="button" class="btn danger" id="btnDel">Xóa dụng cụ</button>
       <span class="spacer"></span>
       <button type="button" class="btn" id="btnCancel">Đóng</button>
       <button type="submit" class="btn primary" id="btnSave">Lưu</button>
@@ -817,7 +819,7 @@ function ago(ts){
 }
 
 /* ---------- Trạng thái ---------- */
-function typeLabel(t){return TYPES[t]?TYPES[t].label:"Thiết bị khác"}
+function typeLabel(t){return TYPES[t]?TYPES[t].label:"Dụng cụ khác"}
 function typeColor(t){return TYPES[t]?TYPES[t].color:"var(--muted)"}
 function info(it){
   var cyc=parseInt(it.cycle,10);
@@ -1011,7 +1013,7 @@ function writeErrText(ex){
   if(c==="cors")return "Google không cho trang đọc kết quả. Kiểm tra bản triển khai đã để “Ai có quyền truy cập: Bất kỳ ai” chưa.";
   if(c==="not_json")return "Apps Script trả về trang web thay vì dữ liệu. Kiểm tra quyền truy cập “Bất kỳ ai” của bản triển khai.";
   if(c==="server_error")return "Apps Script báo lỗi: "+((ex&&ex.detail)||"không rõ")+".";
-  if(c==="quota_exceeded")return "Kho dữ liệu đã đầy. Hãy xóa bớt thiết bị không còn dùng rồi thử lại.";
+  if(c==="quota_exceeded")return "Kho dữ liệu đã đầy. Hãy xóa bớt dụng cụ không còn dùng rồi thử lại.";
   if(c==="invalid_argument")return "Không lưu được. Có thể tài khoản của bạn chỉ có quyền xem; nhờ chủ trang cấp quyền Contributor trở lên.";
   if(c==="unavailable"||c==="resource_exhausted")return "Kho dữ liệu tạm thời chưa phản hồi. Thử lại sau ít giây.";
   return "Không lưu được thay đổi. Thử lại sau.";
@@ -1057,12 +1059,12 @@ function renderSide(){
   box.appendChild(h("div",{class:"side-sec",text:"Bộ lọc nhanh"}));
   var onList=S.view==="list";
   var fn=h("div",{class:"nav"});
-  [["all","Tất cả thiết bị","list",c.all,null],["overdue","Quá hạn","alert",c.overdue,"var(--crit)"],["soon","Sắp đến hạn","clock",c.soon,"var(--warn-mark)"],["ok","Còn hạn","check",c.ok,"var(--ok-mark)"],["fail","Không đạt","ban",c.fail,"var(--fail)"]].forEach(function(d){
+  [["all","Tất cả dụng cụ","list",c.all,null],["overdue","Quá hạn","alert",c.overdue,"var(--crit)"],["soon","Sắp đến hạn","clock",c.soon,"var(--warn-mark)"],["ok","Còn hạn","check",c.ok,"var(--ok-mark)"],["fail","Không đạt","ban",c.fail,"var(--fail)"]].forEach(function(d){
     var active=onList&&S.status===d[0]&&(d[0]!=="all"||S.type==="all");
     fn.appendChild(navItem(d[1],d[3],d[2],active,function(){S.status=d[0];if(d[0]==="all")S.type="all";setView("list")},d[4]));
   });
   box.appendChild(fn);
-  box.appendChild(h("div",{class:"side-sec",text:"Loại thiết bị"}));
+  box.appendChild(h("div",{class:"side-sec",text:"Tất cả dụng cụ"}));
   var tn=h("div",{class:"nav"});
   TYPE_KEYS.forEach(function(k){
     tn.appendChild(navItem(TYPES[k].label,c.type[k],TYPES[k].icon,onList&&S.type===k,function(){S.type=k;S.status="all";setView("list")},TYPES[k].color));
@@ -1139,13 +1141,13 @@ function actBlock(limit,withAll){
   return h("section",{style:"display:flex;flex-direction:column;gap:10px"},[head,list]);
 }
 function emptyState(){
-  var kids=[h("h2",{text:S.plant==="all"?"Chưa có thiết bị nào trong sổ":"Chưa có thiết bị nào của "+plantLabel(S.plant)}),
+  var kids=[h("h2",{text:S.plant==="all"?"Chưa có dụng cụ nào trong sổ":"Chưa có dụng cụ nào của "+plantLabel(S.plant)}),
     h("p",{text:S.canWrite
-      ?"Thêm ủng, găng, sào hoặc thảm cách điện bằng số hiệu và ngày thử nghiệm gần nhất. Hạn thử tiếp theo được tính theo chu kỳ: ủng và găng 6 tháng, sào và thảm 12 tháng. Chu kỳ này sửa được cho từng thiết bị."
-      :"Chưa có dữ liệu. Chủ trang sẽ thêm thiết bị vào sổ."})];
+      ?"Thêm ủng, găng, sào hoặc thảm cách điện bằng số hiệu và ngày thử nghiệm gần nhất. Hạn thử tiếp theo được tính theo chu kỳ: ủng và găng 6 tháng, sào và thảm 12 tháng. Chu kỳ này sửa được cho từng dụng cụ."
+      :"Chưa có dữ liệu. Chủ trang sẽ thêm dụng cụ vào sổ."})];
   if(S.canWrite){
     kids.push(h("div",{class:"row"},[
-      h("button",{type:"button",class:"btn primary",onclick:function(){openDlg("add")}},[ico("plus",16),"Thêm thiết bị đầu tiên"]),
+      h("button",{type:"button",class:"btn primary",onclick:function(){openDlg("add")}},[ico("plus",16),"Thêm dụng cụ đầu tiên"]),
       h("button",{type:"button",class:"btn",onclick:loadSamples},["Nạp 4 dòng dữ liệu mẫu"])]));
     kids.push(h("p",{class:"sub",text:"Dữ liệu mẫu có nhãn “Mẫu” và xóa được bằng một nút."}));
   }
@@ -1162,7 +1164,7 @@ function countStatus(list){var c={all:list.length,ok:0,soon:0,overdue:0,fail:0};
 function warnSelect(){
   var sel=h("select",{"aria-label":"Nhắc trước bao nhiêu ngày"},[15,30,45,60].map(function(n){return h("option",{value:String(n),text:n+" ngày"})}));
   sel.value=String(S.warn);
-  sel.setAttribute("data-tip","Thiết bị còn ≤ "+S.warn+" ngày tới hạn thử được tính là Sắp đến hạn; còn trên "+S.warn+" ngày là Còn hạn.");
+  sel.setAttribute("data-tip","Dụng cụ còn ≤ "+S.warn+" ngày tới hạn thử được tính là Sắp đến hạn; còn trên "+S.warn+" ngày là Còn hạn.");
   sel.addEventListener("change",function(){S.warn=parseInt(this.value,10)||30;try{localStorage.setItem(LS_WARN,String(S.warn))}catch(e){}render()});
   return sel;
 }
@@ -1174,14 +1176,14 @@ function dashTop(){
     h("h2",{class:"dash-title",text:all?"Dashboard chung":"Dashboard "+plantLabel(S.plant)}),
     h("p",{class:"dash-sub",text:all
       ?"Tất cả dụng cụ an toàn điện của Nhà máy Ialy và Nhà máy Ialy mở rộng. Bấm vào ô nhà máy để mở dashboard riêng."
-      :"Thiết bị của "+plantLabel(S.plant)+". Bấm vào số liệu để xem danh sách chi tiết."})
+      :"Dụng cụ của "+plantLabel(S.plant)+". Bấm vào số liệu để xem danh sách chi tiết."})
   ]);
   var acts=[];
-  if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm primary",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm thiết bị"]));
+  if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm primary",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm dụng cụ"]));
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:openImport},[ico("upload",14),"Nhập Excel"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openBatchPicker,title:"Chọn đợt thử nghiệm của từng nhà máy"},[ico("doc",14),"Tạo thông báo thử nghiệm"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:exportExcel},[ico("download",14),"Xuất Excel"]));
-  var wtip="Thiết bị còn ≤ "+S.warn+" ngày tới hạn thử được tính là Sắp đến hạn; còn trên "+S.warn+" ngày là Còn hạn. Đổi số ngày để nhắc sớm hoặc muộn hơn.";
+  var wtip="Dụng cụ còn ≤ "+S.warn+" ngày tới hạn thử được tính là Sắp đến hạn; còn trên "+S.warn+" ngày là Còn hạn. Đổi số ngày để nhắc sớm hoặc muộn hơn.";
   acts.push(h("label",{class:"warn-lb","data-tip":wtip},[h("span",{class:"warn-i"},["Nhắc trước",ico("info",14)]),warnSelect()]));
   var today=todayISO();
   var dayTile=h("div",{class:"today-tile","aria-label":"Hôm nay, "+WEEKDAYS[new Date().getDay()]+" "+fmt(today),"data-tip":"Hôm nay"},[ico("calendar",13),h("span",{text:WEEKDAYS[new Date().getDay()]+","}),h("b",{text:fmt(today)})]);
@@ -1205,7 +1207,7 @@ function dueCols(n){
   for(var i=0;i<n;i++){var d=new Date(Date.UTC(y,m+i,1)),mm=d.getUTCMonth()+1,yy=d.getUTCFullYear();cols.push({label:"T"+mm,full:"Tháng "+mm+"/"+yy,key:yy+"-"+pad(mm)})}
   return cols;
 }
-/* Ngày đến hạn cụ thể theo từng mốc: trả về mảng {iso: số thiết bị} */
+/* Ngày đến hạn cụ thể theo từng mốc: trả về mảng {iso: số dụng cụ} */
 function dueDates(list,cols){
   var out=cols.map(function(){return {}});
   list.forEach(function(it){
@@ -1221,7 +1223,7 @@ function mergeDates(arr){var o={};arr.forEach(function(x){for(var k in x)o[k]=(o
 function dateTip(groups,j){
   var all=mergeDates(groups.map(function(g){return g.dates[j]})),days=Object.keys(all).sort();
   return days.map(function(d){
-    var parts=groups.filter(function(g){return g.dates[j][d]}).map(function(g){return g.name+": "+g.dates[j][d]+" thiết bị"});
+    var parts=groups.filter(function(g){return g.dates[j][d]}).map(function(g){return g.name+": "+g.dates[j][d]+" dụng cụ"});
     return (d==="none"?"Chưa có ngày thử":"Ngày "+fmt(d))+" – "+parts.join(" · ");
   }).join("\n");
 }
@@ -1242,7 +1244,7 @@ function nxStack(series,cols){
   var tot=cols.map(function(c,i){var t=0;series.forEach(function(s){t+=s.vals[i]});if(t>max)max=t;return t});
   var yMax=Math.max(4,Math.ceil(max*1.12/4)*4);
   function X(i){return L+iw*(i+.5)/n}function Y(v){return T+ih*(1-v/yMax)}
-  var sv=svgEl("svg",{viewBox:"0 0 "+W+" "+H,class:"nx-svg nx-stack",role:"img","aria-label":"Số thiết bị đến hạn theo tháng, cột chồng theo nhà máy"});
+  var sv=svgEl("svg",{viewBox:"0 0 "+W+" "+H,class:"nx-svg nx-stack",role:"img","aria-label":"Số dụng cụ đến hạn theo tháng, cột chồng theo nhà máy"});
   for(var k=0;k<=4;k++){var gv=yMax*k/4,gy=Y(gv);
     sv.appendChild(svgEl("line",{x1:L,x2:W-R,y1:gy,y2:gy,stroke:"rgba(91,62,190,.14)","stroke-dasharray":k?"3 5":"0"}));
     sv.appendChild(svgEl("text",{x:L-8,y:gy+4,"text-anchor":"end",class:"ax"},String(gv)));}
@@ -1278,7 +1280,7 @@ function nxDonut(segs,centerN,centerL){
   var acc=0,gap=live.length>1?3:0;
   live.forEach(function(s){
     var fr=s.n/tot,len=Math.max(fr*C-gap,.5);
-    var c=svgEl("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:s.color,"stroke-width":T,"stroke-dasharray":f1(len)+" "+f1(C),"stroke-dashoffset":f1(-acc*C),transform:"rotate(-90 "+cx+" "+cy+")","data-tip":s.label+": "+s.n+" thiết bị",class:"nx-glow"+(s.onclick?" seg":""),style:"--gc:"+s.color});
+    var c=svgEl("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:s.color,"stroke-width":T,"stroke-dasharray":f1(len)+" "+f1(C),"stroke-dashoffset":f1(-acc*C),transform:"rotate(-90 "+cx+" "+cy+")","data-tip":s.label+": "+s.n+" dụng cụ",class:"nx-glow"+(s.onclick?" seg":""),style:"--gc:"+s.color});
     if(s.onclick)c.addEventListener("click",s.onclick);
     sv.appendChild(c);acc+=fr;
   });
@@ -1289,7 +1291,7 @@ function nxDonut(segs,centerN,centerL){
 function nxLegList(segs){
   return h("ul",{class:"nx-leg"},segs.map(function(s){
     var kids=[h("i",{style:"--c:"+s.color}),h("span",{text:s.label}),h("b",{text:String(s.n)})];
-    return h("li",{},[s.onclick?h("button",{type:"button",onclick:s.onclick,"aria-label":s.label+": "+s.n+" thiết bị, xem danh sách"},kids):h("span",{},kids)]);
+    return h("li",{},[s.onclick?h("button",{type:"button",onclick:s.onclick,"aria-label":s.label+": "+s.n+" dụng cụ, xem danh sách"},kids):h("span",{},kids)]);
   }));
 }
 function nxDonutCard(cls,title,right,segs,n,label,extra){
@@ -1323,7 +1325,7 @@ function batchRow(b,before,showPlant,bi){
     h("span",{class:"stt-n","aria-label":"Số thứ tự "+((bi||0)+1),text:String((bi||0)+1)}),
     h("div",{class:"nx-bt-d"},b.over?[h("b",{text:"!"}),h("span",{text:"Quá hạn"})]:[h("b",{text:d.slice(8,10)}),h("span",{text:"Th "+(+d.slice(5,7))+"/"+d.slice(2,4)})]),
     h("div",{class:"nx-bt-m"},[
-      h("div",{class:"nx-bt-t"},[b.over?null:h("span",{class:"nx-bt-date",text:fmt(d)}),showPlant===false?null:h("span",{class:"nx-bt-p",text:PLANTS[b.plant].label}),h("b",{text:b.items.length+" thiết bị"})]),
+      h("div",{class:"nx-bt-t"},[b.over?null:h("span",{class:"nx-bt-date",text:fmt(d)}),showPlant===false?null:h("span",{class:"nx-bt-p",text:PLANTS[b.plant].label}),h("b",{text:b.items.length+" dụng cụ"})]),
       h("div",{class:"nx-bt-s",text:mix}),
       h("div",{class:"nx-bt-w",text:when})
     ]),
@@ -1338,7 +1340,7 @@ function nxBatches(list){
     :h("p",{class:"d-note",text:"Không có đợt thử nghiệm nào trong 12 tháng tới."});
   var bc=nxCard("w c7 nx-batch-card","Đợt thử nghiệm sắp tới:",null,[
     h("p",{class:"d-note",style:"margin-top:-6px",text:"Gom theo nhà máy và ngày đến hạn trong 12 tháng tới. Bấm “Tạo thông báo” để lập văn bản cho đúng đợt đó."}),body]);
-  bc.querySelector("h3").appendChild(h("span",{class:"nx-h3n",text:bs.length+" đợt - "+nDev+" thiết bị"}));
+  bc.querySelector("h3").appendChild(h("span",{class:"nx-h3n",text:bs.length+" đợt - "+nDev+" dụng cụ"}));
   return bc;
 }
 /* Cửa sổ chọn đợt: mở từ nút "Tạo thông báo thử nghiệm" ở đầu dashboard */
@@ -1349,10 +1351,10 @@ function openBatchPicker(){
   plants.forEach(function(k){
     var mine=bs.filter(function(b){return b.plant===k}),n=0;mine.forEach(function(b){n+=b.items.length});
     var sec=h("section",{class:"bp-sec",style:"--pc:"+BT_COL[k]},[
-      h("div",{class:"bp-h"},[h("span",{class:"bp-dot"}),h("h3",{text:PLANTS[k].label+":"}),h("span",{class:"bp-n",text:mine.length?mine.length+" đợt - "+n+" thiết bị":"Không có đợt nào"})])
+      h("div",{class:"bp-h"},[h("span",{class:"bp-dot"}),h("h3",{text:PLANTS[k].label+":"}),h("span",{class:"bp-n",text:mine.length?mine.length+" đợt - "+n+" dụng cụ":"Không có đợt nào"})])
     ]);
     if(mine.length)sec.appendChild(h("div",{class:"nx-bts bp-list"},mine.map(function(b,i){return batchRow(b,closeBatchPicker,false,i)})));
-    else sec.appendChild(h("p",{class:"d-note",text:"Không có thiết bị nào quá hạn hoặc đến hạn trong 12 tháng tới."}));
+    else sec.appendChild(h("p",{class:"d-note",text:"Không có dụng cụ nào quá hạn hoặc đến hạn trong 12 tháng tới."}));
     box.appendChild(sec);
   });
   var d=$("btDlg");try{d.showModal()}catch(e){d.setAttribute("open","")}
@@ -1363,16 +1365,16 @@ function nxReview(c){
     return h("button",{type:"button",class:"nx-rt",style:"--c:"+d[2],onclick:function(){goList(d[0])}},[h("b",{text:String(c[d[0]])}),h("span",{text:d[1]})]);
   });
   var top=rows().filter(function(r){return r.i.status!=="ok"});
-  var list=h("div",{class:"nx-list nx-scroll",tabindex:"0","aria-label":"Danh sách "+top.length+" thiết bị cần xử lý, cuộn để xem thêm"},top.length?top.map(function(r,ri){
+  var list=h("div",{class:"nx-list nx-scroll",tabindex:"0","aria-label":"Danh sách "+top.length+" dụng cụ cần xử lý, cuộn để xem thêm"},top.length?top.map(function(r,ri){
     var it=r.it,when=r.i.status==="fail"?"Thử "+fmt(it.testDate):(r.i.next?fmt(r.i.next):"Thiếu ngày thử");
     return h("button",{type:"button",class:"nx-li",onclick:function(){openDlg("edit",it.id)}},[
       h("span",{class:"stt-n","aria-label":"Số thứ tự "+(ri+1),text:String(ri+1)}),
       h("i",{style:"--c:"+ST_COLOR[r.i.status]}),
       h("span",{},[h("span",{class:"serial",text:it.serial||"—"}),h("small",{text:typeLabel(it.type)+(S.plant==="all"&&PLANTS[it.plant]?" · "+PLANTS[it.plant].short:"")})]),
       h("span",{class:"r"},[h("span",{class:"pill p-"+r.i.status,text:STATUS_LABEL[r.i.status]}),h("small",{text:when})])]);
-  }):[h("p",{class:"d-note",text:"Không có thiết bị cần xử lý."})]);
+  }):[h("p",{class:"d-note",text:"Không có dụng cụ cần xử lý."})]);
   return nxCard("w c5 nx-rv-card","Cần xử lý",h("button",{type:"button",class:"nx-link",onclick:function(){setView("schedule")}},["Xem lịch thử",ico("upright",14)]),[h("div",{class:"nx-rts"},tiles),
-    top.length?h("div",{class:"nx-scroll-h"},[h("span",{text:"Tất cả "+top.length+" thiết bị cần xử lý"}),top.length>5?h("span",{text:"Cuộn để xem thêm ↓"}):null]):null,list]);
+    top.length?h("div",{class:"nx-scroll-h"},[h("span",{text:"Tất cả "+top.length+" dụng cụ cần xử lý"}),top.length>5?h("span",{text:"Cuộn để xem thêm ↓"}):null]):null,list]);
 }
 function viewOverview(){
   var v=h("div",{class:"view"}),all=S.plant==="all";
@@ -1389,28 +1391,28 @@ function viewOverview(){
       return function(x){if(k!=="all"){S.plant=k;try{localStorage.setItem(LS_PLANT,k)}catch(e){}}goList(x)};
     };
     var ac=countStatus(S.items);
-    g.appendChild(nxDonutCard("c4","Tất cả 2 nhà máy",h("button",{type:"button",class:"nx-tot nx-tot-link","data-tip":"Xem danh sách tất cả thiết bị",onclick:function(){goList("all")}},[ac.all+" thiết bị",ico("upright",13)]),statusSegs(ac,plantStatus("all")),ac.all,"thiết bị",
-      h("button",{type:"button",class:"nx-link",onclick:function(){goList("all")}},["Xem danh sách thiết bị",ico("upright",14)])));
+    g.appendChild(nxDonutCard("c4","Tất cả 2 nhà máy",h("button",{type:"button",class:"nx-tot nx-tot-link","data-tip":"Xem danh sách tất cả dụng cụ",onclick:function(){goList("all")}},[ac.all+" dụng cụ",ico("upright",13)]),statusSegs(ac,plantStatus("all")),ac.all,"dụng cụ",
+      h("button",{type:"button",class:"nx-link",onclick:function(){goList("all")}},["Xem danh sách dụng cụ",ico("upright",14)])));
     PLANT_KEYS.forEach(function(k){
       var pc=countStatus(S.items.filter(function(it){return it.plant===k}));
-      g.appendChild(nxDonutCard("c4",PLANTS[k].label,h("button",{type:"button",class:"nx-tot nx-tot-link",style:"--lc:"+P_COL[k],"data-tip":"Mở dashboard "+PLANTS[k].label,"aria-label":pc.all+" thiết bị, mở dashboard "+PLANTS[k].label,onclick:function(){openPlant(k)}},[pc.all+" thiết bị",ico("upright",13)]),statusSegs(pc,plantStatus(k)),pc.all,"thiết bị",
+      g.appendChild(nxDonutCard("c4",PLANTS[k].label,h("button",{type:"button",class:"nx-tot nx-tot-link",style:"--lc:"+P_COL[k],"data-tip":"Mở dashboard "+PLANTS[k].label,"aria-label":pc.all+" dụng cụ, mở dashboard "+PLANTS[k].label,onclick:function(){openPlant(k)}},[pc.all+" dụng cụ",ico("upright",13)]),statusSegs(pc,plantStatus(k)),pc.all,"dụng cụ",
         h("button",{type:"button",class:"nx-link",style:"color:"+P_COL[k],onclick:function(){openPlant(k)}},["Mở dashboard "+PLANTS[k].label,ico("upright",14)])));
     });
   }else{
-    g.appendChild(nxDonutCard("c6","Theo loại thiết bị",h("span",{class:"nx-tot",text:c.all+" thiết bị"}),typeSegs(items),c.all,"thiết bị"));
-    g.appendChild(nxDonutCard("c6","Tình trạng",null,statusSegs(c,function(x){goList(x)}),c.all,"thiết bị"));
+    g.appendChild(nxDonutCard("c6","Theo loại dụng cụ",h("span",{class:"nx-tot",text:c.all+" dụng cụ"}),typeSegs(items),c.all,"dụng cụ"));
+    g.appendChild(nxDonutCard("c6","Tình trạng",null,statusSegs(c,function(x){goList(x)}),c.all,"dụng cụ"));
   }
   var stk=ser.map(function(sr,i){var k=all?PLANT_KEYS[i]:S.plant;return {name:sr.name,color:STACK_COL[k]||"#2563EB",vals:sr.vals,dates:dueDates(all?S.items.filter(function(it){return it.plant===k}):items,cols)}});
   var bigLeg=function(sr){var t=0;sr.vals.forEach(function(x){t+=x});return h("span",{class:"nx-big",style:"--c:"+sr.color},[h("i",{class:"sq"}),h("span",{text:sr.name}),h("b",{text:String(t)})])};
   g.appendChild(nxCard("w nx-due","Hạn thử 12 tháng tới",null,
-    [h("div",{class:"nx-bigs"},stk.map(bigLeg)),nxStack(stk,cols),h("p",{class:"d-note",text:(stk.length>1?"Phần xanh dương: "+stk[0].name+" · Phần tím nhạt: "+stk[1].name+" · Số trên đầu cột là tổng. ":"")+"Rê chuột vào cột để xem ngày đến hạn cụ thể. Cột đầu tiên là thiết bị đã quá hạn."})]));
+    [h("div",{class:"nx-bigs"},stk.map(bigLeg)),nxStack(stk,cols),h("p",{class:"d-note",text:(stk.length>1?"Phần xanh dương: "+stk[0].name+" · Phần tím nhạt: "+stk[1].name+" · Số trên đầu cột là tổng. ":"")+"Rê chuột vào cột để xem ngày đến hạn cụ thể. Cột đầu tiên là dụng cụ đã quá hạn."})]));
   /* Hàng 3: đợt thử nghiệm sắp tới + cần xử lý */
   g.appendChild(nxBatches(items));
   g.appendChild(nxReview(c));
   v.appendChild(g);
   if(all){
     var un=S.items.filter(function(it){return !PLANTS[it.plant]}).length;
-    if(un)v.appendChild(h("p",{class:"d-note",text:un+" thiết bị chưa gán nhà máy nên không nằm trong phần so sánh hai nhà máy. Mở thiết bị và chọn nhà máy để đưa vào dashboard riêng."}));
+    if(un)v.appendChild(h("p",{class:"d-note",text:un+" dụng cụ chưa gán nhà máy nên không nằm trong phần so sánh hai nhà máy. Mở dụng cụ và chọn nhà máy để đưa vào dashboard riêng."}));
   }
   v.appendChild(actBlock(5,true));
   return v;
@@ -1420,11 +1422,11 @@ function viewOverview(){
 function cell(label,kids,cls){return h("td",{"data-label":label,class:cls||false},kids)}
 function viewList(){
   var v=h("div",{class:"view"});
-  var search=h("div",{class:"search"},[ico("search",16),h("input",{id:"q",type:"search",placeholder:"Tìm số hiệu, vị trí, số biên bản…","aria-label":"Tìm kiếm thiết bị",autocomplete:"off",value:S.q,oninput:function(){S.q=this.value;renderListBody()}})]);
+  var search=h("div",{class:"search"},[ico("search",16),h("input",{id:"q",type:"search",placeholder:"Tìm số hiệu, vị trí, số biên bản…","aria-label":"Tìm kiếm dụng cụ",autocomplete:"off",value:S.q,oninput:function(){S.q=this.value;renderListBody()}})]);
   var st=h("div",{class:"seg",role:"group","aria-label":"Lọc theo trạng thái"},[["all","Tất cả"],["overdue","Quá hạn"],["soon","Sắp đến hạn"],["ok","Còn hạn"],["fail","Không đạt"]].map(function(d){
     return h("button",{type:"button","aria-pressed":S.status===d[0]?"true":"false",onclick:function(){S.status=d[0];render()}},[d[1]]);
   }));
-  var ty=h("div",{class:"seg",role:"group","aria-label":"Lọc theo loại thiết bị"},[["all","Mọi loại"],["boot","Ủng"],["glove","Găng"],["pen","Bút"],["pole","Sào"],["mat","Thảm"]].map(function(d){
+  var ty=h("div",{class:"seg",role:"group","aria-label":"Lọc theo loại dụng cụ"},[["all","Mọi loại"],["boot","Ủng"],["glove","Găng"],["pen","Bút"],["pole","Sào"],["mat","Thảm"]].map(function(d){
     return h("button",{type:"button","aria-pressed":S.type===d[0]?"true":"false",onclick:function(){S.type=d[0];render()}},[d[1]]);
   }));
   var tools=[search,st,ty];
@@ -1443,7 +1445,7 @@ function renderListBody(box){
   if(!scoped().length){box.appendChild(emptyState());return}
   var list=visible();
   if(!list.length){
-    box.appendChild(h("div",{class:"empty"},[h("h2",{text:"Không có thiết bị khớp bộ lọc"}),
+    box.appendChild(h("div",{class:"empty"},[h("h2",{text:"Không có dụng cụ khớp bộ lọc"}),
       h("button",{type:"button",class:"btn",onclick:function(){S.status="all";S.type="all";S.q="";render()}},["Bỏ bộ lọc"])]));
     return;
   }
@@ -1491,7 +1493,7 @@ function viewSchedule(){
   var fails=all.filter(function(r){return r.i.status==="fail"});
   var overdue=all.filter(function(r){return r.i.status==="overdue"});
   var rest=all.filter(function(r){return r.i.status==="soon"||r.i.status==="ok"}).sort(function(a,b){return a.i.next<b.i.next?-1:(a.i.next>b.i.next?1:0)});
-  if(fails.length)groups.push({title:"Không đạt · cần thử lại hoặc loại bỏ",bad:true,list:fails});
+  if(fails.length)groups.push({title:"Không đạt",bad:true,fail:true,list:fails});
   if(overdue.length)groups.push({title:"Quá hạn",bad:true,list:overdue});
   rest.forEach(function(r){
     var key=r.i.next.slice(0,7);
@@ -1499,7 +1501,7 @@ function viewSchedule(){
     byMonth[key].list.push(r);
   });
   groups.forEach(function(g){
-    var box=h("section",{class:"grp"},[h("div",{class:"grp-h"+(g.bad?" bad":"")},[h("span",{text:g.title}),h("span",{text:String(g.list.length)})])]);
+    var box=h("section",{class:"grp"},[h("div",{class:"grp-h"+(g.bad?" bad":"")},[h("span",{},[g.title,h("span",{class:"grp-n",text:" - có "+g.list.length+" dụng cụ "+(g.fail?"cần thử lại hoặc loại bỏ":"cần thử nghiệm")})])])]);
     g.list.forEach(function(r,si){
       var it=r.it,hasDate=!!r.i.next;
       var when=r.i.status==="fail"?"Kết quả không đạt ngày "+fmt(it.testDate):(r.i.bad?"Thiếu ngày thử nghiệm hợp lệ":"Hạn "+fmt(r.i.next)+" · "+rel(r.i.days));
@@ -1572,7 +1574,7 @@ function viewHistory(){
     h("div",{class:"hv-frow"},[search]),
     h("div",{class:"hv-frow"},[
       h("div",{class:"hv-f"},[h("span",{class:"hv-fl",text:"Năm"}),histSeg("Lọc theo năm","hYear",[["all","Tất cả"]].concat(ys.map(function(y){return [y,y]})))]),
-      h("div",{class:"hv-f"},[h("span",{class:"hv-fl",text:"Loại"}),histSeg("Lọc theo loại thiết bị","hType",[["all","Tất cả"],["boot","Ủng"],["glove","Găng"],["pen","Bút"],["pole","Sào"],["mat","Thảm"]])]),
+      h("div",{class:"hv-f"},[h("span",{class:"hv-fl",text:"Loại"}),histSeg("Lọc theo loại dụng cụ","hType",[["all","Tất cả"],["boot","Ủng"],["glove","Găng"],["pen","Bút"],["pole","Sào"],["mat","Thảm"]])]),
       h("div",{class:"hv-f"},[h("span",{class:"hv-fl",text:"Kết quả"}),histSeg("Lọc theo kết quả","hRes",[["all","Tất cả"],["pass","Đạt"],["fail","Không đạt"]])])
     ])
   ]));
@@ -1585,7 +1587,7 @@ function renderHistBody(box,kp){
   box=box||$("histBody");if(!box)return;kp=kp||$("hvKpi");
   box.textContent="";
   var ev=histFiltered();
-  /* Số lần thử của từng thiết bị (Lần 1, Lần 2…) */
+  /* Số lần thử của từng dụng cụ (Lần 1, Lần 2…) */
   var ord={};
   testEvents().forEach(function(e){(ord[e.it.id]=ord[e.it.id]||[]).push(e.date)});
   Object.keys(ord).forEach(function(k){ord[k].sort()});
@@ -1664,7 +1666,7 @@ function renderRail(){
   var today=todayISO();
   var warnSel=warnSelect();
   var acts=[];
-  if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm TB"]));
+  if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:function(){openDlg("add")}},[ico("plus",14),"Thêm dụng cụ"]));
   if(S.canWrite)acts.push(h("button",{type:"button",class:"btn sm",onclick:openImport},[ico("upload",14),"Nhập Excel"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:openNotice},[ico("doc",14),"Tạo thông báo thử nghiệm"]));
   if(S.items.length)acts.push(h("button",{type:"button",class:"btn sm",onclick:exportExcel},[ico("download",14),"Xuất Excel"]));
@@ -1679,13 +1681,13 @@ function renderRail(){
     h("div",{class:"tile"},[h("div",{class:"k",text:"Nhắc trước"}),warnSel])
   ]));
   var pb=h("div",{class:"pbar"},pct==null?[]:[h("i",{style:"left:"+Math.min(Math.max(pct,2),98)+"%"})]);
-  body.push(h("div",{class:"prog"},[h("div",{class:"prog-top"},[h("span",{text:"Thiết bị còn hạn"}),h("b",{text:pct==null?"—":valid+"/"+c.all})]),pb]));
+  body.push(h("div",{class:"prog"},[h("div",{class:"prog-top"},[h("span",{text:"Dụng cụ còn hạn"}),h("b",{text:pct==null?"—":valid+"/"+c.all})]),pb]));
   box.appendChild(h("section",{class:"card prof"},[h("div",{class:"banner"}),h("div",{class:"prof-body"},body)]));
 
   var up=rows().filter(function(r){return r.i.next&&(r.i.status==="overdue"||r.i.status==="soon")}).sort(function(a,b){return a.i.next<b.i.next?-1:(a.i.next>b.i.next?1:0)});
   var upKids=[h("h3",{text:"Cần xử lý"})];
   if(!up.length){
-    upKids.push(h("p",{class:"up-s",text:"Không có thiết bị quá hạn hoặc sắp đến hạn."}));
+    upKids.push(h("p",{class:"up-s",text:"Không có dụng cụ quá hạn hoặc sắp đến hạn."}));
   }else{
     var upRows=up.map(function(r){
       var col=r.i.status==="overdue"?"var(--crit)":(r.i.status==="soon"?"var(--warn-mark)":"var(--accent)");
@@ -1693,7 +1695,7 @@ function renderRail(){
       return h("div",{class:"up-row"},[
         h("span",{class:"up-ic",style:"--c:"+col},[ico(icn,18)]),
         h("div",{style:"min-width:0"},[
-          h("div",{class:"up-t"},[TYPES[r.it.type]?TYPES[r.it.type].short:"TB"," · ",h("span",{class:"serial",text:r.it.serial||"—"})].concat((S.plant==="all"&&PLANTS[r.it.plant])?[" · ",h("span",{style:"white-space:nowrap",text:PLANTS[r.it.plant].short})]:[])),
+          h("div",{class:"up-t"},[TYPES[r.it.type]?TYPES[r.it.type].short:"DC"," · ",h("span",{class:"serial",text:r.it.serial||"—"})].concat((S.plant==="all"&&PLANTS[r.it.plant])?[" · ",h("span",{style:"white-space:nowrap",text:PLANTS[r.it.plant].short})]:[])),
           h("div",{class:"up-s",text:WEEKDAYS[wkOf(r.i.next)]+", "+fmt(r.i.next)+" · "+rel(r.i.days)})
         ])
       ]);
@@ -1703,8 +1705,8 @@ function renderRail(){
   box.appendChild(h("section",{class:"card rcard"},upKids));
 
   var dueWeek=rows().filter(function(r){return r.i.next&&r.i.days>=0&&r.i.days<=7}).length;
-  var wtxt=!c.all?"Thêm thiết bị để theo dõi lịch thử nghiệm.":
-    (dueWeek+" thiết bị đến hạn trong 7 ngày tới"+(c.overdue?" và "+c.overdue+" thiết bị đã quá hạn.":"."));
+  var wtxt=!c.all?"Thêm dụng cụ để theo dõi lịch thử nghiệm.":
+    (dueWeek+" dụng cụ đến hạn trong 7 ngày tới"+(c.overdue?" và "+c.overdue+" dụng cụ đã quá hạn.":"."));
   box.appendChild(h("section",{class:"week"},[h("div",{class:"wi"},[ico("sparkle",18)]),h("h3",{text:"Tuần này cần làm gì"}),h("p",{text:wtxt})]));
 }
 
@@ -1773,7 +1775,7 @@ function openDlg(mode,id){
   D.hist=it&&Array.isArray(it.history)?it.history.filter(function(e){return e&&validISO(e.testDate)}).map(function(e){return Object.assign({},e)}):[];
   var ro=!S.canWrite;
   showErr("");
-  $("dlgTitle").textContent=mode==="add"?"Thêm thiết bị":(mode==="retest"?"Ghi nhận thử nghiệm mới":"Chi tiết thiết bị");
+  $("dlgTitle").textContent=mode==="add"?"Thêm dụng cụ":(mode==="retest"?"Ghi nhận thử nghiệm mới":"Chi tiết dụng cụ");
   var t=it&&TYPES[it.type]?it.type:"boot";
   $("fType").value=t;
   $("fPlant").value=it?(it.plant||""):(PLANTS[S.plant]?S.plant:"");
@@ -1794,7 +1796,7 @@ function openDlg(mode,id){
   $("btnSave").hidden=ro;
   $("btnSave").textContent=mode==="add"?"Thêm vào sổ":(mode==="retest"?"Lưu kết quả thử":"Lưu thay đổi");
   $("btnDel").hidden=ro||mode!=="edit";
-  $("btnDel").textContent="Xóa thiết bị";$("delBox").hidden=!(S.mode==="sheet"&&!ro&&mode==="edit");$("fDelPw").value="";
+  $("btnDel").textContent="Xóa dụng cụ";$("delBox").hidden=!(S.mode==="sheet"&&!ro&&mode==="edit");$("fDelPw").value="";
   $("btnCancel").textContent=ro?"Đóng":"Hủy";
   renderHist(it,mode);updateNext();
   var dlg=$("dlg");
@@ -1809,8 +1811,8 @@ function onSubmit(ev){
   var it=D.id?findItem(D.id):null;
   var plant=$("fPlant").value,type=$("fType").value,serial=$("fSerial").value.trim(),date=$("fDate").value,cyc=parseInt($("fCycle").value,10),err="";
   if(!PLANTS[plant])err="Chọn nhà máy.";
-  else if(!TYPES[type])err="Chọn loại thiết bị.";
-  else if(!serial)err="Nhập số hiệu thiết bị.";
+  else if(!TYPES[type])err="Chọn loại dụng cụ.";
+  else if(!serial)err="Nhập số hiệu dụng cụ.";
   else if(!validISO(date))err="Nhập ngày thử nghiệm.";
   else if(date>todayISO())err="Ngày thử nghiệm không được sau hôm nay.";
   else if(!(cyc>=1&&cyc<=60))err="Chu kỳ thử phải từ 1 đến 60 tháng.";
@@ -1847,11 +1849,11 @@ function onDelete(){
   if(needPw){
     if(S.guard!==true){showErr("Apps Script trên Google vẫn là bản cũ, chưa có mật khẩu xóa nên trang không cho xóa. Hãy dán Code.gs mới vào Apps Script rồi triển khai “Phiên bản mới”.");return}
     pw=$("fDelPw").value;
-    if(!pw){showErr("Hãy nhập mật khẩu xóa rồi bấm “Xóa thiết bị”.");$("fDelPw").focus();return}
+    if(!pw){showErr("Hãy nhập mật khẩu xóa rồi bấm “Xóa dụng cụ”.");$("fDelPw").focus();return}
   }
   showErr("");btn.disabled=true;
-  Promise.resolve(store.remove(D.id,pw)).then(function(){closeDlg();toast("Đã xóa thiết bị")})
-    .catch(function(ex){showErr(writeErrText(ex));D.delArmed=false;btn.textContent="Xóa thiết bị";if(needPw&&ex&&ex.code==="bad_delete_code")$("fDelPw").select()})
+  Promise.resolve(store.remove(D.id,pw)).then(function(){closeDlg();toast("Đã xóa dụng cụ")})
+    .catch(function(ex){showErr(writeErrText(ex));D.delArmed=false;btn.textContent="Xóa dụng cụ";if(needPw&&ex&&ex.code==="bad_delete_code")$("fDelPw").select()})
     .then(function(){btn.disabled=false});
 }
 
@@ -1914,7 +1916,7 @@ function buildXlsx(head,data,widths){
   return zipStore([
     ["[Content_Types].xml",X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
     ["_rels/.rels",X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ["xl/workbook.xml",X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Thiết bị" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+    ["xl/workbook.xml",X+'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Dụng cụ" sheetId="1" r:id="rId1"/></sheets></workbook>'],
     ["xl/_rels/workbook.xml.rels",X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
     ["xl/styles.xml",X+'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'],
     ["xl/worksheets/sheet1.xml",sheet]
@@ -1963,7 +1965,7 @@ function voltNum(v){var m=/(\d+(?:[.,]\d+)?)/.exec(String(v||""));return m?parse
 /* Hiển thị điện áp trên web: "26,5 kV", "40 kV", "0,4 kV" — số và kV luôn nằm liền nhau */
 function voltText(v){var t=String(v||"").trim();if(!t)return "";return t.replace(/\s*kv$/i,"\u00a0kV")}
 function voltShort(v){return String(v||"").trim().replace(/\s+kv$/i,"kV")}
-/* Thiết bị của nhà máy đã chọn: quá hạn, chưa có ngày thử, hoặc hạn thử đến hết tháng của ngày thử nghiệm. Bỏ thiết bị "Không đạt" và dữ liệu mẫu. */
+/* Dụng cụ của nhà máy đã chọn: quá hạn, chưa có ngày thử, hoặc hạn thử đến hết tháng của ngày thử nghiệm. Bỏ dụng cụ "Không đạt" và dữ liệu mẫu. */
 function tbGroups(plant,date){
   if(!PLANTS[plant]||!validISO(date))return [];
   var lim=monthEnd(date);
@@ -2003,7 +2005,7 @@ function renderNotice(){
   var groups=tbGroups(plant,date),lim=monthEnd(date),n=0,on=0;
   groups.forEach(function(g){g.items.forEach(function(it){n++;if(!TB.off[it.id])on++})});
   if(!n){box.appendChild(h("p",{class:"tb-note",text:"Không có dụng cụ nào của "+plantLabel(plant)+" quá hạn hoặc đến hạn thử từ nay đến "+fmt(lim)+"."}));go.disabled=true;return}
-  box.appendChild(h("p",{class:"tb-note"},["Dụng cụ của ",h("b",{text:plantLabel(plant)})," quá hạn hoặc có hạn thử đến ",h("b",{text:fmt(lim)}),". Bỏ tích thiết bị không đưa đi thử. Đã chọn ",h("b",{text:on+"/"+n}),"."]));
+  box.appendChild(h("p",{class:"tb-note"},["Dụng cụ của ",h("b",{text:plantLabel(plant)})," quá hạn hoặc có hạn thử đến ",h("b",{text:fmt(lim)}),". Bỏ tích dụng cụ không đưa đi thử. Đã chọn ",h("b",{text:on+"/"+n}),"."]));
   var tb=h("tbody");
   groups.forEach(function(g,gi){
     tb.appendChild(h("tr",{class:"tb-g"},[h("td",{class:"tb-c",text:TB_ROMAN[gi]}),h("td",{colspan:"5",text:g.name})]));
@@ -2148,8 +2150,8 @@ function buildSoXlsx(list){
   }
   var head=X.head.replace(/(<c r="P2"[^>]*>)<v>[^<]*<\/v>/,'$1<v>'+(S.warn||30)+'</v>');
   var H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-  /* Trang tính 2: mọi lần thử của từng thiết bị (lần hiện tại + lịch sử) */
-  var hh=["Nhà máy","Loại thiết bị","Số hiệu","Mã hiệu","Lần thử","Ngày thử nghiệm","Kết quả","Số biên bản","Đơn vị thử nghiệm","Chu kỳ (tháng)","Ghi chú"];
+  /* Trang tính 2: mọi lần thử của từng dụng cụ (lần hiện tại + lịch sử) */
+  var hh=["Nhà máy","Loại dụng cụ","Số hiệu","Mã hiệu","Lần thử","Ngày thử nghiệm","Kết quả","Số biên bản","Đơn vị thử nghiệm","Chu kỳ (tháng)","Ghi chú"];
   var hr=['<row r="1" ht="30" customHeight="1">'+hh.map(function(t,k){return txt(String.fromCharCode(65+k)+"1",18,t)}).join("")+'</row>'],hn=1;
   items.forEach(function(it){
     var hist=Array.isArray(it.history)?it.history.slice():[];
@@ -2179,7 +2181,7 @@ function buildSoXlsx(list){
   ]);
 }
 function downloadTemplate(){
-  var head=["Nhà máy","Loại thiết bị","Số hiệu","Mã hiệu","Cấp điện áp","Vị trí đặt","Ngày thử nghiệm","Chu kỳ (tháng)","Kết quả","Số biên bản","Đơn vị thử nghiệm","Ghi chú"];
+  var head=["Nhà máy","Loại dụng cụ","Số hiệu","Mã hiệu","Cấp điện áp","Vị trí đặt","Ngày thử nghiệm","Chu kỳ (tháng)","Kết quả","Số biên bản","Đơn vị thử nghiệm","Ghi chú"];
   var data=[
     ["Nhà máy Ialy","Găng tay cách điện","(Ví dụ) G-001","YS-101-94-03","22 kV","Gian máy H1","08/10/2026",6,"Đạt","BB-01","PXSC","Dòng này là ví dụ, xóa trước khi nhập"],
     ["Nhà máy Ialy mở rộng","Bút thử điện","(Ví dụ) B-001","275HP","500 kV","TTĐK","08/10/2026",6,"Đạt","","PXSC",""]
@@ -2280,7 +2282,7 @@ function impVolt(v){
   if(typeof v==="number")return String(v).replace(".",",")+" kV";
   return String(v==null?"":v).trim();
 }
-/* So khớp với thiết bị đã có (cùng nhà máy, loại, số hiệu): sổ được cập nhật đúng theo file. Cột có trong file mà ô để trống thì xóa dữ liệu ô đó. */
+/* So khớp với dụng cụ đã có (cùng nhà máy, loại, số hiệu): sổ được cập nhật đúng theo file. Cột có trong file mà ô để trống thì xóa dữ liệu ô đó. */
 var IMP_LABELS={model:"mã hiệu",voltage:"điện áp",location:"vị trí",testDate:"ngày thử",cycle:"chu kỳ",result:"kết quả",report:"số biên bản",lab:"đơn vị thử",note:"ghi chú"};
 function impShow(k,v){
   if(v===""||v==null)return "trống";
@@ -2330,7 +2332,7 @@ function parseImport(table,defPlant){
     var cnt=0,m={};(table[r]||[]).forEach(function(c,i){var k=impHeader(c);if(k&&!(k in m)){m[k]=i;cnt++}});
     if(m.serial!==undefined&&m.type!==undefined&&m.testDate!==undefined){hi=r;map=m}
   }
-  if(hi<0)return {error:"Không tìm thấy dòng tiêu đề. File cần có tối thiểu các cột: Loại thiết bị, Số hiệu, Ngày thử nghiệm."};
+  if(hi<0)return {error:"Không tìm thấy dòng tiêu đề. File cần có tối thiểu các cột: Loại dụng cụ, Số hiệu, Ngày thử nghiệm."};
   var has={};Object.keys(map).forEach(function(k){has[k]=true});
   var seen={},have={},fileKeys={};S.items.forEach(function(o){have[(o.plant||"")+"|"+o.type+"|"+fold(o.serial)]=o});
   var today=todayISO(),out=[];
@@ -2343,7 +2345,7 @@ function parseImport(table,defPlant){
     if(/^\(ví dụ\)/i.test(serial))continue;
     var type=impType(String(g("type"))),plant=map.plant===undefined?(defPlant||""):impPlant(String(g("plant")),defPlant),date=impDate(g("testDate")),cyc=parseInt(g("cycle"),10),err="";
     if(!serial)err="Thiếu số hiệu";
-    else if(!type)err="Loại thiết bị không nhận ra: “"+String(g("type")).trim()+"”";
+    else if(!type)err="Loại dụng cụ không nhận ra: “"+String(g("type")).trim()+"”";
     else if(!PLANTS[plant])err=plant==="?"?"Nhà máy không nhận ra: “"+String(g("plant")).trim()+"”":"Chưa chọn nhà máy";
     else if(!date)err="Ngày thử nghiệm không hợp lệ (dùng dạng 31/12/2026)";
     else if(date>today)err="Ngày thử nghiệm sau hôm nay";
@@ -2425,7 +2427,7 @@ function runImport(){
   if((!list.length&&!dels.length)||IMP.busy||!S.canWrite)return;
   if(dels.length&&S.mode==="sheet"){
     if(S.guard!==true){impError("Apps Script trên Google vẫn là bản cũ, chưa có mật khẩu xóa nên trang không cho xóa. Hãy dán Code.gs mới vào Apps Script rồi triển khai “Phiên bản mới”.");return}
-    pw=$("impPw").value;if(!pw){impError("Hãy nhập mật khẩu xóa để xóa các thiết bị không có trong file.");$("impPw").focus();return}
+    pw=$("impPw").value;if(!pw){impError("Hãy nhập mật khẩu xóa để xóa các dụng cụ không có trong file.");$("impPw").focus();return}
   }
   var total=list.length+dels.length;
   IMP.busy=true;impError("");$("impGo").disabled=true;$("impCancel").disabled=true;
