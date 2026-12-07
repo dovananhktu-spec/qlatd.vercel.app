@@ -1617,7 +1617,7 @@ function renderHistBody(box,kp){
     if(e.result==="fail")nFail++;
     if(e.date>last)last=e.date;
   });
-  keys.sort(function(a,b){var ga=groups[a],gb=groups[b];if(ga.date!==gb.date)return ga.date<gb.date?1:-1;return PLANT_KEYS.indexOf(ga.plant)-PLANT_KEYS.indexOf(gb.plant)});
+  keys.sort(function(a,b){var ga=groups[a],gb=groups[b];if(ga.date!==gb.date)return ga.date<gb.date?1:-1;return PLANT_KEYS.indexOf(gb.plant)-PLANT_KEYS.indexOf(ga.plant)});
   if(kp){kp.textContent="";
     [["Đợt thử",keys.length,"calendar",""],["Lượt thử",ev.length,"list",""],["Đạt",ev.length-nFail,"check","ok"],["Không đạt",nFail,"ban",nFail?"bad":""],["Lần thử gần nhất",last?fmt(last):"—","clock",""]].forEach(function(d){
       kp.appendChild(h("div",{class:"hv-kpi"+(d[3]?" "+d[3]:"")},[h("span",{class:"hv-ki"},[ico(d[2],16)]),h("div",{},[h("span",{class:"hv-kl",text:d[0]}),h("b",{text:String(d[1])})])]));
@@ -1628,7 +1628,7 @@ function renderHistBody(box,kp){
       h("button",{type:"button",class:"btn",onclick:function(){S.hYear="all";S.hType="all";S.hRes="all";S.hQ="";render()}},["Bỏ bộ lọc"])]));
     return;
   }
-  /* Bảng lịch sử: mỗi dòng là một lần thử, xếp theo ngày mới nhất; các đợt xen kẽ nền để dễ phân biệt */
+  /* Bảng lịch sử: mỗi dòng là một lần thử; đợt mới nhất ở trên cùng, số đợt đánh theo thời gian (Đợt 1 là đợt sớm nhất); các đợt xen kẽ nền để dễ phân biệt */
   var all=S.plant==="all";
   var heads=["Stt","Ngày thử"],colW=[4,9];
   if(all){heads.push("Nhà máy");colW.push(9)}
@@ -1640,7 +1640,7 @@ function renderHistBody(box,kp){
     var g=groups[k],gf=g.list.filter(function(e){return e.result==="fail"}).length;
     var gc={};g.list.forEach(function(e){gc[e.it.type]=(gc[e.it.type]||0)+1});
     tbody.appendChild(h("tr",{class:"hv-grow hv-"+g.plant+(gi%2?" hv-alt":"")},[h("td",{colspan:String(heads.length)},[h("div",{class:"hv-gh"},[
-      h("span",{class:"hv-gno",text:"Đợt "+(gi+1)}),
+      h("span",{class:"hv-gno",text:"Đợt "+(keys.length-gi)}),
       h("b",{class:"hv-gd",text:WEEKDAYS[wkOf(g.date)]+", "+fmt(g.date)}),
       h("span",{class:"hv-gp",text:plantLabel(g.plant)}),
       h("span",{class:"hv-gt",text:TYPE_KEYS.filter(function(t){return gc[t]}).map(function(t){return gc[t]+" "+TYPES[t].short.toLowerCase()}).join(", ")}),
