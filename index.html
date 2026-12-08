@@ -1741,20 +1741,21 @@ function nxNext(items){
     h("div",{class:"a-hacts"},acts)
   ]);
   /* Quy trình: 1 thông báo → 2 đem đi thử → 3 ghi kết quả → 4 scan. Bước tự đánh dấu theo việc đã làm trên web và theo ngày thử. */
-  var fl=flowAll()[flowKey(b)]||{},cur=!fl.notice?1:(!b.over&&today<d?2:3);
+  var fl=flowAll()[flowKey(b)]||{};
   var noticeArg={plant:b.plant,date:b.over?today:b.date,only:b.items.map(function(it){return it.id})};
   var steps=[
-    {t:"Gửi thông báo thử nghiệm lên D-Office",s:fl.notice?"Đã tạo văn bản ngày "+fmt(fl.notice):"Tạo văn bản Word cho "+n+" dụng cụ",a:"Tạo thông báo",f:function(){openNotice(noticeArg)}},
+    {t:"Tạo thông báo thử nghiệm D-Office",s:fl.notice?"Đã tạo văn bản ngày "+fmt(fl.notice):"Tạo văn bản Word cho "+n+" dụng cụ",a:fl.notice?"Tạo lại thông báo":"Tạo thông báo",f:function(){openNotice(noticeArg)}},
     {t:"Đem dụng cụ đi thử",s:b.over?"Đã quá hạn, cần đem đi thử sớm":WEEKDAYS[wkOf(d)]+", "+fmt(d)},
-    {t:"Ghi kết quả cả đợt",s:"Ghi ngày thử mới cho "+n+" dụng cụ một lần",a:S.canWrite?"Ghi kết quả":null,f:function(){openBatchRecord(b)}},
+    {t:"Ghi kết quả cả đợt",s:"Ghi ngày thử mới cho "+n+" dụng cụ một lần"},
     {t:"Tải bản scan biên bản",s:"Lưu vào Hồ sơ scan · "+plantName}
   ];
   var ol=h("ol",{class:"a-steps"},steps.map(function(x,i){
-    var k=i+1,st=k<cur?"done":(k===cur?"cur":"todo");
+    /* Bước 1 là nút tạo thông báo; bước 2–4 chỉ để nhắc việc, không phải làm xong bước trước mới tới bước sau */
+    var k=i+1,st=k===1?(fl.notice?"done cur":"cur"):"todo";
     return h("li",{class:"a-step "+st},[
-      h("span",{class:"a-sn","aria-hidden":"true"},st==="done"?[ico("check",14)]:[String(k)]),
-      h("div",{class:"a-sb"},[h("b",{text:x.t}),h("span",{text:x.s}),(st==="cur"&&x.a)?h("button",{type:"button",class:"a-slink",onclick:x.f},[x.a+" →"]):null]),
-      h("span",{class:"sr",text:st==="done"?"Đã xong":(st==="cur"?"Bước hiện tại":"Chưa tới")})
+      h("span",{class:"a-sn","aria-hidden":"true"},st==="done cur"?[ico("check",14)]:[String(k)]),
+      h("div",{class:"a-sb"},[h("b",{text:x.t}),h("span",{text:x.s}),x.a?h("button",{type:"button",class:"a-slink",onclick:x.f},[x.a+" →"]):null]),
+      k===1&&fl.notice?h("span",{class:"sr",text:"Đã tạo thông báo"}):null
     ]);
   }));
   /* Dòng nhắc theo lịch của bot Zalo (nhắc nhóm lúc 7:00 khi còn 7 ngày, báo lãnh đạo khi quá hạn 2 ngày) */
@@ -1763,7 +1764,7 @@ function nxNext(items){
   else if(b.days<=7)zl="Bot Zalo nhắc nhóm lúc 7:00 mỗi ngày từ "+fmt(addDays(d,-7)).slice(0,5)+" · báo lãnh đạo nếu quá hạn 2 ngày";
   else zl="Bot Zalo sẽ nhắc nhóm lúc 7:00 từ ngày "+fmt(addDays(d,-7))+" (trước hạn 7 ngày) · báo lãnh đạo nếu quá hạn 2 ngày";
   return h("section",{class:"a-hero","aria-label":"Đợt thử nghiệm tiếp theo"},[top,
-    h("div",{class:"a-flow"},[h("div",{class:"a-fh"},[h("span",{text:"QUY TRÌNH ĐỢT THỬ NGHIỆM"}),h("span",{class:"a-fh2",text:"Bước "+cur+"/4 · tự đánh dấu khi hoàn thành"})]),ol]),
+    h("div",{class:"a-flow"},[h("div",{class:"a-fh"},[h("span",{text:"QUY TRÌNH ĐỢT THỬ NGHIỆM"}),h("span",{class:"a-fh2",text:"Bước 1: tạo thông báo · bước 2–4: nhắc việc"})]),ol]),
     h("div",{class:"a-zl"},[ico("msg",14),zl])]);
 }
 /* Đợt thử nghiệm sắp tới: gom theo nhà máy + ngày đến hạn; quá hạn gom một đợt mỗi nhà máy */
