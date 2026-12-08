@@ -238,6 +238,41 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 /* Lịch thử: số dụng cụ trong tiêu đề nhóm */
 .grp-h:not(.bad)>span:first-child{color:var(--fg);font-weight:700}
 .grp-n{text-transform:none;letter-spacing:0;font-weight:700;font-size:13px}
+/* Hồ sơ scan */
+.sc-setup{padding:16px 18px;border:1px dashed var(--line);border-radius:12px;background:var(--surface)}
+.sc-setup h3{margin:0 0 6px;font-size:15px}.sc-setup p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.sc-setup.bad{border-color:var(--bad);background:var(--bad-bg)}.sc-setup.bad p{color:var(--bad)}
+.sc-up{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sc-up h3{margin:0;display:flex;align-items:center;gap:8px;font-size:15px}
+.sc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.sc-grid label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.sc-grid label.w2{grid-column:span 2}.sc-grid label.w4{grid-column:1/-1}
+.sc-drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px;border:2px dashed color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--accent) 5%,transparent);cursor:pointer;text-align:center;color:var(--accent)}
+.sc-drop b{color:var(--fg)}.sc-drop span{font-size:12.5px;color:var(--muted)}
+.sc-drop:hover,.sc-drop.on{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#scFile:focus-visible+.sc-drop{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sc-picked{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sc-picked li{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.sc-picked li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-picked small{color:var(--muted)}
+.sc-act{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sc-name{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:600;color:var(--fg);text-align:left;cursor:pointer}
+.sc-name:hover{color:var(--accent);text-decoration:underline}
+.sc-tbl td .sub{display:block;font-size:11.5px;color:var(--muted)}
+.sc-tbl td:nth-child(n+3){text-align:left}
+.sc-file{display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%}
+.sc-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-file i{font-style:normal;font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;color:#fff;background:#DC2626;flex:none}
+.sc-file i.img{background:#0EA5E9}
+.sc-tbl .acts{gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.btn.sc-del{color:var(--bad)}
+#scanDlg{width:min(1000px,96vw);max-height:94vh;padding:0}
+#scanDlg .scan-body{height:min(78vh,900px);background:#525659;display:flex;align-items:center;justify-content:center;overflow:auto}
+#scanDlg .scan-body img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+#scanDlg .scan-body iframe{width:100%;height:100%;border:0;background:#fff}
+#scanDlg .scan-body .a-sub,#scanDlg .scan-body .err{color:#fff}
+@media (max-width:760px){.sc-grid{grid-template-columns:1fr 1fr}.sc-grid label.w2{grid-column:1/-1}}
 /* Lịch sử thử nghiệm */
 .ok-t{color:var(--ok);font-weight:600}
 .bad-t{color:var(--bad);font-weight:600}
@@ -618,6 +653,11 @@ input,select,textarea{background:#FFFFFF}
   <aside class="rail" id="rail" aria-label="Tóm tắt"></aside>
 </div>
 
+<dialog id="scanDlg" aria-labelledby="scanTitle">
+  <div class="dlg-head"><div><h2 id="scanTitle">Hồ sơ scan</h2><p id="scanMeta" class="a-sub" style="margin:2px 0 0"></p></div>
+    <div style="display:flex;gap:8px;align-items:center"><button type="button" class="btn sm" id="scanDown">Tải về</button><button type="button" class="icon-btn" id="scanClose" aria-label="Đóng">&times;</button></div></div>
+  <div class="scan-body" id="scanBody"></div>
+</dialog>
 <dialog id="impDlg" aria-labelledby="impTitle">
   <div class="dlg-head"><h2 id="impTitle">Nhập dụng cụ từ Excel</h2><button type="button" class="icon-btn" id="impClose" aria-label="Đóng">&times;</button></div>
   <div class="imp-main">
@@ -751,10 +791,10 @@ var RANK={fail:0,overdue:1,soon:2,ok:3};
 var STATUS_LABEL={fail:"Không đạt",overdue:"Quá hạn",soon:"Sắp đến hạn",ok:"Còn hạn"};
 var WEEKDAYS=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
 var WK_SHORT=["CN","T2","T3","T4","T5","T6","T7"];
-var VIEWS=[["overview","tong-quan","Tổng quan","grid"],["list","danh-sach","Danh sách","list"],["schedule","lich-thu","Lịch thử","calendar"],["history","lich-su-thu","Lịch sử thử nghiệm","history"],["activity","hoat-dong","Hoạt động","activity"]];
+var VIEWS=[["overview","tong-quan","Tổng quan","grid"],["list","danh-sach","Danh sách","list"],["schedule","lich-thu","Lịch thử","calendar"],["history","lich-su-thu","Lịch sử thử nghiệm","history"],["scans","ho-so-scan","Hồ sơ scan","folder"],["activity","hoat-dong","Hoạt động","activity"]];
 var LS_ITEMS="ccdc.items.v1", LS_WARN="ccdc.warn", LS_CODE="ccdc.code";
 /* Dán URL ứng dụng web của Google Apps Script (kết thúc bằng /exec) vào đây. */
-var CONFIG={SCRIPT_URL:"https://script.google.com/macros/s/AKfycbzmUM5G25_RZKNrGPwwIVRKA2RNSSWPd180xLxksfQrRiUgg2yjHG6C8b1LTcfqG_Db/exec"};
+var CONFIG={SCAN_URL:"https://script.google.com/macros/s/AKfycbz3Chvj8TtvwZs9D9dmIwe8bjgxG2PSD1MSbo6Y9vMA_AVwqIeThygzOLdGDmP6OcEJHQ/exec",SCRIPT_URL:"https://script.google.com/macros/s/AKfycbzmUM5G25_RZKNrGPwwIVRKA2RNSSWPd180xLxksfQrRiUgg2yjHG6C8b1LTcfqG_Db/exec"};
 var S={hYear:"all",hType:"all",hRes:"all",hQ:"",items:[],loaded:false,note:"",mode:"pending",canWrite:true,view:"overview",status:"all",type:"all",q:"",warn:30,act:"all",syncedAt:null,plant:"all"};
 var D={mode:"add",id:null,cycleTouched:false,delArmed:false,hist:[]};
 var store=null,dlApi=null,loadTimer=null,toastTimer=null;
@@ -787,6 +827,9 @@ var ICONS={
   history:"M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5M12 8v4l3 2",
   chev:"M6 9l6 6 6-6",
   trash:"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+  folder:"M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z",
+  eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  refresh:"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",
   download:"M12 4v11M7 11l5 5 5-5M5 20h14",
   upload:"M12 16V5M7 9l5-5 5 5M5 20h14",
   search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
@@ -1119,11 +1162,11 @@ function renderMain(){
   if((S.mode==="db"||S.mode==="sheet")&&!S.canWrite)msgs.push("Bạn chỉ có quyền xem sổ này.");
   if(S.note)msgs.push(S.note);
   if(msgs.length)box.appendChild(h("div",{class:"notice",text:msgs.join(" ")}));
-  if(S.view!=="history")box.appendChild(plantBar());
+  if(S.view!=="history"&&S.view!=="scans")box.appendChild(plantBar());
   box.appendChild(h("div",{class:"tabs",role:"tablist","aria-label":"Chế độ xem"},VIEWS.map(function(v){
     return h("button",{type:"button",role:"tab",class:"tab","aria-selected":S.view===v[0]?"true":"false",onclick:function(){setView(v[0])}},[ico(v[3],16),v[2]]);
   })));
-  var view=S.view==="list"?viewList():(S.view==="schedule"?viewSchedule():(S.view==="activity"?viewActivity():(S.view==="history"?viewHistory():viewOverview())));
+  var view=S.view==="list"?viewList():(S.view==="schedule"?viewSchedule():(S.view==="activity"?viewActivity():(S.view==="history"?viewHistory():(S.view==="scans"?viewScans():viewOverview()))));
   box.appendChild(view);
 }
 
@@ -1701,6 +1744,189 @@ function renderHistBody(box,kp){
     h("thead",{},[h("tr",{},heads.map(function(t){return h("th",{text:t,scope:"col"})}))]),
     tbody
   ])]));
+}
+
+
+/* ---------- Hồ sơ scan (lưu trên Google Drive qua Apps Script riêng: CONFIG.SCAN_URL) ---------- */
+var SC={files:[],loaded:false,loading:false,err:"",role:"",year:"all",q:"",busy:"",upPlant:"",upDate:"",upTitle:"",upNote:"",picked:[]};
+var SC_MAX_MB=20;
+function scanCall(payload){
+  payload.code=getCode();
+  return fetch(CONFIG.SCAN_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
+    .then(function(r){return r.text()})
+    .then(function(t){var j;try{j=JSON.parse(t)}catch(e){throw {code:"not_json"}}if(!j||j.ok!==true)throw {code:(j&&j.error)||"server_error",message:j&&j.message};return j});
+}
+function scanErrText(e){
+  var c=e&&e.code;
+  if(c==="bad_code")return "Mã truy cập không hợp lệ với hồ sơ scan. Hãy đăng xuất và đăng nhập lại web bằng mã đang dùng.";
+  if(c==="read_only")return "Mã đang dùng chỉ có quyền xem hồ sơ scan.";
+  if(c==="too_big")return "File quá lớn (tối đa "+SC_MAX_MB+" MB mỗi file).";
+  if(c==="bad_type")return "Chỉ nhận file PDF hoặc ảnh (JPG, PNG…).";
+  if(c==="not_found")return "Không tìm thấy file (có thể đã bị xóa).";
+  if(c==="not_json")return "Không kết nối được Apps Script hồ sơ scan. Kiểm tra đường dẫn /exec và quyền “Bất kỳ ai”.";
+  return (e&&e.message)||"Có lỗi khi kết nối Apps Script hồ sơ scan.";
+}
+function scanLoad(force){
+  if(!CONFIG.SCAN_URL||SC.loading||(SC.loaded&&!force))return;
+  SC.loading=true;SC.err="";
+  scanCall({action:"list"}).then(function(r){SC.files=Array.isArray(r.files)?r.files:[];SC.role=r.role||"";SC.loaded=true},function(e){SC.err=scanErrText(e)})
+    .then(function(){SC.loading=false;if(S.view==="scans")render()});
+}
+function fmtSize(n){n=+n||0;return n>=1048576?(n/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+function scanIsImg(m){return /^image\//i.test(m||"")}
+function b64Blob(b64,mime){var bin=atob(b64),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:mime||"application/octet-stream"})}
+function fileB64(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var s=String(r.result);res(s.slice(s.indexOf(",")+1))};r.onerror=function(){rej({message:"Không đọc được file "+f.name})};r.readAsDataURL(f)})}
+function scanFetch(f){return scanCall({action:"get",id:f.id}).then(function(r){return b64Blob(r.file.data,r.file.mime)})}
+var scanUrl=null;
+function scanView(f){
+  var d=$("scanDlg"),body=$("scanBody");
+  $("scanTitle").textContent=f.title||f.name;
+  $("scanMeta").textContent=plantLabel(f.plant)+(f.date?" · Ngày thử nghiệm "+fmt(f.date):"")+" · "+f.name+" · "+fmtSize(f.size);
+  body.textContent="";body.appendChild(h("p",{class:"a-sub",text:"Đang tải bản scan…"}));
+  $("scanDown").onclick=function(){scanDownload(f)};
+  try{d.showModal()}catch(e){d.setAttribute("open","")}
+  scanFetch(f).then(function(blob){
+    if(scanUrl)URL.revokeObjectURL(scanUrl);scanUrl=URL.createObjectURL(blob);
+    body.textContent="";
+    body.appendChild(scanIsImg(f.mime)?h("img",{src:scanUrl,alt:f.title||f.name}):h("iframe",{src:scanUrl,title:f.title||f.name}));
+  },function(e){body.textContent="";body.appendChild(h("p",{class:"err",text:scanErrText(e)}))});
+}
+function scanDownload(f){
+  toast("Đang tải "+f.name+"…");
+  scanFetch(f).then(function(blob){
+    var u=URL.createObjectURL(blob),a=h("a",{href:u,download:f.name});document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u)},4000);
+  },function(e){toast(scanErrText(e))});
+}
+function scanDelete(f){
+  if(!window.confirm("Xóa hồ sơ scan “"+(f.title||f.name)+"” ("+plantLabel(f.plant)+")?\n\nFile được chuyển vào Thùng rác Google Drive, khôi phục được trong 30 ngày."))return;
+  SC.busy="del";render();
+  scanCall({action:"delete",id:f.id}).then(function(){SC.files=SC.files.filter(function(x){return x.id!==f.id});toast("Đã xóa "+(f.title||f.name))},function(e){toast(scanErrText(e))})
+    .then(function(){SC.busy="";render()});
+}
+function scanUpload(){
+  var pl=SC.upPlant,files=SC.picked.slice(),errEl=$("scErr");
+  function err(m){if(errEl){errEl.textContent=m;errEl.hidden=!m}}
+  if(!PLANTS[pl]){err("Chọn nhà máy của bản scan.");return}
+  if(!validISO(SC.upDate)){err("Chọn ngày thử nghiệm.");return}
+  if(!files.length){err("Chọn file scan cần tải lên.");return}
+  var big=files.filter(function(f){return f.size>SC_MAX_MB*1048576});
+  if(big.length){err("File lớn hơn "+SC_MAX_MB+" MB: "+big.map(function(f){return f.name}).join(", "));return}
+  err("");
+  var done=0,added=[];
+  (function next(i){
+    if(i>=files.length){
+      SC.files=added.concat(SC.files);SC.picked=[];SC.upTitle="";SC.upNote="";SC.busy="";
+      toast("Đã tải lên "+done+" file cho "+plantLabel(pl));render();return;
+    }
+    SC.busy="Đang tải lên "+(i+1)+"/"+files.length+": "+files[i].name;render();
+    var f=files[i];
+    fileB64(f).then(function(b64){
+      return scanCall({action:"upload",plant:pl,date:SC.upDate,title:SC.upTitle.trim()||f.name.replace(/\.[^.]+$/,""),note:SC.upNote.trim(),name:f.name,mime:f.type||(/\.pdf$/i.test(f.name)?"application/pdf":""),data:b64});
+    }).then(function(r){done++;added.unshift(r.file);next(i+1)},function(e){
+      SC.busy="";SC.files=added.concat(SC.files);render();
+      var m=$("scErr");if(m){m.textContent="Lỗi ở file "+f.name+": "+scanErrText(e)+(done?" (đã tải xong "+done+" file trước đó)":"");m.hidden=false}
+    });
+  })(0);
+}
+function scanPick(list){
+  var ok=[],bad=[];
+  Array.prototype.forEach.call(list||[],function(f){(/^(application\/pdf|image\/)/i.test(f.type)||/\.(pdf|jpe?g|png|heic|webp|tiff?)$/i.test(f.name)?ok:bad).push(f)});
+  SC.picked=SC.picked.concat(ok);
+  render();
+  if(bad.length)toast("Bỏ qua file không phải PDF/ảnh: "+bad.map(function(f){return f.name}).join(", "));
+}
+function viewScans(){
+  var v=h("div",{class:"view hv sc"});
+  v.appendChild(h("div",{class:"sec-row"},[h("h2",{class:"sec",text:"Hồ sơ scan thử nghiệm"}),h("span",{class:"meta"},[ico("folder",14),"Bản scan biên bản, bảng theo dõi sau khi thử nghiệm · lưu trên Google Drive"])]));
+  var pc={all:SC.files.length};PLANT_KEYS.forEach(function(k){pc[k]=SC.files.filter(function(f){return f.plant===k}).length});
+  v.appendChild(h("div",{class:"hv-plants",role:"group","aria-label":"Chọn nhà máy"},[["all","Cả 2 nhà máy"]].concat(PLANT_KEYS.map(function(k){return [k,PLANTS[k].label]})).map(function(d){
+    return h("button",{type:"button",class:"hv-pbtn hv-"+d[0],"aria-pressed":S.plant===d[0]?"true":"false",onclick:function(){setPlant(d[0])}},[h("i"),h("span",{text:d[1]}),SC.loaded?h("b",{text:String(pc[d[0]])}):null]);
+  })));
+  if(!CONFIG.SCAN_URL){
+    v.appendChild(h("div",{class:"sc-setup"},[h("h3",{text:"Chưa kết nối nơi lưu hồ sơ scan"}),
+      h("p",{text:"Cần cài Apps Script “Hồ sơ scan ATĐ” (file HoSoScan.gs) rồi gắn đường dẫn /exec của nó vào CONFIG.SCAN_URL ở đầu file index.html. Sau đó tab này sẽ tải lên, xem và tải về bản scan theo từng nhà máy."})]));
+    return v;
+  }
+  scanLoad(false);
+  if(SC.err){v.appendChild(h("div",{class:"sc-setup bad"},[h("p",{text:SC.err}),h("button",{type:"button",class:"btn sm",onclick:function(){SC.err="";scanLoad(true);render()}},[ico("refresh",14),"Thử lại"])]))}
+  /* Khung tải lên */
+  if(SC.role==="edit"){
+    if(!SC.upPlant)SC.upPlant=PLANTS[S.plant]?S.plant:"";
+    if(PLANTS[S.plant])SC.upPlant=S.plant;
+    if(!SC.upDate)SC.upDate=todayISO();
+    var fileIn=h("input",{type:"file",id:"scFile",multiple:true,accept:"application/pdf,image/*",class:"sr-only",onchange:function(){scanPick(this.files);this.value=""}});
+    var drop=h("label",{for:"scFile",class:"sc-drop"},[ico("upload",22),h("b",{text:"Bấm để chọn file scan"}),h("span",{text:"hoặc kéo thả vào đây · PDF, JPG, PNG · tối đa "+SC_MAX_MB+" MB/file"})]);
+    ["dragenter","dragover"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add("on")})});
+    ["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove("on")})});
+    drop.addEventListener("drop",function(e){scanPick(e.dataTransfer&&e.dataTransfer.files)});
+    var plSel=h("select",{id:"scPlant",onchange:function(){SC.upPlant=this.value}},[h("option",{value:"",text:"— Chọn nhà máy —"})].concat(PLANT_KEYS.map(function(k){return h("option",{value:k,text:PLANTS[k].label})})));
+    plSel.value=SC.upPlant;
+    v.appendChild(h("section",{class:"sc-up"},[
+      h("h3",{},[ico("upload",16),"Tải bản scan lên"]),
+      h("div",{class:"sc-grid"},[
+        h("label",{},[h("span",{text:"Nhà máy"}),plSel]),
+        h("label",{},[h("span",{text:"Ngày thử nghiệm"}),h("input",{type:"date",value:SC.upDate,max:todayISO(),oninput:function(){SC.upDate=this.value}})]),
+        h("label",{class:"w2"},[h("span",{text:"Tên hồ sơ"}),h("input",{type:"text",maxlength:"200",value:SC.upTitle,placeholder:"VD: Bảng theo dõi thử nghiệm dụng cụ – Trung tâm điều khiển",oninput:function(){SC.upTitle=this.value}})]),
+        h("label",{class:"w4"},[h("span",{text:"Ghi chú (không bắt buộc)"}),h("input",{type:"text",maxlength:"500",value:SC.upNote,placeholder:"VD: Biên bản số 12/TN, đơn vị thử PXSC",oninput:function(){SC.upNote=this.value}})])
+      ]),
+      fileIn,drop,
+      SC.picked.length?h("ul",{class:"sc-picked"},SC.picked.map(function(f,i){
+        return h("li",{},[ico(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?"doc":"eye",14),h("span",{text:f.name}),h("small",{text:fmtSize(f.size)}),
+          h("button",{type:"button",class:"hist-x","aria-label":"Bỏ "+f.name,onclick:function(){SC.picked.splice(i,1);render()}},["×"])]);
+      })):null,
+      h("p",{id:"scErr",class:"err",hidden:true}),
+      h("div",{class:"sc-act"},[
+        SC.busy&&SC.busy!=="del"?h("span",{class:"a-sub",text:SC.busy}):h("span",{class:"a-sub",text:SC.picked.length?"Sẽ tải "+SC.picked.length+" file lên "+(PLANTS[SC.upPlant]?PLANTS[SC.upPlant].label:"…"):"Chưa chọn file"}),
+        h("button",{type:"button",class:"btn primary",disabled:(SC.busy||!SC.picked.length)?true:null,onclick:scanUpload},[ico("upload",16),"Tải lên"])
+      ])
+    ]));
+  }
+  /* Danh sách */
+  var list=SC.files.filter(function(f){return S.plant==="all"||f.plant===S.plant});
+  list.sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||(b.uploadedAt||"").localeCompare(a.uploadedAt||"")});
+  var years={};list.forEach(function(f){if(f.date)years[f.date.slice(0,4)]=1});
+  var ys=Object.keys(years).sort().reverse();if(SC.year!=="all"&&!years[SC.year])SC.year="all";
+  var q=fold(SC.q||"").trim();
+  var shown=list.filter(function(f){
+    if(SC.year!=="all"&&(f.date||"").slice(0,4)!==SC.year)return false;
+    if(q&&fold([f.title,f.name,f.note,plantLabel(f.plant),f.date?fmt(f.date):""].join(" ")).indexOf(q)<0)return false;
+    return true;
+  });
+  v.appendChild(h("div",{class:"hv-filters"},[h("div",{class:"hv-frow"},[
+    h("div",{class:"search"},[ico("search",16),h("input",{type:"search",id:"scQ",placeholder:"Tìm tên hồ sơ, tên file, ghi chú…","aria-label":"Tìm hồ sơ scan",value:SC.q,oninput:function(){SC.q=this.value;var c=this.selectionStart;render();var n=$("scQ");if(n){n.focus();try{n.setSelectionRange(c,c)}catch(e){}}}})]),
+    h("div",{class:"hv-f"},[h("span",{class:"hv-fl",text:"Năm"}),h("div",{class:"seg",role:"group","aria-label":"Lọc theo năm"},[["all","Tất cả"]].concat(ys.map(function(y){return [y,y]})).map(function(d){
+      return h("button",{type:"button","aria-pressed":SC.year===d[0]?"true":"false",onclick:function(){SC.year=d[0];render()}},[d[1]]);
+    }))]),
+    h("button",{type:"button",class:"btn sm",disabled:SC.loading?true:null,onclick:function(){scanLoad(true);render()}},[ico("refresh",14),SC.loading?"Đang tải…":"Làm mới"])
+  ])]));
+  if(!SC.loaded){v.appendChild(h("p",{class:"a-sub",text:SC.loading?"Đang tải danh sách hồ sơ scan…":""}));return v}
+  if(!shown.length){v.appendChild(h("div",{class:"empty"},[h("h2",{text:list.length?"Không có hồ sơ khớp bộ lọc":"Chưa có hồ sơ scan nào"+(S.plant==="all"?"":" của "+plantLabel(S.plant))}),
+    h("p",{text:SC.role==="edit"?"Chọn nhà máy, ngày thử nghiệm và file scan ở khung phía trên rồi bấm “Tải lên”.":"Người có quyền sửa sẽ tải bản scan lên đây."})]));return v}
+  var all=S.plant==="all";
+  var heads=["Stt","Ngày thử nghiệm"].concat(all?["Nhà máy"]:[]).concat(["Tên hồ sơ","Tệp","Ngày tải lên",""]);
+  var colW=[5,12].concat(all?[11]:[]).concat([34,18,11,all?17:20]);
+  var tot=colW.reduce(function(a,b){return a+b},0);
+  var tb=h("tbody");
+  shown.forEach(function(f,i){
+    var cells=[cell("Stt",[String(i+1)],"num stt"),
+      cell("Ngày thử nghiệm",f.date?[h("b",{text:fmt(f.date)}),h("span",{class:"sub",text:WEEKDAYS[wkOf(f.date)]})]:["—"],"num date")];
+    if(all)cells.push(cell("Nhà máy",[h("span",{class:"hv-pchip hv-"+f.plant,text:plantShort(f.plant)})]));
+    cells.push(cell("Tên hồ sơ",[h("button",{type:"button",class:"sc-name",onclick:function(){scanView(f)}},[f.title||f.name]),f.note?h("span",{class:"sub",text:f.note}):null]));
+    cells.push(cell("Tệp",[h("span",{class:"sc-file"},[h("i",{class:scanIsImg(f.mime)?"img":"pdf",text:scanIsImg(f.mime)?"ẢNH":"PDF"}),h("span",{text:f.name})]),h("span",{class:"sub",text:fmtSize(f.size)})]));
+    cells.push(cell("Ngày tải lên",[f.uploadedAt?fmt(f.uploadedAt.slice(0,10)):"—"],"num"));
+    cells.push(h("td",{class:"cell-acts"},[h("div",{class:"acts"},[
+      h("button",{type:"button",class:"btn xs",onclick:function(){scanView(f)}},[ico("eye",13),"Xem"]),
+      h("button",{type:"button",class:"btn xs",onclick:function(){scanDownload(f)}},[ico("download",13),"Tải về"]),
+      SC.role==="edit"?h("button",{type:"button",class:"btn xs sc-del",disabled:SC.busy?true:null,"aria-label":"Xóa "+(f.title||f.name),onclick:function(){scanDelete(f)}},[ico("trash",13)]):null
+    ])]));
+    tb.appendChild(h("tr",{class:"hv-r-"+f.plant},cells));
+  });
+  v.appendChild(h("p",{class:"hv-cap",text:shown.length+" hồ sơ"+(SC.year!=="all"?" năm "+SC.year:"")+(all?"":" · "+plantLabel(S.plant))+". Bấm tên hồ sơ hoặc “Xem” để mở bản scan."}));
+  v.appendChild(h("div",{class:"tbl-wrap hv-tbl sc-tbl"},[h("table",{class:"tbl"},[
+    h("colgroup",{},colW.map(function(w){return h("col",{style:"width:"+(w/tot*100).toFixed(2)+"%"})})),
+    h("thead",{},[h("tr",{},heads.map(function(t){return h("th",{text:t,scope:"col"})}))]),tb])]));
+  return v;
 }
 
 /* Hoạt động */
@@ -2527,7 +2753,7 @@ function render(){
   var ae=document.activeElement,keepId=ae&&ae.id&&ae.id==="q"?ae.id:null,selS=0,selE=0;
   if(keepId){try{selS=ae.selectionStart;selE=ae.selectionEnd}catch(e){}}
   $("tip").hidden=true;
-  $("main").parentNode.classList.toggle("wide",S.view==="overview"||S.view==="history");
+  $("main").parentNode.classList.toggle("wide",S.view==="overview"||S.view==="history"||S.view==="scans");
   renderSide();renderMain();renderRail();
   if(keepId){var el=$(keepId);if(el){el.focus();try{el.setSelectionRange(selS,selE)}catch(e){}}}
 }
@@ -2545,6 +2771,9 @@ function wire(){
   $("impTpl").addEventListener("click",downloadTemplate);$("impFile").addEventListener("change",onImpFile);$("impPlant").addEventListener("change",onImpPlant);
   $("impGo").addEventListener("click",runImport);$("impCancel").addEventListener("click",closeImport);$("impClose").addEventListener("click",closeImport);
   $("impDlg").addEventListener("click",function(e){if(e.target===this)closeImport()});
+  (function(){var d=$("scanDlg");function cl(){try{d.close()}catch(e){d.removeAttribute("open")}}
+    $("scanClose").addEventListener("click",cl);d.addEventListener("click",function(e){if(e.target===this)cl()});
+    d.addEventListener("close",function(){$("scanBody").textContent="";if(scanUrl){URL.revokeObjectURL(scanUrl);scanUrl=null}});})();
   wireNotice();
   $("btClose").addEventListener("click",closeBatchPicker);$("btCancel").addEventListener("click",closeBatchPicker);
   $("btFree").addEventListener("click",function(){closeBatchPicker();openNotice()});
