@@ -1745,7 +1745,7 @@ function nxNext(items){
   var fl=flowAll()[flowKey(b)]||{};
   var noticeArg={plant:b.plant,date:b.over?today:b.date,only:b.items.map(function(it){return it.id})};
   var steps=[
-    {t:"Tạo thông báo thử nghiệm D‑Office",s:fl.notice?"Đã tạo văn bản ngày "+fmt(fl.notice):"Tạo văn bản Word cho "+n+" dụng cụ",a:"Tạo thông báo",f:function(){openNotice(noticeArg)}},
+    {t:"Tạo thông báo thử nghiệm D‑Office",s:"Tạo văn bản Word cho "+n+" dụng cụ",a:"Tạo thông báo",f:function(){openNotice(noticeArg)}},
     {t:"Đem dụng cụ đi thử",s:b.over?"Đã quá hạn, cần đem đi thử sớm":WEEKDAYS[wkOf(d)]+", "+fmt(d)},
     {t:"Ghi kết quả cả đợt",s:"Ghi ngày thử mới cho "+n+" dụng cụ một lần"},
     {t:"Tải bản scan biên bản",s:"Lưu vào Hồ sơ scan · "+plantName}
@@ -1756,7 +1756,7 @@ function nxNext(items){
     return h("li",{class:"a-step "+st},[
       h("span",{class:"a-sn","aria-hidden":"true"},[String(k)]),
       h("div",{class:"a-sb"},[h("b",{text:x.t}),h("span",{text:x.s}),x.a?h("button",{type:"button",class:"a-slink",onclick:x.f},[x.a+" →"]):null]),
-      k===1&&fl.notice?h("span",{class:"sr",text:"Đã tạo thông báo"}):null
+      null
     ]);
   }));
   /* Dòng nhắc theo lịch của bot Zalo (nhắc nhóm lúc 7:00 khi còn 7 ngày, báo lãnh đạo khi quá hạn 2 ngày) */
