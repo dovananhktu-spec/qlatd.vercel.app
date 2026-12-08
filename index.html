@@ -268,6 +268,8 @@ input:disabled,select:disabled,textarea:disabled{background:var(--surface-2);col
 .sc-tbl .sc-file{display:flex;width:100%}
 .sc-tbl .sc-file span{min-width:0;flex:1}
 .sc-auto{color:var(--accent)!important}
+.sc-namehint code{font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:600;color:var(--fg);background:var(--surface);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.sc-namehint small{font-size:11.5px}
 .sc-hint{margin:0;display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--muted);padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .sc-hint svg{flex:none;margin-top:2px;color:var(--accent)}
 #scEditDlg{width:min(520px,94vw)}
@@ -1880,6 +1882,16 @@ function scanUpload(){
     });
   })(0);
 }
+/* Xem trước tên tệp theo quy ước: [MÃ NM]_[dd-mm-yyyy]_[stt]_[tên-không-dấu].[đuôi] */
+var SC_MA={ialy:"IALY",ialymr:"IALYMR"};
+function scanSlug(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60).replace(/-+$/,"")||"Ho-so"}
+function scanNamePreview(){
+  var pl=SC.upPlant,code=SC_MA[pl]||"IALY…",d=validISO(SC.upDate)?SC.upDate.split("-").reverse().join("-"):"dd-mm-yyyy";
+  var f=SC.picked[0],ext=f?((f.name.match(/\.([A-Za-z0-9]{2,5})$/)||[])[1]||"pdf").toLowerCase():"pdf";
+  var t=SC.upTitle.trim()||(f&&!scanNameIsJunk(f.name)?f.name.replace(/\.[^.]+$/,""):"Hồ sơ thử nghiệm");
+  return code+"_"+d+"_01_"+scanSlug(t)+"."+ext;
+}
+function scanNamePreviewUpdate(){var e=$("scNamePrev");if(e)e.textContent=scanNamePreview()}
 /* Sửa thông tin hồ sơ (tên, nhà máy, ngày, ghi chú) */
 function scanEdit(f){
   var d=$("scEditDlg");
@@ -1932,12 +1944,14 @@ function viewScans(){
       h("h3",{},[ico("upload",16),"Tải bản scan lên"]),
       h("div",{class:"sc-grid"},[
         h("label",{},[h("span",{text:"Nhà máy"}),plSel]),
-        h("label",{},[h("span",{text:"Ngày thử nghiệm"}),h("input",{type:"date",value:SC.upDate,max:todayISO(),oninput:function(){SC.upDate=this.value}})]),
-        h("label",{class:"w2"},[h("span",{text:"Tên hồ sơ (để trống: tự đặt theo nhà máy và ngày)"}),h("input",{type:"text",maxlength:"200",value:SC.upTitle,placeholder:"VD: Bảng theo dõi thử nghiệm dụng cụ – Trung tâm điều khiển",oninput:function(){SC.upTitle=this.value}})]),
+        h("label",{},[h("span",{text:"Ngày thử nghiệm"}),h("input",{type:"date",value:SC.upDate,max:todayISO(),oninput:function(){SC.upDate=this.value;scanNamePreviewUpdate()}})]),
+        h("label",{class:"w2"},[h("span",{text:"Tên hồ sơ (để trống: tự đặt theo nhà máy và ngày)"}),h("input",{type:"text",maxlength:"200",value:SC.upTitle,placeholder:"VD: Bảng theo dõi thử nghiệm dụng cụ – Trung tâm điều khiển",oninput:function(){SC.upTitle=this.value;scanNamePreviewUpdate()}})]),
         h("label",{},[h("span",{},["Người tải lên ",h("b",{class:"req",text:"*"})]),h("input",{type:"text",id:"scWho",maxlength:"80",required:true,value:SC.upName,placeholder:"VD: Nguyễn Văn A",autocomplete:"name",oninput:function(){SC.upName=this.value}})]),
         h("label",{class:"w3"},[h("span",{text:"Ghi chú (không bắt buộc)"}),h("input",{type:"text",maxlength:"500",value:SC.upNote,placeholder:"VD: Biên bản số 12/TN, đơn vị thử PXSC",oninput:function(){SC.upNote=this.value}})])
       ]),
       SC.upPlant==="auto"?h("p",{class:"sc-hint"},[ico("search",14),"Hệ thống sẽ đọc chữ trong bản scan, so số hiệu dụng cụ (VD: G35-PX1-02IMR) với danh sách trên web để xếp vào đúng nhà máy. Nếu không đọc được, web sẽ báo để anh/chị chọn nhà máy."]):null,
+      h("p",{class:"sc-hint sc-namehint"},[ico("doc",14),h("span",{},["Tệp sẽ được tự đổi tên theo quy ước chung: ",h("code",{id:"scNamePrev",text:scanNamePreview()}),
+        h("br"),h("small",{text:"[Mã nhà máy: IALY / IALYMR]_[ngày-tháng-năm thử nghiệm]_[số thứ tự trong ngày]_[tên hồ sơ không dấu]"+(SC.upPlant==="auto"?" · mã nhà máy điền sau khi nhận diện":"")})])]),
       fileIn,drop,
       SC.picked.length?h("ul",{class:"sc-picked"},SC.picked.map(function(f,i){
         return h("li",{},[ico(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)?"doc":"eye",14),h("span",{text:f.name}),h("small",{text:fmtSize(f.size)}),
@@ -1981,7 +1995,7 @@ function viewScans(){
       cell("Ngày thử nghiệm",f.date?[h("b",{text:fmt(f.date)}),h("span",{class:"sub",text:WEEKDAYS[wkOf(f.date)]})]:["—"],"num date")];
     if(all)cells.push(cell("Nhà máy",[h("span",{class:"hv-pchip hv-"+f.plant,text:plantShort(f.plant)})]));
     cells.push(cell("Tên hồ sơ",[h("button",{type:"button",class:"sc-name",onclick:function(){scanView(f)}},[f.title||f.name]),f.note?h("span",{class:"sub",text:f.note}):null,f.auto?h("span",{class:"sub sc-auto",text:"🔍 "+f.auto}):null]));
-    cells.push(cell("Tệp",[h("span",{class:"sc-file"},[h("i",{class:scanIsImg(f.mime)?"img":"pdf",text:scanIsImg(f.mime)?"ẢNH":"PDF"}),h("span",{text:f.name})]),h("span",{class:"sub",text:fmtSize(f.size)})]));
+    cells.push(cell("Tệp",[h("span",{class:"sc-file",title:f.origName?"Tên gốc khi tải lên: "+f.origName:f.name},[h("i",{class:scanIsImg(f.mime)?"img":"pdf",text:scanIsImg(f.mime)?"ẢNH":"PDF"}),h("span",{text:f.name})]),h("span",{class:"sub",text:fmtSize(f.size)})]));
     cells.push(cell("Thời gian · Người tải lên",[h("b",{class:"sc-when",text:f.uploadedAt?fmtDT(f.uploadedAt):"—"}),h("span",{class:"sub sc-who"},[ico("user",11),f.uploader||"Không rõ"])]));
     cells.push(h("td",{class:"cell-acts"},[h("div",{class:"acts"},[
       h("button",{type:"button",class:"btn xs",onclick:function(){scanView(f)}},[ico("eye",13),"Xem"]),
