@@ -827,6 +827,7 @@ body{background:var(--bg);padding:0;min-height:100vh}
 .a-zl{display:flex;align-items:center;gap:8px;font-size:12px;color:#93A8C8}
 .a-hero.empty .a-hd{font-size:16px;font-weight:500;color:#C7D3E6}
 /* Cần xử lý + Lịch thử sắp tới */
+.a-cyc{margin-top:4px;font-size:12.5px;color:#64748B;display:flex;flex-direction:column;line-height:1.55}
 .a-cnt{margin-left:8px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;vertical-align:1px}
 .a-cnt.amber{background:#FEF3C7;color:#92400E}
 .a-cnt.indigo{background:#E0E7FF;color:#3730A3}
@@ -1407,10 +1408,6 @@ function renderSide(){
     tn.appendChild(navItem(TYPES[k].label,c.type[k],TYPES[k].icon,onList&&S.type===k,function(){S.type=k;S.status="all";setView("list")},TYPES[k].color));
   });
   box.appendChild(tn);
-  box.appendChild(h("div",{class:"side-sec",text:"Chu kỳ thử mặc định"}));
-  [["Ủng, găng, bút","6 tháng"],["Sào","12 tháng"],["Thảm","24 tháng"]].forEach(function(d){
-    box.appendChild(h("div",{class:"side-note"},[h("span",{text:d[0]}),h("b",{text:d[1]})]));
-  });
   if(S.canWrite&&S.items.some(function(i){return i.sample===true}))
     box.appendChild(h("div",{style:"padding-top:12px"},[h("button",{type:"button",class:"btn sm wide",onclick:clearSamples},["Xóa dữ liệu mẫu"])]));
 }
@@ -2119,8 +2116,15 @@ function viewOverview(){
   }
   var stk=ser.map(function(sr,i){var k=all?PLANT_KEYS[i]:S.plant;return {name:sr.name,color:STACK_COL[k]||"#2563EB",vals:sr.vals,dates:dueDates(all?S.items.filter(function(it){return it.plant===k}):items,cols)}});
   var bigLeg=function(sr){var t=0;sr.vals.forEach(function(x){t+=x});return h("span",{class:"nx-big",style:"--c:"+sr.color},[h("i",{class:"sq"}),h("span",{text:sr.name}),h("b",{text:String(t)})])};
-  g.appendChild(nxCard("w nx-due","Hạn thử 12 tháng tới",null,
-    [h("div",{class:"nx-bigs"},stk.map(bigLeg)),nxStack(stk,cols),h("p",{class:"d-note",text:(stk.length>1?"Phần xanh dương: "+stk[0].name+" · Phần tím nhạt: "+stk[1].name+" · Số trên đầu cột là tổng. ":"")+"Rê chuột vào cột để xem ngày đến hạn cụ thể. Cột đầu tiên là dụng cụ đã quá hạn."})]));
+  var dueCard=nxCard("w nx-due","Hạn thử 12 tháng tới",null,
+    [h("div",{class:"nx-bigs"},stk.map(bigLeg)),nxStack(stk,cols),h("p",{class:"d-note",text:(stk.length>1?"Phần xanh dương: "+stk[0].name+" · Phần tím nhạt: "+stk[1].name+" · Số trên đầu cột là tổng. ":"")+"Rê chuột vào cột để xem ngày đến hạn cụ thể. Cột đầu tiên là dụng cụ đã quá hạn."})]);
+  var dh=dueCard.querySelector("h3");
+  var dw=h("div");dh.parentNode.insertBefore(dw,dh);dw.appendChild(dh);dw.appendChild(h("div",{class:"a-cyc"},[h("span",{text:"Chu kỳ thử:"})].concat((function(){
+    /* Dụng cụ có cùng chu kỳ ghi chung một dòng */
+    var by={},order=[];["boot","glove","pen","pole","mat"].forEach(function(k){var c=TYPES[k].cycle;if(!by[c]){by[c]=[];order.push(c)}by[c].push(TYPES[k].label)});
+    return order.map(function(c){var t=by[c].map(function(l,i){return i?l.charAt(0).toLowerCase()+l.slice(1):l}).join(", ");return h("span",{text:"- "+t+": "+c+" tháng"})});
+  })())));
+  g.appendChild(dueCard);
   /* Hàng 3: đợt thử nghiệm sắp tới + cần xử lý */
   g.appendChild(nxReview(c));
   g.appendChild(nxBatches(items));
