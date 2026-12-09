@@ -1773,10 +1773,8 @@ function nxNext(items){
     ]);
   }));
   /* Dòng nhắc theo lịch của bot Zalo (nhắc nhóm lúc 7:00 khi còn 7 ngày, báo lãnh đạo khi quá hạn 2 ngày) */
-  var zl;
-  if(b.over)zl="Bot Zalo đã nhắc nhóm lúc 7:00 từ ngày "+fmt(addDays(d,-7))+" (trước hạn 7 ngày) · nay đã quá hạn "+(-b.days)+" ngày nên theo lịch bot báo tiếp cho lãnh đạo (khi quá hạn từ 2 ngày mà chưa ghi thử nghiệm)";
-  else if(b.days<=7)zl="Bot Zalo nhắc nhóm lúc 7:00 mỗi ngày từ "+fmt(addDays(d,-7)).slice(0,5)+" · báo lãnh đạo nếu quá hạn 2 ngày";
-  else zl="Bot Zalo sẽ nhắc nhóm lúc 7:00 từ ngày "+fmt(addDays(d,-7))+" (trước hạn 7 ngày) · báo lãnh đạo nếu quá hạn 2 ngày";
+  /* Web tự tính: ngày bot bắt đầu nhắc nhóm phụ trách = hạn thử trừ 7 ngày */
+  var zl="Bot Zalo nhắc nhóm phụ trách lúc 7:00 ngày "+fmt(addDays(d,-7)).slice(0,5)+" · báo lãnh đạo nếu để quá hạn 2 ngày";
   return h("section",{class:"a-hero","aria-label":"Đợt thử nghiệm tiếp theo"},[top,
     h("div",{class:"a-flow"},[h("div",{class:"a-fh"},[h("span",{text:"QUY TRÌNH ĐỢT THỬ NGHIỆM"}),h("span",{class:"a-fh2",text:"Bấm nút ở bước 1, 3, 4 để làm · bước 2: nhắc việc"})]),ol]),
     h("div",{class:"a-zl"},[h("span",{class:"a-on","aria-hidden":"true"}),zl])]);
