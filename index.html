@@ -720,7 +720,13 @@ body{background:var(--bg);padding:0;min-height:100vh}
 .a-capo{color:#1D4ED8;font-weight:700}
 .a-foot{margin-top:28px;padding-top:16px;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;justify-content:center;text-align:center;gap:4px 16px;font-size:12.5px;color:#64748B}
 .a-foot b{color:#334155}
-.a-brand{display:flex;align-items:center;gap:10px;padding:0 0 22px}
+.a-brand{display:flex;align-items:center;gap:10px;padding:6px;margin:0 -6px 16px;border:0;border-radius:12px;background:transparent;text-align:left;cursor:pointer;color:inherit;font:inherit;width:calc(100% + 12px)}
+.a-brand:hover{background:#13294A}
+.a-home{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid #0B1D36;background:#0B1D36;color:#FFFFFF;font:600 12.5px var(--font-ui);cursor:pointer}
+.a-home:hover{background:#1B3A66}
+.a-caprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.a-caprow .a-home{min-height:28px;padding:0 10px;font-size:12px}
+.a-mhome{appearance:none;display:flex;align-items:center;gap:10px;border:0;background:none;color:#fff;font:inherit;padding:0;cursor:pointer}
 .a-logo{width:40px;height:40px;border-radius:11px;background:#F59E0B;color:#0B1D36;display:grid;place-items:center;flex:none}
 .a-logo svg{stroke-width:2.2}
 .a-logo.sm{width:32px;height:32px;border-radius:9px}
@@ -1124,6 +1130,7 @@ var ICONS={
   msg:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",
   doc:"M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6",
   grid:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  home:"M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5",
   list:"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
   calendar:"M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
   activity:"M3 12h4l3-8 4 16 3-8h4",
@@ -1381,6 +1388,17 @@ function writeErrText(ex){
 }
 
 /* ---------- Điều hướng ---------- */
+/* Bấm "Tổng quan": về trang chủ, cuộn lên đầu và tải lại dữ liệu mới nhất từ sổ */
+var homeBusy=false;
+function goHome(){
+  if(S.view!=="overview")setView("overview");
+  try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}
+  if(homeBusy||!store||!store.refresh)return;
+  homeBusy=true;toast("Đang làm mới…");
+  Promise.resolve(store.refresh()).then(function(){
+    homeBusy=false;S.syncedAt=new Date();render();toast("Đã làm mới dữ liệu");
+  },function(){homeBusy=false;toast("Chưa làm mới được, thử lại sau ít giây")});
+}
 function setView(v){
   if(v!=="list")S.only=null;
   S.view=v;
@@ -1407,11 +1425,11 @@ function navItem(label,count,icon,active,onclick,color){
 function renderSide(){
   var st=stats(),c=st.c,box=$("side");box.textContent="";
   box.appendChild(h("div",{class:"a-org"},[h("span",{text:"Công ty Thủy điện Ialy"}),h("b",{text:"Phân xưởng Vận hành Ialy"})]));
-  box.appendChild(h("div",{class:"a-brand"},[h("span",{class:"a-logo"},[ico("brand",24)]),
+  box.appendChild(h("button",{type:"button",class:"a-brand","aria-label":"Về trang chủ",title:"Về trang chủ",onclick:goHome},[h("span",{class:"a-logo"},[ico("brand",24)]),
     h("div",{class:"a-btx"},[h("span",{class:"a-bk"},["Ứng dụng tra cứu",h("br"),"thời hạn sử dụng"]),h("b",{text:"Dụng cụ an toàn điện"})])]));
   var nav=h("nav",{class:"nav","aria-label":"Chế độ xem"});
   VIEWS.forEach(function(v){
-    nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){setView(v[0])}},[ico(v[3],18),v[2]]));
+    nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){v[0]==="overview"?goHome():setView(v[0])}},[ico(v[3],18),v[2]]));
   });
   box.appendChild(nav);
   box.appendChild(h("div",{class:"side-sec",text:"Nhà máy"}));
@@ -1454,7 +1472,7 @@ function renderMain(){
   var live=S.mode==="db"?"Đồng bộ":(S.mode==="sheet"?"Google Sheets":(S.mode==="local"?"Cục bộ":"Đang kết nối"));
   function liveChip(){return h("span",{class:"chip"+((S.mode==="db"||S.mode==="sheet")?" live":"")},[h("span",{class:"dot"}),live])}
   /* Điện thoại: dải tên ứng dụng (thanh bên bị ẩn) */
-  box.appendChild(h("div",{class:"a-mbar"},[h("span",{class:"a-logo sm"},[ico("brand",18)]),h("b",{text:"Dụng cụ an toàn điện"}),liveChip()]));
+  box.appendChild(h("div",{class:"a-mbar"},[h("button",{type:"button",class:"a-mhome",onclick:goHome,"aria-label":"Về trang chủ"},[h("span",{class:"a-logo sm"},[ico("brand",18)]),h("b",{text:"Dụng cụ an toàn điện"})]),liveChip()]));
   var q=h("input",{id:"q",type:"search",placeholder:"Tìm số hiệu, vị trí…","aria-label":"Tìm dụng cụ theo số hiệu, vị trí, loại",autocomplete:"off",value:S.q,oninput:function(){
     S.q=this.value;
     if(S.view!=="list"){S.status="all";S.type="all";S.only=null;setView("list")}else renderListBody();
@@ -1470,7 +1488,7 @@ function renderMain(){
   var sub=viewSub(S.view),now=new Date();
   box.appendChild(h("header",{class:"a-head"},[
     h("div",{class:"a-htop"},[
-      h("div",{class:"a-ht"},[h("div",{class:"a-cap",text:WEEKDAYS[now.getDay()]+", "+fmt(todayISO())}),h("h1",{text:VIEW_TITLE[S.view]||VIEW_TITLE.overview}),sub?h("p",{class:"a-hsub",text:sub}):null]),
+      h("div",{class:"a-ht"},[h("div",{class:"a-caprow"},[h("button",{type:"button",class:"a-home",onclick:goHome,title:"Về trang chủ và làm mới dữ liệu"},[ico("home",14),"Trang chủ"]),h("span",{class:"a-cap",text:WEEKDAYS[now.getDay()]+", "+fmt(todayISO())})]),h("h1",{text:VIEW_TITLE[S.view]||VIEW_TITLE.overview}),sub?h("p",{class:"a-hsub",text:sub}):null]),
       h("div",{class:"a-chips"},[warnEl,h("span",{class:"chip"},[ico("clock",14),upd]),h("span",{class:"a-live"},[liveChip()])])
     ]),
     S.view==="overview"?h("div",{class:"a-tools"},tools):null
@@ -1482,7 +1500,7 @@ function renderMain(){
   if(msgs.length)box.appendChild(h("div",{class:"notice",text:msgs.join(" ")}));
   if(S.view!=="history"&&S.view!=="scans")box.appendChild(plantBar());
   box.appendChild(h("div",{class:"tabs",role:"tablist","aria-label":"Chế độ xem"},VIEWS.map(function(v){
-    return h("button",{type:"button",role:"tab",class:"tab","aria-selected":S.view===v[0]?"true":"false",onclick:function(){setView(v[0])}},[ico(v[3],16),v[2]]);
+    return h("button",{type:"button",role:"tab",class:"tab","aria-selected":S.view===v[0]?"true":"false",onclick:function(){v[0]==="overview"?goHome():setView(v[0])}},[ico(v[3],16),v[2]]);
   })));
   var view=S.view==="list"?viewList():(S.view==="schedule"?viewSchedule():(S.view==="activity"?viewActivity():(S.view==="history"?viewHistory():(S.view==="scans"?viewScans():viewOverview()))));
   box.appendChild(view);
