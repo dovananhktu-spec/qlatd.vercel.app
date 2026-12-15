@@ -1388,16 +1388,21 @@ function writeErrText(ex){
 }
 
 /* ---------- Điều hướng ---------- */
-/* Bấm "Tổng quan": về trang chủ, cuộn lên đầu và tải lại dữ liệu mới nhất từ sổ */
+/* Nút Trang chủ (và mục "Tổng quan", logo):
+   - đang ở trang khác: quay về trang chủ, cuộn lên đầu, tải dữ liệu mới nhất
+   - đang ở trang chủ rồi: tải lại cả trang (giống nút làm mới của trình duyệt) */
 var homeBusy=false;
 function goHome(){
-  if(S.view!=="overview")setView("overview");
+  if(S.view==="overview"){
+    try{location.hash="tong-quan"}catch(e){}
+    location.reload();
+    return;
+  }
+  setView("overview");
   try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}
   if(homeBusy||!store||!store.refresh)return;
-  homeBusy=true;toast("Đang làm mới…");
-  Promise.resolve(store.refresh()).then(function(){
-    homeBusy=false;S.syncedAt=new Date();render();toast("Đã làm mới dữ liệu");
-  },function(){homeBusy=false;toast("Chưa làm mới được, thử lại sau ít giây")});
+  homeBusy=true;
+  Promise.resolve(store.refresh()).then(function(){homeBusy=false;S.syncedAt=new Date();render()},function(){homeBusy=false});
 }
 function setView(v){
   if(v!=="list")S.only=null;
