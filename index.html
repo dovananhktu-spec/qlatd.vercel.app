@@ -473,6 +473,11 @@ dialog::backdrop{background:rgba(8,14,22,.55)}
 .tb-tbl .tb-late{color:var(--bad);font-weight:600}
 .tb-tpl{color:var(--accent)!important;margin-bottom:4px!important}
 .tb-note{margin:0;color:var(--muted);font-size:13px}
+.a-top{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;width:52px;height:52px;border-radius:50%;border:1px solid #E2E8F0;background:#FFFFFF;color:#0F172A;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.16);transition:transform .15s,box-shadow .15s}
+.a-top[hidden]{display:none}
+.a-top:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.2)}
+.a-top:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+@media (max-width:560px){.a-top{right:16px;bottom:16px;width:46px;height:46px}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:9px 16px;border-radius:10px;font-weight:500;z-index:70;max-width:calc(100vw - 32px)}
 
 /* ===== Giao diện tối tím phát sáng ===== */
@@ -1078,6 +1083,7 @@ body{background:var(--bg);padding:0;min-height:100vh}
 
 <div class="tip" id="tip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<button type="button" class="a-top" id="toTop" aria-label="Lên đầu trang" title="Lên đầu trang" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 (function(){
@@ -3595,6 +3601,13 @@ async function init(){
   render();
 }
 init();
+/* Nút lên đầu trang: hiện khi đã cuộn xuống, góc dưới bên phải */
+(function(){
+  var b=document.getElementById("toTop");if(!b)return;
+  function upd(){b.hidden=(window.scrollY||document.documentElement.scrollTop)<400}
+  window.addEventListener("scroll",upd,{passive:true});upd();
+  b.addEventListener("click",function(){try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}});
+})();
 })();
 </script>
 </body>
