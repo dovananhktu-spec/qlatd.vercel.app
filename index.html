@@ -1381,6 +1381,17 @@ function writeErrText(ex){
 }
 
 /* ---------- Điều hướng ---------- */
+/* Bấm "Tổng quan": về trang chủ, cuộn lên đầu và tải lại dữ liệu mới nhất từ sổ */
+var homeBusy=false;
+function goHome(){
+  if(S.view!=="overview")setView("overview");
+  try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}
+  if(homeBusy||!store||!store.refresh)return;
+  homeBusy=true;toast("Đang làm mới…");
+  Promise.resolve(store.refresh()).then(function(){
+    homeBusy=false;S.syncedAt=new Date();render();toast("Đã làm mới dữ liệu");
+  },function(){homeBusy=false;toast("Chưa làm mới được, thử lại sau ít giây")});
+}
 function setView(v){
   if(v!=="list")S.only=null;
   S.view=v;
@@ -1411,7 +1422,7 @@ function renderSide(){
     h("div",{class:"a-btx"},[h("span",{class:"a-bk"},["Ứng dụng tra cứu",h("br"),"thời hạn sử dụng"]),h("b",{text:"Dụng cụ an toàn điện"})])]));
   var nav=h("nav",{class:"nav","aria-label":"Chế độ xem"});
   VIEWS.forEach(function(v){
-    nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){setView(v[0])}},[ico(v[3],18),v[2]]));
+    nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){v[0]==="overview"?goHome():setView(v[0])}},[ico(v[3],18),v[2]]));
   });
   box.appendChild(nav);
   box.appendChild(h("div",{class:"side-sec",text:"Nhà máy"}));
@@ -1482,7 +1493,7 @@ function renderMain(){
   if(msgs.length)box.appendChild(h("div",{class:"notice",text:msgs.join(" ")}));
   if(S.view!=="history"&&S.view!=="scans")box.appendChild(plantBar());
   box.appendChild(h("div",{class:"tabs",role:"tablist","aria-label":"Chế độ xem"},VIEWS.map(function(v){
-    return h("button",{type:"button",role:"tab",class:"tab","aria-selected":S.view===v[0]?"true":"false",onclick:function(){setView(v[0])}},[ico(v[3],16),v[2]]);
+    return h("button",{type:"button",role:"tab",class:"tab","aria-selected":S.view===v[0]?"true":"false",onclick:function(){v[0]==="overview"?goHome():setView(v[0])}},[ico(v[3],16),v[2]]);
   })));
   var view=S.view==="list"?viewList():(S.view==="schedule"?viewSchedule():(S.view==="activity"?viewActivity():(S.view==="history"?viewHistory():(S.view==="scans"?viewScans():viewOverview()))));
   box.appendChild(view);
