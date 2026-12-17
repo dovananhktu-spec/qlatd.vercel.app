@@ -473,6 +473,7 @@ dialog::backdrop{background:rgba(8,14,22,.55)}
 .tb-tbl .tb-late{color:var(--bad);font-weight:600}
 .tb-tpl{color:var(--accent)!important;margin-bottom:4px!important}
 .tb-note{margin:0;color:var(--muted);font-size:13px}
+.tb-no{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.tb-n{min-width:1.6em;text-align:left;font-weight:600;color:#0B1D36;font-variant-numeric:tabular-nums}.tb-off .tb-n{color:var(--muted);font-weight:400}
 .a-top{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:60;width:52px;height:52px;border-radius:50%;border:1px solid #E2E8F0;background:#FFFFFF;color:#0F172A;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.16);transition:transform .15s,box-shadow .15s}
 .a-top[hidden]{display:none}
 .a-top:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.2)}
@@ -3097,12 +3098,13 @@ function renderNotice(){
   var tb=h("tbody");
   groups.forEach(function(g,gi){
     tb.appendChild(h("tr",{class:"tb-g"},[h("td",{class:"tb-c",text:TB_ROMAN[gi]}),h("td",{colspan:"5",text:g.name})]));
+    var no=0;
     g.items.forEach(function(it){
       var i=info(it),late=i.bad||!i.next||i.next<todayISO();
       var cb=h("input",{type:"checkbox","aria-label":"Đưa "+it.serial+" vào thông báo"});cb.checked=!TB.off[it.id];
       cb.addEventListener("change",function(){if(this.checked)delete TB.off[it.id];else TB.off[it.id]=1;renderNotice()});
       tb.appendChild(h("tr",{class:TB.off[it.id]?"tb-off":""},[
-        h("td",{class:"tb-c"},[cb]),h("td",{class:"volt",text:voltText(it.voltage)||"—"}),h("td",{text:it.serial||"—"}),h("td",{text:it.model||"/"}),h("td",{text:it.location||"—"}),
+        h("td",{class:"tb-c"},[h("span",{class:"tb-no"},[cb,h("span",{class:"tb-n",text:TB.off[it.id]?"–":String(++no)})])]),h("td",{class:"volt",text:voltText(it.voltage)||"—"}),h("td",{text:it.serial||"—"}),h("td",{text:it.model||"/"}),h("td",{text:it.location||"—"}),
         h("td",{class:late?"tb-late":"",text:i.next?fmt(i.next)+(late?" (quá hạn)":""):"Chưa có ngày thử"})
       ]));
     });
