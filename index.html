@@ -956,7 +956,18 @@ body{background:var(--bg);padding:0;min-height:100vh}
 .us-chk{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:8px}.us-chk input{width:auto}
 .au-box{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
 .au-who{font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
-.au-view{font-size:12.5px;color:var(--muted)}
+.au-view{display:none}
+.a-caprow .au-box{gap:6px}
+.a-caprow .au-box .btn{min-height:28px;padding:0 10px;font-size:12px;border-radius:999px}
+.a-caprow .au-who{font-size:12px;padding:4px 10px}
+.au-menu{position:relative}
+.au-menu summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.au-menu summary::-webkit-details-marker{display:none}
+.au-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(15,23,42,.18);display:flex;flex-direction:column;gap:2px}
+.au-role{font-size:11.5px;color:var(--muted);padding:6px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.au-item{appearance:none;border:0;background:none;text-align:left;font:inherit;font-size:13.5px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--fg)}
+.au-item:hover{background:var(--surface-3)}
+
 </style>
 </head>
 <body><div class="app">
@@ -1428,11 +1439,15 @@ function afterAuthChange(){try{SC.loaded=false;SC.loading=false;SC.files=[]}catc
 function doLogout(){setAuth(null);S.canWrite=false;toast("Đã đăng xuất. Trang chuyển về chế độ chỉ xem.");afterAuthChange()}
 function authBox(){
   if(!AUTH.token)return h("div",{class:"au-box"},[h("span",{class:"au-view",text:"Chế độ chỉ xem"}),h("button",{type:"button",class:"btn sm primary",onclick:function(){openLogin("")}},[ico("lock",14),"Đăng nhập"])]);
-  var k=[h("span",{class:"au-who",text:AUTH.name+" · "+(ROLE_LABEL[AUTH.role]||AUTH.role)})];
-  if(AUTH.role==="admin")k.push(h("button",{type:"button",class:"btn sm",onclick:openUsers},[ico("user",14),"Quản lý tài khoản"]));
-  k.push(h("button",{type:"button",class:"btn sm",onclick:openPw},["Đổi mật khẩu"]));
-  k.push(h("button",{type:"button",class:"btn sm",onclick:doLogout},["Đăng xuất"]));
-  return h("div",{class:"au-box"},k);
+  var det=h("details",{class:"au-menu"});
+  function item(label,fn){return h("button",{type:"button",class:"au-item",onclick:function(){det.open=false;fn()}},[label])}
+  var pop=h("div",{class:"au-pop"},[h("div",{class:"au-role",text:AUTH.name+" · "+(ROLE_LABEL[AUTH.role]||AUTH.role)})]);
+  if(AUTH.role==="admin")pop.appendChild(item("Quản lý tài khoản",openUsers));
+  pop.appendChild(item("Đổi mật khẩu",openPw));
+  pop.appendChild(item("Đăng xuất",doLogout));
+  det.appendChild(h("summary",{class:"au-who"},[ico("user",13),AUTH.name,ico("chev",12)]));
+  det.appendChild(pop);
+  return h("div",{class:"au-box"},[det]);
 }
 function openPw(){["pwOld","pwNew","pwNew2"].forEach(function(i){$(i).value=""});$("pwErr").hidden=true;var g=$("pwDlg");try{g.showModal()}catch(e){g.setAttribute("open","")}setTimeout(function(){$("pwOld").focus()},30)}
 /* ---------- Quản lý tài khoản (chỉ quản trị cao nhất) ---------- */
@@ -1620,8 +1635,8 @@ function renderMain(){
   var sub=viewSub(S.view),now=new Date();
   box.appendChild(h("header",{class:"a-head"},[
     h("div",{class:"a-htop"},[
-      h("div",{class:"a-ht"},[h("div",{class:"a-caprow"},[h("button",{type:"button",class:"a-home",onclick:goHome,title:"Về trang chủ và làm mới dữ liệu"},[ico("home",14),"Trang chủ"]),h("span",{class:"a-cap",text:WEEKDAYS[now.getDay()]+", "+fmt(todayISO())})]),h("h1",{text:VIEW_TITLE[S.view]||VIEW_TITLE.overview}),sub?h("p",{class:"a-hsub",text:sub}):null]),
-      h("div",{class:"a-chips"},[authBox(),warnEl,h("span",{class:"chip"},[ico("clock",14),upd]),h("span",{class:"a-live"},[liveChip()])])
+      h("div",{class:"a-ht"},[h("div",{class:"a-caprow"},[h("button",{type:"button",class:"a-home",onclick:goHome,title:"Về trang chủ và làm mới dữ liệu"},[ico("home",14),"Trang chủ"]),h("span",{class:"a-cap",text:WEEKDAYS[now.getDay()]+", "+fmt(todayISO())}),authBox()]),h("h1",{text:VIEW_TITLE[S.view]||VIEW_TITLE.overview}),sub?h("p",{class:"a-hsub",text:sub}):null]),
+      h("div",{class:"a-chips"},[warnEl,h("span",{class:"chip"},[ico("clock",14),upd]),h("span",{class:"a-live"},[liveChip()])])
     ]),
     S.view==="overview"?h("div",{class:"a-tools"},tools):null
   ]));
@@ -3760,6 +3775,7 @@ function wire(){
   $("fDate").addEventListener("input",updateNext);
   $("fDate").addEventListener("change",updateNext);
   $("fResult").addEventListener("change",updateNext);
+  document.addEventListener("click",function(ev){var d=document.querySelector(".au-menu[open]");if(d&&!d.contains(ev.target))d.open=false});
   $("loginCancel").addEventListener("click",function(){$("loginDlg").close()});
   $("pwCancel").addEventListener("click",function(){$("pwDlg").close()});
   $("usersClose").addEventListener("click",function(){$("usersDlg").close()});
