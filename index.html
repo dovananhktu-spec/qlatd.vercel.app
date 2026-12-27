@@ -997,6 +997,33 @@ body{background:var(--bg);padding:0;min-height:100vh}
 .a-out:hover{background:#1B3A66;color:#fff}
 @media (min-width:1280px){.a-htop{flex-wrap:nowrap}.a-ht{flex:none}.a-chips{flex:0 1 auto;justify-content:flex-end}.a-chips:has(.a-in)::before{content:"";order:-1;flex:0 0 100%}.a-chips .a-in{order:-2}}
 @media (min-width:901px) and (max-width:1279px){.a-chips{width:100%}.a-chips .a-in{margin-left:auto}}
+/* Bảng Danh sách, Lịch sử, Hồ sơ scan: cột không bao giờ hẹp hơn chữ bên trong, số hiệu không bị ngắt giữa chừng.
+   Khung hẹp thì các cột phụ thu gọn trước; vẫn không đủ thì bảng cuộn ngang trong khung. */
+.tbl .ts{display:none}
+@media (min-width:761px){
+  .tbl.fit{table-layout:auto}
+  .tbl.fit td.date .sub.wrap{white-space:normal;display:block;min-width:84px}
+  .tbl.fit .serial,.tbl.fit .hv-n b,.tbl.fit .hv-n small{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+  .sc-tbl .tbl{min-width:980px}
+  @container main (max-width:1010px){
+    .tbl.fit th,.tbl.fit td{padding-left:4px;padding-right:4px}
+    .tbl.fit th{letter-spacing:0;font-size:11px}
+    .hv-gs{margin-left:0}
+    .sc-tbl th:last-child,.sc-tbl td:last-child{position:sticky;right:0;z-index:1;background-color:#fff}
+    .sc-tbl th:last-child{background-color:var(--surface-2)}
+  }
+  @container main (max-width:850px){
+    .tbl.fit .serial{white-space:normal;font-size:12px}
+    .tbl.fit th{font-size:10.5px}
+    .tbl.fit td,.tbl.fit td.date,.tbl.fit .hv-n{font-size:12px}
+    .tbl.fit th,.tbl.fit td{padding-left:3px;padding-right:3px}
+    .tbl.fit .tname{gap:5px}
+    .tbl.fit .tf{display:none}.tbl.fit .ts{display:inline}
+    .tbl.fit .pill{padding:1px 5px}
+    .tbl.fit .hv-pchip{display:inline-block;white-space:normal;border-radius:8px;padding:1px 6px;line-height:1.3}
+    .tbl.fit .acts .btn{white-space:normal;line-height:1.25;padding:3px 6px;max-width:66px}
+  }
+}
 .sc-lock{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -2401,10 +2428,10 @@ function renderListBody(box){
         h("button",{type:"button",class:"btn xs",onclick:function(){openDlg("edit",it.id)}},["Chi tiết"])]
       :[h("button",{type:"button",class:"btn xs",onclick:function(){openDlg("edit",it.id)}},["Xem"])];
     var nextKids=r.i.status==="fail"
-      ?["—",h("span",{class:"sub",text:"Cần thử lại hoặc loại bỏ"})]
+      ?["—",h("span",{class:"sub wrap",text:"Cần thử lại hoặc loại bỏ"})]
       :(r.i.bad?["—"]:[fmt(r.i.next),h("span",{class:"sub",text:rel(r.i.days)})]);
     var cells=[
-      cell("Loại",[h("span",{class:"tname"},[h("i",{style:"--c:"+typeColor(it.type)}),typeLabel(it.type)])]),
+      cell("Loại",[h("span",{class:"tname"},[h("i",{style:"--c:"+typeColor(it.type)}),h("span",{class:"tf",text:typeLabel(it.type)}),h("span",{class:"ts",text:TYPES[it.type]?TYPES[it.type].short:typeLabel(it.type)})])]),
       cell("Số hiệu",[h("span",{class:"serial",text:it.serial||"—"}),it.sample?h("span",{class:"tag",text:"Mẫu"}):null]),
       cell("Mã hiệu",[it.model||"—"]),
       cell("Điện áp",[voltText(it.voltage)||"—"],"num volt"),
@@ -2418,7 +2445,7 @@ function renderListBody(box){
     cells.unshift(cell("Stt",[String(idx+1)],"num stt"));
     tbody.appendChild(h("tr",{class:"r-"+r.i.status},cells));
   });
-  box.appendChild(h("div",{class:"tbl-wrap"},[h("table",{class:"tbl"},[colgroup,thead,tbody])]));
+  box.appendChild(h("div",{class:"tbl-wrap"},[h("table",{class:"tbl fit"},[colgroup,thead,tbody])]));
 }
 
 /* Lịch thử */
@@ -2610,7 +2637,7 @@ function renderHistBody(box,kp){
     });
   });
   box.appendChild(h("p",{class:"hv-cap"},["Mỗi dòng là một lần thử. Mỗi đợt thử (cùng ngày, cùng nhà máy) có một thanh tiêu đề màu riêng: xanh là Nhà máy Ialy, tím là Nhà máy Ialy mở rộng; các đợt xen kẽ nền nhạt và nền đậm."]));
-  box.appendChild(h("div",{class:"tbl-wrap hv-tbl"},[h("table",{class:"tbl"},[
+  box.appendChild(h("div",{class:"tbl-wrap hv-tbl"},[h("table",{class:"tbl fit"},[
     h("colgroup",{},colW.map(function(w){return h("col",{style:"width:"+(w/tot*100).toFixed(2)+"%"})})),
     h("thead",{},[h("tr",{},heads.map(function(t){return h("th",{text:t,scope:"col"})}))]),
     tbody
@@ -2837,7 +2864,7 @@ function viewScans(){
     h("p",{text:SC.role==="edit"?"Chọn nhà máy, ngày thử nghiệm và file scan ở khung phía trên rồi bấm “Tải lên”.":"Người có quyền sửa sẽ tải bản scan lên đây."})]));return v}
   var all=S.plant==="all";
   var heads=["Stt","Ngày thử nghiệm"].concat(all?["Nhà máy"]:[]).concat(["Tên hồ sơ","Tệp","Thời gian · Người tải lên",""]);
-  var colW=[5,11].concat(all?[10]:[]).concat([27,16,14,all?21:23]);
+  var colW=[5,11].concat(all?[12]:[]).concat([25,16,15,all?20:23]);
   var tot=colW.reduce(function(a,b){return a+b},0);
   var tb=h("tbody");
   shown.forEach(function(f,i){
