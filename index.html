@@ -1097,6 +1097,23 @@ body{background:var(--bg);padding:0;min-height:100vh}
 .hv-pbtn[aria-pressed="true"] b{background:#185596!important;color:#FFFFFF!important}
 .toast{background:#185596;color:#FFFFFF}
 .tab[aria-selected="true"]{color:#185596}
+/* Nền xanh rất nhạt, chữ xanh đậm */
+.side,.a-mbar,.a-foot{background:#B4D3F3;color:#12365F}
+.side{--crit:#C81E1E;--warn-mark:#A34A06;--ok-mark:#0F766E;--fail:#7C3AED;--t-boot:#7C3AED;--t-glove:#BE185D;--t-pen:#1D4ED8;--t-pole:#0E7490;--t-mat:#4D7C0F}
+.a-org{border-bottom-color:#7DAEE0;color:#274B71}.a-org b,.a-btx b,.side .a-pl .cnt{color:#0B2E59}.a-bk,.a-mname small{color:#7A3A02}
+.a-brand:hover,.side .nav-item:hover{background:#9CC4EC;color:#0B2E59}
+.side .nx-nav,.side .nav-item{color:#12365F}.side .nx-nav:hover,.side .nx-nav[aria-current="true"]{color:#0B2E59}
+.side .nx-nav[aria-current="true"]{font-weight:700}.side .nx-nav[aria-current="true"] svg{color:#1D62AE}
+.side .side-sec,.side .nav-item .cnt{color:#274B71}.side .nav-item svg{color:#274B71}
+.side .nav-item[aria-current="true"]{background:#FFFFFF;color:#0B2E59}
+.a-mhome,.a-mname b{color:#0B2E59}.a-mbar .a-meb{color:#12365F}.a-mbar .a-meb:hover,.a-mbar .a-meb[aria-expanded="true"]{background:#94BEE9}.a-mbar .a-meb .ac-badge{border-color:#B4D3F3}
+.a-hero{background:#C8DFF7;color:#0B2E59;box-shadow:inset 0 0 0 1px #93BCE8}
+.a-big{color:#A34A06}.a-bigl{color:#7A3A02}.a-count.over .a-big,.a-count.over .a-bigl{color:#B91C1C}
+.a-hk,.a-fh,.a-zl{color:#274B71}.a-count,.a-flow{border-color:#8DB8E6}
+.a-chip{background:#A6CBF0;color:#12365F}.a-chip.n{background:#1D62AE;color:#FFFFFF}
+.btn.a-ghost{background:#FFFFFF;border-color:#6FA3DA;color:#12365F}.btn.a-ghost:hover{background:#EEF6FE}
+.a-step,.a-step.cur{background:#FFFFFF;border-color:#F0B429}.a-step .a-sb>span,.a-step.cur .a-sb>span,.a-sb>span{color:#274B71}
+.a-sn{border-color:#7FAEDD;color:#1D62AE}.a-slink{color:#7A3A02}.a-hero.empty .a-hd{color:#12365F}
 </style>
 </head>
 <body><div class="app">
@@ -2211,7 +2228,7 @@ function nxNext(items){
     h("div",{class:"a-count"+(b.over?" over":"")},big),
     h("div",{class:"a-hinfo"},[
       h("div",{class:"a-hk",text:b.over?"ĐỢT QUÁ HẠN CẦN THỬ NGAY":"ĐỢT THỬ NGHIỆM TIẾP THEO"}),
-      h("div",{class:"a-hd"},[(b.over?"Hạn từ "+fmt(d):WEEKDAYS[wkOf(d)]+", "+fmt(d))+" · ",h("b",{style:"color:"+(b.plant==="ialy"?"#F4F9FF":"#F4F0FF"),text:plantName})]),
+      h("div",{class:"a-hd"},[(b.over?"Hạn từ "+fmt(d):WEEKDAYS[wkOf(d)]+", "+fmt(d))+" · ",h("b",{style:"color:"+(b.plant==="ialy"?"#1D62AE":"#5B21B6"),text:plantName})]),
       h("div",{class:"a-chips2"},chips)
     ]),
     h("div",{class:"a-hacts"},acts)
