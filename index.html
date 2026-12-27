@@ -946,49 +946,55 @@ body{background:var(--bg);padding:0;min-height:100vh}
 }
 
 /* ===== Đăng nhập (chỉ người nhập liệu cần) ===== */
-.au{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#071226;color:#fff;overflow:hidden}
-.au-scene{position:absolute;inset:0;width:100%;height:100%;transition:filter .45s,transform .45s}
-.au-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,18,38,.82),rgba(7,18,38,.35) 60%,rgba(7,18,38,0));transition:background-color .45s}
-.au[data-step="login"] .au-scene{filter:blur(26px) saturate(.45);transform:scale(1.12)}
-.au[data-step="login"] .au-shade{background-color:rgba(14,16,20,.62)}
+.au{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#fff;color:#1F2937;overflow:hidden}
+.au[open]{display:flex;flex-direction:column}
+.au :focus-visible{outline:2px solid #1E4094;outline-offset:2px}
+.au-top{position:relative;z-index:2;flex:none;display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 24px;background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.12)}
+.au-name{display:flex;flex-direction:column;min-width:0;line-height:1.35;color:#1E4094}
+.au-name b{font-size:17px;font-weight:800;text-transform:uppercase;text-wrap:balance}
+.au-name i{font-size:14px;font-weight:600}
+.au-back{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:0;border-radius:6px;background:none;color:#1E4094;font-size:15px;font-weight:600;cursor:pointer}
+.au-back:hover{background:#EEF3FC}
+.au-bg{position:absolute;inset:68px 0 0;background:#D9DCE1;clip-path:polygon(0 0,100% 0,100% 52%,0 96%)}
+.au-art{position:absolute;right:0;top:4%;width:min(38vw,680px);height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.au-login{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center}
+.au-card{width:min(440px,calc(100% - 32px));margin:auto;padding:36px 44px 32px;background:#fff;box-shadow:0 6px 22px rgba(15,23,42,.28)}
+.au-card h2{text-align:center;font-size:32px;line-height:1.25;font-weight:600;text-transform:uppercase;color:#1F2937}
+.au-sub{margin:6px 0 22px;text-align:center;font-size:18px;line-height:1.4;text-transform:uppercase;color:#4B5563}
+.au-in{display:flex;align-items:center;gap:10px;height:54px;margin-bottom:16px;padding:0 4px 0 14px;border:1px solid #8A93A3;border-radius:4px;background:#fff;color:#1E4094}
+.au-in:focus-within{border-color:#2F6FDB;background:#EDF3FE;box-shadow:0 0 0 3px rgba(47,111,219,.2)}
+.au .au-in input{flex:1;min-width:0;width:auto;height:100%;min-height:0;padding:0;border:0;border-radius:0;background:none;color:#111827;font-size:16px;outline:none}
+.au .au-in input::placeholder{color:#6B7280;opacity:1}
+.au .au-in input:-webkit-autofill{-webkit-text-fill-color:#111827;box-shadow:0 0 0 40px #EDF3FE inset}
+.au-in button{position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:4px;background:none;color:#4B5563;cursor:pointer}
+.au-in button:hover{color:#1E4094}
+.au-in button svg{grid-area:1/1}.au-in button[aria-pressed="true"] .au-slash{display:none}
+.au-tip{margin:-6px 0 14px;font-size:14px;line-height:1.5;color:#374151}
+.au-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin-bottom:8px}
+.au-row+.au-tip{margin-top:0}
+.au-ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;color:#374151;cursor:pointer}
+.au .au-ck input{width:18px;height:18px;min-height:0;margin:0;padding:0;flex:none;accent-color:#1E4094;cursor:pointer}
+.au-forgot{min-height:44px;padding:0;border:0;background:none;color:#2563A8;font-size:14.5px;font-weight:500;cursor:pointer}
+.au-forgot:hover{text-decoration:underline}
+.au-err{margin:0 0 14px;padding:10px 12px;border-left:4px solid #B91C1C;background:#FEECEC;color:#8E1616;font-size:14.5px;line-height:1.5}
+.au-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:4px;background:#1E4094;color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.au-go:hover:not(:disabled){background:#17337A}.au-go:disabled{opacity:.7;cursor:default}
+.au-ft2{flex:none;width:100%;padding:12px 16px;text-align:center;font-size:13px;color:#4B5563;text-wrap:balance}
+@media (max-width:760px){
+  .au-top{padding:8px 14px;gap:10px;min-height:64px}.au-bg{top:64px}.au-name b{font-size:13.5px}.au-name i{font-size:12.5px}
+  .au-back span{display:none}.au-back{width:44px;justify-content:center;padding:0}
+  .au-art{width:100%;top:6px;-webkit-mask-image:linear-gradient(#000 38%,transparent 66%);mask-image:linear-gradient(#000 38%,transparent 66%)}
+  .au-card{padding:26px 22px 24px}.au-card h2{font-size:26px}.au-sub{font-size:15.5px;margin-bottom:18px}
+}
+@media (max-height:640px){.au-card{margin:16px auto;padding-top:24px;padding-bottom:22px}}
 .a-in{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:#F59E0B;color:#0B1D36;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
 .a-in:hover{background:#FBBF24}
 @media (max-width:900px){.a-chips .a-in{display:none}}
-.au :focus-visible{outline:2px solid #FBBF24;outline-offset:3px}
-.au-login{position:absolute;inset:0;overflow-y:auto;display:flex}
-.au-panel{position:relative;width:min(100%,560px);margin:auto;background:rgba(12,14,18,.38);border:1px solid rgba(255,255,255,.14)}
-.au-back{position:absolute;left:16px;top:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 8px;border:0;background:none;color:#D5D8DD;font-size:14px;cursor:pointer}
-.au-back:hover{color:#fff}
-.au-hd{padding:60px 24px 28px;text-align:center;border-bottom:1px solid rgba(255,255,255,.18)}
-.au-tile{width:168px;height:140px;margin:0 auto 22px;background:#fff;color:#1D4ED8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.au-hd h2{font-size:32px;line-height:1.2;font-weight:800;text-transform:uppercase}
-.au form{padding:30px 40px 24px}
-.au-l{display:block;margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C4C7CC}
-.au-in{display:flex;align-items:center;gap:16px;height:62px;padding:0 18px;margin-bottom:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#C4C7CC}
-.au-in:focus-within{border-color:#fff;background:rgba(255,255,255,.18)}
-.au-in input{flex:1;min-width:0;height:100%;border:0;background:none;color:#fff;font-size:18px;outline:none!important}
-.au-in button{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;border:0;background:none;color:inherit;cursor:pointer}
-.au-in button[aria-pressed="true"]{color:#FBBF24}
-.au-ck{display:flex;align-items:center;gap:13px;min-height:44px;margin:-8px 0 10px;font-size:14.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#D5D8DD;cursor:pointer}
-.au .au-ck input{appearance:none;width:26px;height:26px;min-height:0;padding:0;border-radius:0;background:transparent;margin:0;flex:none;border:1px solid #fff;display:grid;place-items:center;cursor:pointer}
-.au .au-ck input:checked{background:#fff}
-.au-ck input:checked::after{content:"";width:6px;height:12px;margin-top:-3px;border:solid #111;border-width:0 3px 3px 0;transform:rotate(45deg)}
-.au-err{margin:0 0 14px;padding:10px 14px;background:#5B1420;border:1px solid #F0788A;color:#fff;font-size:14.5px}
-.au-go{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;min-height:66px;padding:8px 14px;border:2px solid #fff;background:transparent;color:#fff;font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
-.au-go:hover:not(:disabled){background:#fff;color:#111}.au-go:disabled{opacity:.6;cursor:default}
-.au-help{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);text-align:center;font-size:15px;color:#C4C7CC;text-wrap:balance}
-.au-ft2{padding:16px;border-top:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25);text-align:center;font-size:13px;text-transform:uppercase;color:#B4B8BF}
 .side .a-acc{width:calc(100% + 32px);max-width:none;z-index:2;flex:none;position:sticky;bottom:0;margin:auto -16px 0!important;padding:12px 16px 16px;background:#0B1D36;border-top:1px solid #1F3A63;display:flex;align-items:center;gap:10px}
 .side{padding-bottom:0!important}.a-acc div{min-width:0;flex:1;display:flex;flex-direction:column;font-size:12px;line-height:1.4;color:#93A8C8}
 .a-acc b{font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis}
 .a-out{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #2F5080;border-radius:9px;background:none;color:#DCE5F2;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
 .a-out:hover{background:#1B3A66;color:#fff}
-@media (max-width:600px){
-  .au-shade{background:linear-gradient(180deg,rgba(7,18,38,.55),rgba(7,18,38,.7))}
-  .au-panel{min-height:100%;margin:0;border:0;display:flex;flex-direction:column}.au-ft2{margin-top:auto}
-  .au form{padding:26px 22px 22px}.au-hd h2{font-size:27px}.au-go{font-size:15px;letter-spacing:.1em}.au-ck{font-size:13px}
-  .au-scene{opacity:.75;object-position:right}.au[data-step="login"] .au-scene{transform:scale(1.12)}
-}
 @media (min-width:1280px){.a-htop{flex-wrap:nowrap}.a-ht{flex:none}.a-chips{flex:0 1 auto;justify-content:flex-end}.a-chips:has(.a-in)::before{content:"";order:-1;flex:0 0 100%}.a-chips .a-in{order:-2}}
 @media (min-width:901px) and (max-width:1279px){.a-chips{width:100%}.a-chips .a-in{margin-left:auto}}
 .sc-lock{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
@@ -1129,30 +1135,34 @@ body{background:var(--bg);padding:0;min-height:100vh}
   </form>
 </dialog>
 
-<dialog class="au" id="au" data-step="login" aria-labelledby="auT">
-<svg class="au-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-<defs><linearGradient id="auS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071226"/><stop offset=".45" stop-color="#17345C"/><stop offset=".66" stop-color="#8A6A58"/><stop offset=".74" stop-color="#E9A64B"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#auS)"/>
-<path d="M0,900 L0,641 L20,640 L40,639 L60,635 L80,631 L100,629 L120,628 L140,624 L160,620 L180,615 L200,615 L220,613 L240,613 L260,613 L280,615 L300,620 L320,621 L340,622 L360,621 L380,617 L400,615 L420,614 L440,610 L460,605 L480,598 L500,586 L520,582 L540,575 L560,568 L580,560 L600,557 L620,552 L640,555 L660,555 L680,555 L700,556 L720,564 L740,566 L760,573 L780,578 L800,581 L820,585 L840,590 L860,591 L880,592 L900,593 L920,596 L940,591 L960,590 L980,593 L1000,590 L1020,592 L1040,593 L1060,594 L1080,601 L1100,600 L1120,607 L1140,611 L1160,620 L1180,625 L1200,632 L1220,640 L1240,642 L1260,647 L1280,651 L1300,647 L1320,646 L1340,644 L1360,643 L1380,637 L1400,629 L1420,624 L1440,616 L1460,612 L1480,604 L1500,603 L1520,601 L1540,599 L1560,596 L1580,597 L1600,592 L1600,900Z" fill="#3A4A63"/><path d="M0,900 L0,654 L20,658 L40,657 L60,654 L80,654 L100,649 L120,644 L140,635 L160,628 L180,623 L200,616 L220,613 L240,615 L260,611 L280,612 L300,616 L320,623 L340,634 L360,639 L380,647 L400,652 L420,663 L440,663 L460,664 L480,664 L500,664 L520,663 L540,665 L560,662 L580,661 L600,665 L620,667 L640,675 L660,675 L680,682 L700,689 L720,691 L740,697 L760,695 L780,693 L800,690 L820,683 L840,678 L860,669 L880,664 L900,656 L920,646 L940,638 L960,635 L980,632 L1000,632 L1020,632 L1040,638 L1060,635 L1080,636 L1100,643 L1120,640 L1140,642 L1160,636 L1180,635 L1200,630 L1220,627 L1240,624 L1260,620 L1280,618 L1300,620 L1320,628 L1340,634 L1360,642 L1380,647 L1400,658 L1420,667 L1440,674 L1460,681 L1480,683 L1500,686 L1520,686 L1540,682 L1560,684 L1580,681 L1600,673 L1600,900Z" fill="#1D304C"/>
-<path d="M735,551Q848,576 961,509M785,551Q922,576 1059,509M728,534Q837,551 947,476M792,534Q933,551 1073,476M735,517Q848,526 961,444M785,517Q922,526 1059,444M961,509Q1122,571 1284,466M1059,509Q1258,571 1456,466M947,476Q1103,526 1259,408M1073,476Q1277,526 1481,408M961,444Q1122,481 1284,351M1059,444Q1258,481 1456,351M1284,466Q1525,571 1766,403M1456,466Q1745,571 2034,403M1259,408Q1493,498 1727,314M1481,408Q1777,498 2073,314M1284,351Q1525,424 1766,224M1456,351Q1745,424 2034,224" fill="none" stroke="#0A1527" stroke-width="1.4"/><path d="M970.0,655.0L998.8,509.3M1050.0,655.0L1021.2,509.3M998.8,509.3L1010.0,420.0M1021.2,509.3L1010.0,420.0M960.6,509.3L1059.3,509.3M960.6,509.3L1010.0,492.9M1059.3,509.3L1010.0,492.9M946.5,476.4L1073.5,476.4M946.5,476.4L1010.0,459.9M1073.5,476.4L1010.0,459.9M960.6,443.5L1059.3,443.5M960.6,443.5L1010.0,427.1M1059.3,443.5L1010.0,427.1M970.0,655.0L1044.2,625.9M1050.0,655.0L975.8,625.9M975.8,625.9L1038.4,596.7M1044.2,625.9L981.6,596.7M981.6,596.7L1032.7,567.6M1038.4,596.7L987.3,567.6M987.3,567.6L1026.9,538.4M1032.7,567.6L993.1,538.4M993.1,538.4L1021.2,509.3M1026.9,538.4L998.8,509.3M1300.3,720.0L1350.5,465.8M1439.7,720.0L1389.5,465.8M1350.5,465.8L1370.0,310.0M1389.5,465.8L1370.0,310.0M1283.9,465.8L1456.1,465.8M1283.9,465.8L1370.0,437.1M1456.1,465.8L1370.0,437.1M1259.3,408.4L1480.7,408.4M1259.3,408.4L1370.0,379.7M1480.7,408.4L1370.0,379.7M1283.9,351.0L1456.1,351.0M1283.9,351.0L1370.0,322.3M1456.1,351.0L1370.0,322.3M1300.3,720.0L1429.7,669.2M1439.7,720.0L1310.3,669.2M1310.3,669.2L1419.6,618.3M1429.7,669.2L1320.4,618.3M1320.4,618.3L1409.6,567.5M1419.6,618.3L1330.4,567.5M1330.4,567.5L1399.6,516.6M1409.6,567.5L1340.4,516.6M1340.4,516.6L1389.5,465.8M1399.6,516.6L1350.5,465.8" fill="none" stroke="#0A1527" stroke-width="3" stroke-linecap="round"/>
-<path d="M0,900 L0,714 L20,713 L40,710 L60,707 L80,712 L100,709 L120,716 L140,716 L160,716 L180,719 L200,726 L220,729 L240,734 L260,739 L280,738 L300,740 L320,748 L340,745 L360,752 L380,748 L400,753 L420,753 L440,754 L460,751 L480,752 L500,747 L520,749 L540,746 L560,749 L580,747 L600,745 L620,746 L640,743 L660,744 L680,749 L700,749 L720,753 L740,753 L760,752 L780,754 L800,758 L820,757 L840,754 L860,758 L880,757 L900,751 L920,752 L940,748 L960,748 L980,741 L1000,737 L1020,735 L1040,734 L1060,725 L1080,722 L1100,721 L1120,720 L1140,716 L1160,714 L1180,716 L1200,715 L1220,711 L1240,716 L1260,713 L1280,715 L1300,719 L1320,719 L1340,722 L1360,720 L1380,725 L1400,722 L1420,722 L1440,724 L1460,723 L1480,724 L1500,726 L1520,724 L1540,718 L1560,719 L1580,720 L1600,719 L1600,900Z" fill="#0A1628"/></svg><div class="au-shade"></div>
-<div class="au-login" id="auLogin" >
-  <div class="au-panel">
-    <button type="button" class="au-back" id="auBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg> Quay lại</button>
-    <div class="au-hd"><div class="au-tile"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM13 7l-3 5h4l-3 5"/></svg></div><h2 id="auT">Dụng cụ<br>an toàn điện<br>Vận hành Ialy</h2></div>
-    <form id="auF" novalidate>
-      <label class="au-l" for="auU">Tên đăng nhập</label>
-      <div class="au-in"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5.5 20v-1.5a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4V20"/></svg><input id="auU" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60"></div>
-      <label class="au-l" for="auP">Mật khẩu</label>
-      <div class="au-in"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v9H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="auP" name="password" type="password" autocomplete="current-password" maxlength="200"><button type="button" id="auEye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></button></div>
-      <label class="au-ck"><input type="checkbox" id="auR" checked><span>Ghi nhớ tên đăng nhập</span></label>
-      <p class="au-err" id="auE" role="alert" hidden></p>
-      <button type="submit" class="au-go" id="auGo"><span>Đăng nhập hệ thống</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
-      <p class="au-help">Chỉ người nhập liệu cần đăng nhập. Tài khoản do quản trị viên cấp.</p>
-    </form>
-    <div class="au-ft2">© 2026 Công ty Thủy điện Ialy</div>
-  </div>
-</div></dialog>
+<dialog class="au" id="au" aria-labelledby="auT">
+<header class="au-top"><span class="a-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5zM13 7l-3 5h4l-3 5"/></svg></span>
+  <span class="au-name"><b>Sổ theo dõi dụng cụ an toàn điện</b><i>Phân xưởng Vận hành Ialy</i></span>
+  <button type="button" class="au-back" id="auBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Quay lại xem sổ</span></button></header>
+<div class="au-bg" aria-hidden="true"><svg class="au-art" viewBox="0 0 680 800" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
+<defs><linearGradient id="adF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7C6DB"/><stop offset="1" stop-color="#8DA3C3"/></linearGradient><linearGradient id="adW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2FB"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+<path d="M0 236C60 190 96 176 150 186S250 128 330 150 430 120 500 132 620 100 680 112V800H0Z" fill="#BCC8D8"/>
+<path d="M438 83Q490 101 542 87M542 87Q592 105 662 85M438 83Q318 117 178 117M502 83Q565 101 628 87M628 87Q678 105 748 85M502 83Q382 117 242 117M430 62Q480 76 530 58M530 58Q580 76 650 56M430 62Q310 96 170 96M510 62Q575 76 640 58M640 58Q690 76 760 56M510 62Q390 96 250 96M438 41Q490 51 542 30M542 30Q592 48 662 28M438 41Q318 75 178 75M502 41Q565 51 628 30M628 30Q678 48 748 28M502 41Q382 75 242 75" fill="none" stroke="#5F7391" stroke-width="1.3"/>
+<path d="M400 226C450 176 520 158 580 176S650 190 680 186V800H400Z" fill="#8C9FB9"/>
+<path d="M448 176L463 83M492 176L477 83M463 83L470 26M477 83L470 26M438 83L502 83M438 83L470 73M502 83L470 73M430 62L510 62M430 62L470 51M510 62L470 51M438 41L502 41M438 41L470 30M502 41L470 30M448 176L489 157M492 176L451 157M451 157L486 139M489 157L454 139M454 139L483 120M486 139L457 120M457 120L480 102M483 120L460 102M460 102L477 83M480 102L463 83M554 214L576 87M616 214L594 87M576 87L585 9M594 87L585 9M542 87L628 87M542 87L585 73M628 87L585 73M530 58L640 58M530 58L585 44M640 58L585 44M542 30L628 30M542 30L585 15M628 30L585 15M554 214L611 189M616 214L559 189M559 189L607 163M611 189L563 163M563 163L603 138M607 163L567 138M567 138L599 112M603 138L571 112M571 112L594 87M599 112L576 87" fill="none" stroke="#33486B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M0 262C40 232 66 214 110 208L60 800H0Z" fill="#8C9FB9"/>
+<path d="M96 214H560L692 800H-36Z" fill="url(#adF)"/><path d="M128 236H174L86 800H14Z" fill="#7F9CC6"/><path d="M132 268H170L82 800H19Z" fill="url(#adW)"/><path d="M143 276L36 800M159 276L64 800" stroke="#C3D6EE" stroke-width="2.5" fill="none"/><path d="M128 226H174V268H128Z" fill="#1E4094"/><path d="M128 238H174M128 251H174" stroke="#4A6CB8" stroke-width="2"/><path d="M196 236H242L193 800H121Z" fill="#7F9CC6"/><path d="M200 268H238L188 800H126Z" fill="url(#adW)"/><path d="M211 276L143 800M227 276L171 800" stroke="#C3D6EE" stroke-width="2.5" fill="none"/><path d="M196 226H242V268H196Z" fill="#1E4094"/><path d="M196 238H242M196 251H242" stroke="#4A6CB8" stroke-width="2"/><path d="M264 236H310L300 800H228Z" fill="#7F9CC6"/><path d="M268 268H306L295 800H232Z" fill="url(#adW)"/><path d="M279 276L250 800M295 276L278 800" stroke="#C3D6EE" stroke-width="2.5" fill="none"/><path d="M264 226H310V268H264Z" fill="#1E4094"/><path d="M264 238H310M264 251H310" stroke="#4A6CB8" stroke-width="2"/><path d="M332 236H378L406 800H334Z" fill="#7F9CC6"/><path d="M336 268H374L402 800H339Z" fill="url(#adW)"/><path d="M347 276L356 800M363 276L384 800" stroke="#C3D6EE" stroke-width="2.5" fill="none"/><path d="M332 226H378V268H332Z" fill="#1E4094"/><path d="M332 238H378M332 251H378" stroke="#4A6CB8" stroke-width="2"/><path d="M400 236H446L513 800H441Z" fill="#7F9CC6"/><path d="M404 268H442L508 800H446Z" fill="url(#adW)"/><path d="M415 276L463 800M431 276L491 800" stroke="#C3D6EE" stroke-width="2.5" fill="none"/><path d="M400 226H446V268H400Z" fill="#1E4094"/><path d="M400 238H446M400 251H446" stroke="#4A6CB8" stroke-width="2"/><path d="M468 236H514L620 800H548Z" fill="#7F9CC6"/><path d="M472 268H510L615 800H552Z" fill="url(#adW)"/><path d="M483 276L570 800M499 276L598 800" stroke="#C3D6EE" stroke-width="2.5" fill="none"/><path d="M468 226H514V268H468Z" fill="#1E4094"/><path d="M468 238H514M468 251H514" stroke="#4A6CB8" stroke-width="2"/><path d="M106 206H128V286L14 800H-20L106 286Z" fill="#D3DDEA"/><path d="M121 206H128V286L14 800H3L121 286Z" fill="#A9BBD3"/><path d="M174 206H196V286L121 800H86L174 286Z" fill="#D3DDEA"/><path d="M189 206H196V286L121 800H110L189 286Z" fill="#A9BBD3"/><path d="M242 206H264V286L228 800H193L242 286Z" fill="#D3DDEA"/><path d="M257 206H264V286L228 800H217L257 286Z" fill="#A9BBD3"/><path d="M310 206H332V286L334 800H300L310 286Z" fill="#D3DDEA"/><path d="M325 206H332V286L334 800H323L325 286Z" fill="#A9BBD3"/><path d="M378 206H400V286L441 800H406L378 286Z" fill="#D3DDEA"/><path d="M393 206H400V286L441 800H430L393 286Z" fill="#A9BBD3"/><path d="M446 206H468V286L548 800H513L446 286Z" fill="#D3DDEA"/><path d="M461 206H468V286L548 800H537L461 286Z" fill="#A9BBD3"/><path d="M514 206H536V286L654 800H620L514 286Z" fill="#D3DDEA"/><path d="M529 206H536V286L654 800H643L529 286Z" fill="#A9BBD3"/><path d="M70 196H590V212H70Z" fill="#EEF3F9"/><path d="M70 208H590V214H70Z" fill="#8FA5C4"/><path d="M74 186H586" stroke="#5F7BA6" stroke-width="2"/><path d="M78 186V196M91 186V196M104 186V196M117 186V196M130 186V196M143 186V196M156 186V196M169 186V196M182 186V196M195 186V196M208 186V196M221 186V196M234 186V196M247 186V196M260 186V196M273 186V196M286 186V196M299 186V196M312 186V196M325 186V196M338 186V196M351 186V196M364 186V196M377 186V196M390 186V196M403 186V196M416 186V196M429 186V196M442 186V196M455 186V196M468 186V196M481 186V196M494 186V196M507 186V196M520 186V196M533 186V196M546 186V196M559 186V196M572 186V196M585 186V196" stroke="#5F7BA6" stroke-width="1.5"/><path d="M306 196V132M366 196V132M294 132H392M294 122H392M294 122V132M392 122V132M306 160L366 132M366 160L306 132" stroke="#D97706" stroke-width="5" fill="none"/><path d="M322 106H352V122H322Z" fill="#F59E0B"/><path d="M336 132V178" stroke="#5B6B86" stroke-width="2"/><path d="M150 88H214V196H150Z" fill="#F4F7FB"/><path d="M214 88L238 98V196H214Z" fill="#B4C4DA"/><path d="M144 80H216L242 92V98L214 88H144Z" fill="#1E4094"/><path d="M158 100h11v14h-11zM176 100h11v14h-11zM194 100h11v14h-11zM158 122h11v14h-11zM176 122h11v14h-11zM194 122h11v14h-11zM158 144h11v14h-11zM176 144h11v14h-11zM194 144h11v14h-11zM158 166h11v14h-11zM176 166h11v14h-11zM194 166h11v14h-11z" fill="#4C78BE"/><path d="M220 102l12 4v14l-12-4zM220 124l12 4v14l-12-4zM220 146l12 4v14l-12-4zM220 168l12 4v14l-12-4z" fill="#3B629F"/><path d="M182 80V48M176 56H188" stroke="#5B6B86" stroke-width="2.5"/>
+<path d="M548 208C600 214 640 236 680 250V800H672Z" fill="#7187A5"/></svg></div>
+<div class="au-login" id="auLogin">
+  <form class="au-card" id="auF" novalidate>
+    <h2 id="auT">Đăng nhập</h2>
+    <p class="au-sub">Nhập thông tin đăng nhập</p>
+    <div class="au-in"><label for="auU" class="sr">Tên đăng nhập</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20.5c.4-4 3.2-6 7-6s6.600 2 7 6"/></svg><input id="auU" name="username" type="text" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60"><button type="button" id="auInfo" aria-label="Tên đăng nhập là gì?" aria-expanded="false" aria-controls="auTip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500h.01"/></svg></button></div>
+    <p class="au-tip" id="auTip" hidden>Tên đăng nhập do người quản lý sổ cấp riêng cho web này, viết liền không dấu, ví dụ: vanhanh01.</p>
+    <div class="au-in"><label for="auP" class="sr">Mật khẩu</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v9.500H5zM8 11V7.500a4 4 0 0 1 8 0V11M12 14.500v2.500"/></svg><input id="auP" name="password" type="password" placeholder="Mật khẩu" autocomplete="current-password" maxlength="200"><button type="button" id="auEye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><svg class="au-slash" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4"/></svg></button></div>
+    <div class="au-row"><label class="au-ck"><input type="checkbox" id="auR" checked><span>Ghi nhớ tên</span></label><button type="button" class="au-forgot" id="auForgot" aria-expanded="false" aria-controls="auFtip">Bạn đã quên mật khẩu?</button></div>
+    <p class="au-tip" id="auFtip" hidden>Liên hệ người quản lý sổ để được đặt lại mật khẩu mới.</p>
+    <p class="au-err" id="auE" role="alert" hidden></p>
+    <button type="submit" class="au-go" id="auGo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.200l2.800 2.800L16 9.500"/></svg><span>Đăng nhập</span></button>
+  </form>
+  <footer class="au-ft2">© 2026 Công ty Thủy điện Ialy – Phân xưởng Vận hành Ialy</footer>
+</div>
+</dialog>
 
 <div class="tip" id="tip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -1369,13 +1379,14 @@ function auNotice(n){if(n)["recv","phone","signer"].forEach(function(k){if(typeo
 function auOpen(msg){
   var d=$("au"),u="";
   auErr(typeof msg==="string"?msg:"");try{u=AU.user||localStorage.getItem(LS_USER)||""}catch(e){}
-  if(!d.open){$("auU").value=u;$("auP").value="";auEye(false);try{d.showModal()}catch(e){d.setAttribute("open","")}}
+  if(!d.open){$("auU").value=u;$("auP").value="";auEye(false);auHint("auInfo","auTip",false);auHint("auForgot","auFtip",false);try{d.showModal()}catch(e){d.setAttribute("open","")}}
   $("auLogin").scrollTop=0;$($("auU").value?"auP":"auU").focus({preventScroll:true});
 }
 function auClose(){var d=$("au");$("auP").value="";try{d.close()}catch(e){d.removeAttribute("open")}}
 function auErr(m){var e=$("auE");e.textContent=m;e.hidden=!m}
 function auEye(on){$("auP").type=on?"text":"password";$("auEye").setAttribute("aria-pressed",on?"true":"false");$("auEye").setAttribute("aria-label",on?"Ẩn mật khẩu":"Hiện mật khẩu")}
-function auBusy(on){AU.busy=on;$("auGo").disabled=on;$("auGo").firstChild.textContent=on?"Đang đăng nhập…":"Đăng nhập hệ thống"}
+function auBusy(on){AU.busy=on;$("auGo").disabled=on;$("auGo").querySelector("span").textContent=on?"Đang đăng nhập…":"Đăng nhập"}
+function auHint(btn,id,on){$(id).hidden=!on;$(btn).setAttribute("aria-expanded",on?"true":"false")}
 /* Google báo thẻ đăng nhập không còn hiệu lực: về chế độ xem; form đang nhập dở vẫn giữ nguyên */
 function auExpired(ask){
   auSet("","",0);render();
@@ -1387,6 +1398,8 @@ function auSubmit(ev){
   ev.preventDefault();if(AU.busy)return;
   var u=$("auU").value.trim(),p=$("auP").value;
   if(!u){auErr("Nhập tên đăng nhập.");$("auU").focus();return}
+  /* Tên có \\ hoặc @ là tài khoản nội bộ/email: không gửi đi, tránh lộ mật khẩu của hệ thống khác */
+  if(/[\\@]/.test(u)){$("auP").value="";auErr("Đây là tài khoản nội bộ hoặc email, không dùng được ở web này. Hãy nhập tên đăng nhập do người quản lý sổ cấp.");$("auU").select();return}
   if(!p){auErr("Nhập mật khẩu.");$("auP").focus();return}
   if(!store||!store.login){auErr("Trang chưa kết nối với Google Sheets.");return}
   auErr("");auBusy(true);
@@ -3760,6 +3773,8 @@ function wire(){
   $("fDate").addEventListener("change",updateNext);
   $("fResult").addEventListener("change",updateNext);
   $("auBack").addEventListener("click",auClose);
+  $("auInfo").addEventListener("click",function(){auHint("auInfo","auTip",$("auTip").hidden)});
+  $("auForgot").addEventListener("click",function(){auHint("auForgot","auFtip",$("auFtip").hidden)});
   $("auEye").addEventListener("click",function(){auEye($("auP").type==="password");$("auP").focus()});
   $("auF").addEventListener("submit",auSubmit);
   $("au").addEventListener("close",function(){$("auP").value=""});
