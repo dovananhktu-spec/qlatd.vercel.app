@@ -998,8 +998,10 @@ body{background:var(--bg);padding:0;min-height:100vh}
 .a-in{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:#F59E0B;color:#0B1D36;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
 .a-in:hover{background:#FBBF24}
 @media (max-width:900px){.a-chips .a-in{display:none}}
-@media (min-width:1280px){.a-htop{flex-wrap:nowrap}.a-ht{flex:none}.a-chips{flex:0 1 auto;justify-content:flex-end}.a-chips:has(.a-in,.a-me)::before{content:"";order:-1;flex:0 0 100%}.a-chips .a-in,.a-chips .a-me{order:-2}}
-@media (min-width:901px) and (max-width:1279px){.a-chips{width:100%}.a-chips .a-in,.a-chips .a-me{margin-left:auto}}
+/* Màn hình rộng: ngày giờ, trạng thái và tài khoản chung một hàng, tiêu đề ở hàng dưới */
+@media (min-width:1360px){.a-htop{align-items:center;gap:0 16px}.a-ht{display:contents}.a-caprow{order:1;flex:none;flex-wrap:nowrap}.a-chips{order:2;flex:1 1 0;min-width:0;flex-wrap:nowrap;justify-content:flex-end}.a-chips>*{flex:none}.a-chips .a-in,.a-chips .a-me{margin-left:6px}.a-chips .a-me{flex:0 1 auto;min-width:80px}.a-chips .a-meb{max-width:100%}.a-chips .nm{min-width:0}.a-head .a-ht h1{order:3;flex:0 0 100%;margin-top:10px}.a-hsub{order:4;flex:0 0 100%}}
+@media (min-width:1360px) and (max-width:1400px){.a-chips{gap:6px}.a-chips .chip{padding:3px 9px}.a-caprow,.a-dt{gap:8px}.a-caprow .a-cap{letter-spacing:.03em}}
+@media (min-width:901px) and (max-width:1359px){.a-chips{width:100%}.a-chips .a-in,.a-chips .a-me{margin-left:auto}}
 /* Bảng Danh sách, Lịch sử, Hồ sơ scan: cột không bao giờ hẹp hơn chữ bên trong, số hiệu không bị ngắt giữa chừng.
    Khung hẹp thì các cột phụ thu gọn trước; vẫn không đủ thì bảng cuộn ngang trong khung. */
 .tbl .ts{display:none}
