@@ -1051,6 +1051,12 @@ body{background:var(--bg);padding:0;min-height:100vh}
 #acDlg{width:min(460px,calc(100vw - 24px))}
 #acF .grid{grid-template-columns:1fr}
 #acF .err{margin:0 18px 12px}
+.ac-f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ac-pw{position:relative;display:block}.ac-pw input{width:100%;padding-right:50px}
+.ac-pw button{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:100%;min-height:36px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:#4B5563;cursor:pointer}
+.ac-pw button:hover{color:#1E4094}
+.ac-pw svg{grid-area:1/1}.ac-pw button[aria-pressed="true"] svg+svg{display:none}
+.ac-pw input::-ms-reveal{display:none}
 .ac-p{font-size:14px;line-height:1.5;color:var(--muted)}
 @media (max-width:760px){.ac-sec{padding:16px 14px}.ac-acts{width:100%}.ac-acts .btn{flex:1 1 auto}.ac-h .btn{margin-left:0;width:100%}}
 .sc-lock{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
@@ -1312,6 +1318,7 @@ var ICONS={
   trash:"M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
   folder:"M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z",
+  slash:"M4 20L20 4",
   eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
   refresh:"M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",
   download:"M12 4v11M7 11l5 5 5-5M5 20h14",
@@ -1583,16 +1590,22 @@ function viewAccounts(){
 /* Hộp thoại: add (thêm), edit (sửa tên, quyền, đặt lại mật khẩu), me (đổi mật khẩu của mình) */
 function acOpen(mode,a){
   AC.mode=mode;AC.who=a?a.user:"";var b=$("acB");b.textContent="";acErr("");$("acF").reset();
+  /* Ô mật khẩu có hình con mắt để hiện hoặc ẩn chữ đang gõ */
+  function mk(id,label,props){
+    var i=h("input",Object.assign({id:id,type:"password",maxlength:"200",autocapitalize:"none",spellcheck:"false"},props)),ten=id==="acP2"?"mật khẩu nhập lại":label.replace(/ \(.*/,"").toLowerCase();
+    return h("div",{class:"ac-f"},[h("label",{for:id,text:label}),h("span",{class:"ac-pw"},[i,h("button",{type:"button","aria-label":"Hiện "+ten,"aria-pressed":"false",title:"Hiện mật khẩu",onclick:function(){
+      var on=i.type==="password";i.type=on?"text":"password";this.setAttribute("aria-pressed",on?"true":"false");this.setAttribute("aria-label",(on?"Ẩn ":"Hiện ")+ten);this.title=on?"Ẩn mật khẩu":"Hiện mật khẩu"}},[ico("eye",20),ico("slash",20)])])]);
+  }
   function o(id,label,props){return h("label",{for:id},[h("span",{text:label}),h("input",Object.assign({id:id,type:"text",autocomplete:"off"},props))])}
   function quyen(admin){return h("label",{for:"acR"},[h("span",{text:"Quyền"}),h("select",{id:"acR"},[h("option",{value:"",selected:!admin,text:"Nhập liệu"}),h("option",{value:"1",selected:admin,text:"Quản trị (nhập liệu và quản lý tài khoản)"})])])}
   $("acT").textContent=mode==="add"?"Thêm tài khoản":mode==="edit"?"Sửa tài khoản "+a.user:"Đổi mật khẩu";
   $("acGo").textContent=mode==="add"?"Thêm tài khoản":mode==="edit"?"Lưu":"Đổi mật khẩu";
-  if(mode==="me")b.appendChild(o("acO","Mật khẩu hiện tại",{type:"password",autocomplete:"current-password",maxlength:"200"}));
+  if(mode==="me")b.appendChild(mk("acO","Mật khẩu hiện tại",{autocomplete:"current-password"}));
   else b.appendChild(o("acN","Họ và tên",{maxlength:"60",value:a?a.name:""}));
   if(mode==="add")b.appendChild(o("acU","Tên đăng nhập",{maxlength:"30",placeholder:"VD: vanhanh01",autocapitalize:"none",spellcheck:"false"}));
   if(mode!=="me")b.appendChild(quyen(!!(a&&a.admin)));
-  b.appendChild(o("acP",mode==="edit"?"Mật khẩu mới (để trống nếu không đổi)":"Mật khẩu mới",{type:"password",autocomplete:"new-password",maxlength:"200",placeholder:"Ít nhất 8 ký tự"}));
-  b.appendChild(o("acP2","Nhập lại mật khẩu mới",{type:"password",autocomplete:"new-password",maxlength:"200"}));
+  b.appendChild(mk("acP",mode==="edit"?"Mật khẩu mới (để trống nếu không đổi)":"Mật khẩu mới",{autocomplete:"new-password",placeholder:"Ít nhất 8 ký tự"}));
+  b.appendChild(mk("acP2","Nhập lại mật khẩu mới",{autocomplete:"new-password"}));
   if(mode!=="me")b.appendChild(h("p",{class:"ac-p",text:"Báo mật khẩu này cho người dùng. Họ có thể tự đổi trong mục Tài khoản."}));
   $("acDlg").showModal();b.querySelector("input").focus();
 }
