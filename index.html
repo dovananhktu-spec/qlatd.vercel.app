@@ -1025,6 +1025,34 @@ body{background:var(--bg);padding:0;min-height:100vh}
   }
 }
 .a-mname{display:flex;flex-direction:column;text-align:left;line-height:1.3}.a-mname small{text-wrap:balance;font-size:11px;font-weight:600;color:#FBBF24}
+/* Tạo tài khoản và trang Tài khoản */
+.au-alt{margin-top:14px;text-align:center;font-size:14.5px;color:#4B5563}
+.au-alt button{min-height:44px;padding:0 4px;border:0;background:none;color:#1E4094;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.au-note{text-wrap:balance;margin-top:12px;text-align:center;font-size:14px;line-height:1.5;color:#4B5563}
+.au-note+.au-alt{margin-top:0}
+.au-ok{text-align:center;color:#0F766E}.au-ok svg{margin:0 auto 10px}.au-ok h2{font-size:26px}
+.au-ok p{margin:12px 0 24px;font-size:16px;line-height:1.6;color:#374151}
+[hidden].au-card{display:none}
+.ac-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ac-h h2{font-size:17px;font-weight:700}.ac-h .btn{margin-left:auto}
+.ac-n{min-width:24px;padding:1px 8px;border-radius:999px;background:#E2E8F0;font-size:13px;font-weight:700;text-align:center}
+.ac-n.hot{background:#FEF3C7;color:#92400E}
+.ac-sec{padding:18px 20px}
+.ac-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.ac-h+.ac-row{margin-top:14px}
+.ac-who{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ac-who b{font-size:15px;overflow-wrap:anywhere}.ac-who span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.ac-tag{padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:#EFF6FF;color:#1E3A8A;white-space:nowrap}
+.ac-tag.adm{background:#0B1D36;color:#fff}.ac-tag.off{background:var(--bad-bg);color:var(--bad)}
+.ac-acts{display:flex;flex-wrap:wrap;gap:8px}.ac-acts .btn{min-height:40px}
+.ac-none{padding-top:12px;color:var(--muted);font-size:14px}
+.ac-badge{margin-left:auto;min-width:22px;padding:1px 7px;border-radius:999px;background:#FBBF24;color:#0B1D36;font-size:12px;font-weight:800;text-align:center}
+.tab .ac-badge{margin-left:6px}
+#acDlg{width:min(460px,calc(100vw - 24px))}
+#acF .grid{grid-template-columns:1fr}
+#acF .err{margin:0 18px 12px}
+.ac-p{font-size:14px;line-height:1.5;color:var(--muted)}
+@media (max-width:760px){.ac-sec{padding:16px 14px}.ac-acts{width:100%}.ac-acts .btn{flex:1 1 auto}.ac-h .btn{margin-left:0;width:100%}}
 .sc-lock{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -1181,17 +1209,43 @@ body{background:var(--bg);padding:0;min-height:100vh}
     <h2 id="auT">Đăng nhập</h2>
     <p class="au-sub">Nhập thông tin đăng nhập</p>
     <div class="au-in"><label for="auU" class="sr">Tên đăng nhập</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20.5c.4-4 3.2-6 7-6s6.600 2 7 6"/></svg><input id="auU" name="username" type="text" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60"><button type="button" id="auInfo" aria-label="Tên đăng nhập là gì?" aria-expanded="false" aria-controls="auTip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500h.01"/></svg></button></div>
-    <p class="au-tip" id="auTip" hidden>Tên đăng nhập do người quản lý ứng dụng cấp riêng, viết liền không dấu, ví dụ: vanhanh01.</p>
+    <p class="au-tip" id="auTip" hidden>Tên bạn đã đặt khi tạo tài khoản, viết liền không dấu, ví dụ: vanhanh01.</p>
     <div class="au-in"><label for="auP" class="sr">Mật khẩu</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v9.500H5zM8 11V7.500a4 4 0 0 1 8 0V11M12 14.500v2.500"/></svg><input id="auP" name="password" type="password" placeholder="Mật khẩu" autocomplete="current-password" maxlength="200"><button type="button" id="auEye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><svg class="au-slash" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4"/></svg></button></div>
     <div class="au-row"><label class="au-ck"><input type="checkbox" id="auR" checked><span>Ghi nhớ tên</span></label><button type="button" class="au-forgot" id="auForgot" aria-expanded="false" aria-controls="auFtip">Bạn đã quên mật khẩu?</button></div>
     <p class="au-tip" id="auFtip" hidden>Liên hệ người quản lý ứng dụng để được đặt lại mật khẩu mới.</p>
     <p class="au-err" id="auE" role="alert" hidden></p>
     <button type="submit" class="au-go" id="auGo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.200l2.800 2.800L16 9.500"/></svg><span>Đăng nhập</span></button>
+    <p class="au-alt">Chưa có tài khoản? <button type="button" id="auToUp">Tạo tài khoản</button></p>
   </form>
+  <form class="au-card" id="auRg" novalidate hidden>
+    <h2 id="auRT">Tạo tài khoản</h2>
+    <p class="au-sub">Dành cho người nhập liệu</p>
+    <div class="au-in"><label for="rgN" class="sr">Họ và tên</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 14c.3-1.500 1.300-2 2.500-2s2.200.5 2.500 2M10.500 10.500a1.300 1.300 0 1 0 0-2.600 1.300 1.300 0 0 0 0 2.600zM15.500 9.500H18M15.500 13H18"/></svg><input id="rgN" type="text" placeholder="Họ và tên" autocomplete="name" maxlength="60"></div>
+    <div class="au-in"><label for="rgU" class="sr">Tên đăng nhập</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20.5c.4-4 3.2-6 7-6s6.600 2 7 6"/></svg><input id="rgU" name="username" type="text" placeholder="Tên đăng nhập, ví dụ: vanhanh01" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30"></div>
+    <div class="au-in"><label for="rgP" class="sr">Mật khẩu</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v9.500H5zM8 11V7.500a4 4 0 0 1 8 0V11M12 14.500v2.500"/></svg><input id="rgP" type="password" placeholder="Mật khẩu, ít nhất 8 ký tự" autocomplete="new-password" maxlength="200"><button type="button" id="rgEye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><svg class="au-slash" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4"/></svg></button></div>
+    <div class="au-in"><label for="rgP2" class="sr">Nhập lại mật khẩu</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v9.500H5zM8 11V7.500a4 4 0 0 1 8 0V11M12 14.500v2.500"/></svg><input id="rgP2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" maxlength="200"></div>
+    <p class="au-err" id="rgE" role="alert" hidden></p>
+    <button type="submit" class="au-go" id="rgGo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.200l2.800 2.800L16 9.500"/></svg><span>Gửi yêu cầu</span></button>
+    <p class="au-note">Người quản lý duyệt xong thì tài khoản mới dùng được.</p>
+    <p class="au-alt">Đã có tài khoản? <button type="button" id="auToIn">Đăng nhập</button></p>
+  </form>
+  <div class="au-card au-ok" id="auOk" hidden><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.200l2.800 2.800L16 9.500"/></svg>
+    <h2>Đã gửi yêu cầu</h2>
+    <p>Tài khoản <b id="auOkU"></b> đang chờ người quản lý duyệt. Khi được duyệt, bạn đăng nhập bằng tên và mật khẩu vừa tạo.</p>
+    <button type="button" class="au-go" id="auOkGo"><span>Quay lại ứng dụng</span></button>
+  </div>
   <footer class="au-ft2">© 2026 Công ty Thủy điện Ialy – Phân xưởng Vận hành Ialy</footer>
 </div>
 </dialog>
 
+<dialog id="acDlg" aria-labelledby="acT">
+  <form id="acF" novalidate>
+    <div class="dlg-head"><h2 id="acT"></h2><button type="button" class="icon-btn" id="acX" aria-label="Đóng">&times;</button></div>
+    <div class="grid" id="acB"></div>
+    <p class="err" id="acE" role="alert" hidden></p>
+    <div class="dlg-foot"><span class="spacer"></span><button type="button" class="btn" id="acC">Hủy</button><button type="submit" class="btn primary" id="acGo">Lưu</button></div>
+  </form>
+</dialog>
 <div class="tip" id="tip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <button type="button" class="a-top" id="toTop" aria-label="Lên đầu trang" title="Lên đầu trang" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -1215,7 +1269,9 @@ var RANK={fail:0,overdue:1,soon:2,ok:3};
 var STATUS_LABEL={fail:"Không đạt",overdue:"Quá hạn",soon:"Sắp đến hạn",ok:"Còn hạn"};
 var WEEKDAYS=["Chủ nhật","Thứ hai","Thứ ba","Thứ tư","Thứ năm","Thứ sáu","Thứ bảy"];
 var WK_SHORT=["CN","T2","T3","T4","T5","T6","T7"];
-var VIEWS=[["overview","tong-quan","Tổng quan","grid"],["list","danh-sach","Danh sách dụng cụ","list"],["schedule","lich-thu","Lịch thử nghiệm","calendar"],["history","lich-su-thu","Lịch sử thử nghiệm","history"],["scans","ho-so-scan","Hồ sơ scan","folder"],["activity","hoat-dong","Hoạt động","activity"]];
+var VIEWS=[["overview","tong-quan","Tổng quan","grid"],["list","danh-sach","Danh sách dụng cụ","list"],["schedule","lich-thu","Lịch thử nghiệm","calendar"],["history","lich-su-thu","Lịch sử thử nghiệm","history"],["scans","ho-so-scan","Hồ sơ scan","folder"],["activity","hoat-dong","Hoạt động","activity"],["accounts","tai-khoan","Tài khoản","user"]];
+/* Mục Tài khoản chỉ hiện khi đã đăng nhập */
+function views(){return VIEWS.filter(function(v){return v[0]!=="accounts"||AU.token})}
 var LS_ITEMS="ccdc.items.v1", LS_WARN="ccdc.warn", LS_AUTH="ccdc.auth", LS_USER="ccdc.user";
 /* Dán URL ứng dụng web của Google Apps Script (kết thúc bằng /exec) vào đây. */
 var CONFIG={SCAN_URL:"https://script.google.com/macros/s/AKfycbz3Chvj8TtvwZs9D9dmIwe8bjgxG2PSD1MSbo6Y9vMA_AVwqIeThygzOLdGDmP6OcEJHQ/exec",SCRIPT_URL:"https://script.google.com/macros/s/AKfycbzmUM5G25_RZKNrGPwwIVRKA2RNSSWPd180xLxksfQrRiUgg2yjHG6C8b1LTcfqG_Db/exec"};
@@ -1392,25 +1448,26 @@ function makeLocalStore(){
 /* ---------- Đăng nhập ----------
    Ai cũng xem được sổ. Muốn nhập liệu thì đăng nhập; Google giữ mật khẩu và kiểm tra lại quyền ở mỗi lần ghi,
    trang web chỉ giữ thẻ đăng nhập có hạn. */
-var AU={user:"",token:"",exp:0,busy:false};
+var AU={user:"",name:"",admin:false,pending:0,token:"",exp:0,busy:false};
 function auLoad(){
   try{localStorage.removeItem("ccdc.code");var o=JSON.parse(localStorage.getItem(LS_AUTH)||"null");
-    if(o&&typeof o.token==="string"&&o.token&&o.exp>Date.now()){AU.user=String(o.user||"");AU.token=o.token;AU.exp=o.exp}}catch(e){}
+    if(o&&typeof o.token==="string"&&o.token&&o.exp>Date.now()){AU.user=String(o.user||"");AU.name=String(o.name||"");AU.admin=o.admin===true;AU.token=o.token;AU.exp=o.exp}}catch(e){}
 }
-function auSet(user,token,exp){
+function auSet(user,token,exp,more){
+  more=more||{};AU.name=more.name||"";AU.admin=more.admin===true;AU.pending=0;AC.list=[];AC.loaded=false;AC.loading=false;AC.err="";
   AU.user=user;AU.token=token;AU.exp=exp;S.canWrite=!!token;
   SC.files=[];SC.loaded=false;SC.loading=false;SC.err="";SC.role="";
   if(!token)auNotice({recv:"",phone:"",signer:""});
-  try{if(token)localStorage.setItem(LS_AUTH,JSON.stringify({user:user,token:token,exp:exp}));else localStorage.removeItem(LS_AUTH)}catch(e){}
+  try{if(token)localStorage.setItem(LS_AUTH,JSON.stringify({user:user,name:AU.name,admin:AU.admin,token:token,exp:exp}));else localStorage.removeItem(LS_AUTH)}catch(e){}
 }
 function auNotice(n){if(n)["recv","phone","signer"].forEach(function(k){if(typeof n[k]==="string")TB_DEF[k]=n[k]})}
 function auOpen(msg){
   var d=$("au"),u="";
-  auErr(typeof msg==="string"?msg:"");try{u=AU.user||localStorage.getItem(LS_USER)||""}catch(e){}
+  if(!d.open)auMode("in");auErr(typeof msg==="string"?msg:"");try{u=AU.user||localStorage.getItem(LS_USER)||""}catch(e){}
   if(!d.open){$("auU").value=u;$("auP").value="";auEye(false);auHint("auInfo","auTip",false);auHint("auForgot","auFtip",false);try{d.showModal()}catch(e){d.setAttribute("open","")}}
   $("auLogin").scrollTop=0;$($("auU").value?"auP":"auU").focus({preventScroll:true});
 }
-function auClose(){var d=$("au");$("auP").value="";try{d.close()}catch(e){d.removeAttribute("open")}}
+function auClose(){var d=$("au");$("auP").value=$("rgP").value=$("rgP2").value="";try{d.close()}catch(e){d.removeAttribute("open")}}
 function auErr(m){var e=$("auE");e.textContent=m;e.hidden=!m}
 function auEye(on){$("auP").type=on?"text":"password";$("auEye").setAttribute("aria-pressed",on?"true":"false");$("auEye").setAttribute("aria-label",on?"Ẩn mật khẩu":"Hiện mật khẩu")}
 function auBusy(on){AU.busy=on;$("auGo").disabled=on;$("auGo").querySelector("span").textContent=on?"Đang đăng nhập…":"Đăng nhập"}
@@ -1434,19 +1491,134 @@ function auSubmit(ev){
   store.login(u,p).then(function(res){
     auBusy(false);
     try{if($("auR").checked)localStorage.setItem(LS_USER,res.user);else localStorage.removeItem(LS_USER)}catch(e){}
-    auSet(res.user,res.token,res.exp);auNotice(res.notice);auClose();render();toast("Đã đăng nhập, bạn có thể nhập liệu");
+    auSet(res.user,res.token,res.exp,res);auNotice(res.notice);auClose();render();toast("Đã đăng nhập, bạn có thể nhập liệu");
     store.refresh();
   },function(e){
     auBusy(false);var c=e&&e.code;
-    auErr(c==="bad_login"?"Tên đăng nhập hoặc mật khẩu không đúng.":c==="unauthorized"||c==="bad_action"?"Code.gs trên Google vẫn là bản cũ. Hãy dán bản mới rồi triển khai “Phiên bản mới”.":writeErrText(e));
+    auErr(c==="pending"?"Tài khoản này đang chờ người quản lý duyệt. Bạn thử lại sau nhé.":c==="bad_login"?"Tên đăng nhập hoặc mật khẩu không đúng.":c==="unauthorized"||c==="bad_action"?"Code.gs trên Google vẫn là bản cũ. Hãy dán bản mới rồi triển khai “Phiên bản mới”.":writeErrText(e));
     if(c==="bad_login")$("auP").select();
   });
+}
+
+/* ---------- Tạo tài khoản, trang Tài khoản ---------- */
+var AC={list:[],loaded:false,loading:false,err:"",mode:"",who:""};
+function auMode(m){
+  $("auF").hidden=m!=="in";$("auRg").hidden=m!=="up";$("auOk").hidden=m!=="ok";
+  $("au").setAttribute("aria-labelledby",m==="up"?"auRT":"auT");$("auLogin").scrollTop=0;auErr("");rgErr("");
+}
+function rgErr(m){var e=$("rgE");e.textContent=m;e.hidden=!m}
+function acNameErr(n){return n.replace(/\s+/g," ").trim().length<2?"Nhập họ và tên.":""}
+function acUserErr(u){
+  if(/[\\@]/.test(u))return "Không dùng tài khoản nội bộ hoặc email. Hãy đặt một tên riêng, ví dụ: vanhanh01.";
+  return /^[a-z0-9._-]{3,30}$/.test(u)?"":"Tên đăng nhập dài 3 đến 30 ký tự, chỉ gồm chữ không dấu, số và dấu . _ -";
+}
+function acPassErr(p,p2){return p.length<8?"Mật khẩu cần ít nhất 8 ký tự.":(p2!=null&&p!==p2?"Hai lần nhập mật khẩu không giống nhau.":"")}
+function acErrText(e){
+  var c=e&&e.code;
+  return ({taken:"Tên đăng nhập này đã có người dùng. Hãy chọn tên khác.",many_pending:"Đang có quá nhiều yêu cầu chờ duyệt. Hãy báo người quản lý ứng dụng.",
+    bad_old:"Mật khẩu hiện tại không đúng.",self:"Không tự sửa, khóa hoặc xóa tài khoản đang đăng nhập được.",no_account:"Tài khoản này không còn nữa. Hãy tải lại ứng dụng.",bad_request:"Thông tin chưa hợp lệ. Kiểm tra lại rồi thử lại.",not_admin:"Chỉ tài khoản quản trị mới làm được việc này.",
+    bad_action:"Code.gs trên Google vẫn là bản cũ. Hãy dán bản mới rồi triển khai “Phiên bản mới”."})[c]||writeErrText(e);
+}
+function rgSubmit(ev){
+  ev.preventDefault();var go=$("rgGo");if(go.disabled)return;
+  var n=$("rgN").value.replace(/\s+/g," ").trim(),u=$("rgU").value.trim().toLowerCase(),p=$("rgP").value,p2=$("rgP2").value;
+  var bad=[["rgN",acNameErr(n)],["rgU",acUserErr(u)],["rgP",acPassErr(p)],["rgP2",acPassErr(p,p2)]].filter(function(x){return x[1]})[0];
+  if(bad){rgErr(bad[1]);$(bad[0]).focus();return}
+  if(!store||!store.account){rgErr("Ứng dụng chưa kết nối với Google Sheets.");return}
+  rgErr("");go.disabled=true;go.querySelector("span").textContent="Đang gửi…";
+  function xong(){go.disabled=false;go.querySelector("span").textContent="Gửi yêu cầu"}
+  store.account({action:"register",name:n,user:u,pass:p}).then(function(){
+    xong();$("auOkU").textContent=u;$("rgN").value=$("rgU").value=$("rgP").value=$("rgP2").value="";auMode("ok");$("auOkGo").focus();
+  },function(e){xong();rgErr(e&&e.code==="bad_action"?"Chưa tạo tài khoản được lúc này. Hãy báo người quản lý ứng dụng.":acErrText(e))});
+}
+function acBadge(v){return v==="accounts"&&AU.admin&&AU.pending?h("span",{class:"ac-badge","aria-label":AU.pending+" yêu cầu chờ duyệt",text:String(AU.pending)}):null}
+function acLoad(){
+  if(!AU.admin||AC.loading||AC.loaded||!store||!store.account)return;
+  AC.loading=true;var tok=AU.token;
+  store.account({action:"acc_list"}).then(function(r){if(tok!==AU.token)return;acGot(r)},function(e){if(tok!==AU.token)return;AC.err=acErrText(e);AC.loaded=true;AC.loading=false;if(S.view==="accounts")render()});
+}
+function acGot(r){AC.list=Array.isArray(r.accounts)?r.accounts:[];AC.err="";AC.loaded=true;AC.loading=false;AU.pending=AC.list.filter(function(a){return a.pending}).length;render()}
+function acDo(o,msg,btn){
+  if(btn)btn.disabled=true;
+  store.account(o).then(function(r){acGot(r);toast(msg)},function(e){if(btn)btn.disabled=false;toast(acErrText(e))});
+}
+/* Việc khó làm lại: bấm lần hai mới thực hiện */
+function acTwice(label,ask,cls,fn){
+  var on=false,b=h("button",{type:"button",class:"btn "+cls,onclick:function(){
+    if(!on){on=true;b.textContent=ask;setTimeout(function(){on=false;b.textContent=label},4000);return}fn(b)}},[label]);
+  return b;
+}
+function acPassAt(a){return h("span",{text:"Đổi mật khẩu lần cuối: "+(a&&a.passAt?fmtDT(a.passAt):"chưa có")})}
+function viewAccounts(){
+  var toi=AC.list.filter(function(a){return a.user===AU.user})[0];
+  var v=h("div",{class:"view"}),me=h("section",{class:"card ac-sec"},[
+    h("div",{class:"ac-h"},[h("h2",{text:"Tài khoản của bạn"})]),
+    h("div",{class:"ac-row"},[h("div",{class:"ac-who"},[h("b",{text:AU.name||AU.user}),h("span",{text:"Tên đăng nhập: "+AU.user}),AU.admin&&toi?acPassAt(toi):null]),
+      h("span",{class:"ac-tag"+(AU.admin?" adm":""),text:AU.admin?"Quản trị":"Nhập liệu"}),
+      h("div",{class:"ac-acts"},[h("button",{type:"button",class:"btn",onclick:function(){acOpen("me")}},["Đổi mật khẩu"])])])]);
+  if(!AU.admin){v.appendChild(me);return v}
+  acLoad();
+  if(!AC.loaded){v.appendChild(h("p",{class:"ac-none",text:"Đang tải danh sách tài khoản…"}));v.appendChild(me);return v}
+  if(AC.err)v.appendChild(h("div",{class:"notice",text:AC.err}));
+  var cho=AC.list.filter(function(a){return a.pending}),dung=AC.list.filter(function(a){return !a.pending&&a.user!==AU.user});
+  v.appendChild(h("section",{class:"card ac-sec"},[h("div",{class:"ac-h"},[h("h2",{text:"Chờ duyệt"}),h("span",{class:"ac-n"+(cho.length?" hot":""),text:String(cho.length)})])].concat(
+    cho.length?cho.map(function(a){return h("div",{class:"ac-row"},[
+      h("div",{class:"ac-who"},[h("b",{text:a.name||a.user}),h("span",{text:"Tên đăng nhập: "+a.user+(a.at?" · gửi lúc "+fmtDT(a.at):"")})]),
+      h("div",{class:"ac-acts"},[h("button",{type:"button",class:"btn primary",onclick:function(){acDo({action:"acc_set",user:a.user,op:"approve"},"Đã duyệt "+a.user,this)}},["Duyệt"]),
+        acTwice("Từ chối","Bấm lại để từ chối","danger",function(b){acDo({action:"acc_set",user:a.user,op:"delete"},"Đã từ chối "+a.user,b)})])])}):
+    [h("p",{class:"ac-none",text:"Không có yêu cầu nào."})])));
+  v.appendChild(h("section",{class:"card ac-sec"},[h("div",{class:"ac-h"},[h("h2",{text:"Tài khoản khác"}),h("span",{class:"ac-n",text:String(dung.length)}),
+    h("button",{type:"button",class:"btn primary",onclick:function(){acOpen("add")}},[ico("plus",16),"Thêm tài khoản"])])].concat(
+    dung.length?dung.map(function(a){return h("div",{class:"ac-row"},[
+      h("div",{class:"ac-who"},[h("b",{text:a.name||a.user}),h("span",{text:"Tên đăng nhập: "+a.user}),acPassAt(a)]),
+      h("span",{class:"ac-tag"+(a.off?" off":a.admin?" adm":""),text:a.off?"Đang khóa":a.admin?"Quản trị":"Nhập liệu"}),
+      h("div",{class:"ac-acts"},[
+        h("button",{type:"button",class:"btn",onclick:function(){acOpen("edit",a)}},["Sửa"]),
+        h("button",{type:"button",class:"btn",onclick:function(){acDo({action:"acc_set",user:a.user,op:a.off?"unlock":"lock"},(a.off?"Đã mở khóa ":"Đã khóa ")+a.user,this)}},[a.off?"Mở khóa":"Khóa"]),
+        acTwice("Xóa","Bấm lại để xóa","danger",function(b){acDo({action:"acc_set",user:a.user,op:"delete"},"Đã xóa "+a.user,b)})])])}):
+    [h("p",{class:"ac-none",text:"Chưa có tài khoản nào khác."})])));
+  v.appendChild(me);
+  return v;
+}
+/* Hộp thoại: add (thêm), edit (sửa tên, quyền, đặt lại mật khẩu), me (đổi mật khẩu của mình) */
+function acOpen(mode,a){
+  AC.mode=mode;AC.who=a?a.user:"";var b=$("acB");b.textContent="";acErr("");$("acF").reset();
+  function o(id,label,props){return h("label",{for:id},[h("span",{text:label}),h("input",Object.assign({id:id,type:"text",autocomplete:"off"},props))])}
+  function quyen(admin){return h("label",{for:"acR"},[h("span",{text:"Quyền"}),h("select",{id:"acR"},[h("option",{value:"",selected:!admin,text:"Nhập liệu"}),h("option",{value:"1",selected:admin,text:"Quản trị (nhập liệu và quản lý tài khoản)"})])])}
+  $("acT").textContent=mode==="add"?"Thêm tài khoản":mode==="edit"?"Sửa tài khoản "+a.user:"Đổi mật khẩu";
+  $("acGo").textContent=mode==="add"?"Thêm tài khoản":mode==="edit"?"Lưu":"Đổi mật khẩu";
+  if(mode==="me")b.appendChild(o("acO","Mật khẩu hiện tại",{type:"password",autocomplete:"current-password",maxlength:"200"}));
+  else b.appendChild(o("acN","Họ và tên",{maxlength:"60",value:a?a.name:""}));
+  if(mode==="add")b.appendChild(o("acU","Tên đăng nhập",{maxlength:"30",placeholder:"VD: vanhanh01",autocapitalize:"none",spellcheck:"false"}));
+  if(mode!=="me")b.appendChild(quyen(!!(a&&a.admin)));
+  b.appendChild(o("acP",mode==="edit"?"Mật khẩu mới (để trống nếu không đổi)":"Mật khẩu mới",{type:"password",autocomplete:"new-password",maxlength:"200",placeholder:"Ít nhất 8 ký tự"}));
+  b.appendChild(o("acP2","Nhập lại mật khẩu mới",{type:"password",autocomplete:"new-password",maxlength:"200"}));
+  if(mode!=="me")b.appendChild(h("p",{class:"ac-p",text:"Báo mật khẩu này cho người dùng. Họ có thể tự đổi trong mục Tài khoản."}));
+  $("acDlg").showModal();b.querySelector("input").focus();
+}
+function acErr(m){var e=$("acE");e.textContent=m;e.hidden=!m}
+function acSubmit(ev){
+  ev.preventDefault();var go=$("acGo"),m=AC.mode;if(go.disabled)return;
+  var p=$("acP").value,p2=$("acP2").value,q,bad;
+  if(m==="me"){bad=$("acO").value?["acP",acPassErr(p,p2)]:["acO","Nhập mật khẩu hiện tại."];q={action:"change_pass",old:$("acO").value,pass:p}}
+  else{
+    var n=$("acN").value.replace(/\s+/g," ").trim(),u=m==="add"?$("acU").value.trim().toLowerCase():AC.who;
+    bad=[["acN",acNameErr(n)],["acU",m==="add"?acUserErr(u):""],["acP",m==="add"||p||p2?acPassErr(p,p2):""]].filter(function(x){return x[1]})[0]||["",""];
+    q={action:"acc_set",op:m==="add"?"add":"edit",user:u,name:n,admin:$("acR").value==="1",pass:p};
+  }
+  if(bad[1]){acErr(bad[1]);$(bad[0]).focus();return}
+  acErr("");go.disabled=true;
+  store.account(q).then(function(r){
+    go.disabled=false;$("acDlg").close();
+    if(m==="me"){auSet(r.user,r.token,r.exp,r);auNotice(r.notice);render();toast("Đã đổi mật khẩu")}
+    else{acGot(r);toast(m==="add"?"Đã thêm "+u:"Đã lưu "+u)}
+  },function(e){go.disabled=false;acErr(acErrText(e))});
 }
 
 function makeSheetStore(url){
   var listener=null,errCb=null,timer=null,items=[],busy=false,again=false,lastAt=0,lastSig=null,hadError=false;
   function call(payload){
-    if(payload.action!=="login"&&AU.token)payload.token=AU.token;
+    if(payload.action!=="login"&&payload.action!=="register"&&AU.token)payload.token=AU.token;
     return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
       .then(function(r){return r.text().then(function(txt){return {status:r.status,txt:txt}})})
       .then(function(x){
@@ -1471,6 +1643,8 @@ function makeSheetStore(url){
       if(tok!==AU.token)return done();                       /* vừa đăng nhập/đăng xuất: bỏ kết quả cũ, tải lại */
       if(tok&&res.role!=="edit"){auExpired(false);tok=AU.token}
       S.canWrite=res.role==="edit"&&!!AU.token;S.guard=res.deleteGuard===true;auNotice(res.notice);
+      var acs=AU.name+AU.admin+AU.pending;if(tok&&AU.token){AU.name=res.name||"";AU.admin=res.admin===true;AU.pending=+res.pending||0}
+      if(acs!==AU.name+AU.admin+AU.pending){if(AU.admin)AC.loaded=false;hadError=true}
       var list=Array.isArray(res.items)?res.items:[];
       var sig=JSON.stringify(list);
       if(sig!==lastSig||hadError||!S.loaded){items=list;hadError=false;emit()}
@@ -1485,6 +1659,7 @@ function makeSheetStore(url){
     },
     refresh:refresh,
     login:function(u,p){return call({action:"login",user:u,pass:p})},
+    account:function(o){return call(o)},
     save:function(id,data){
       return call({action:"save",id:id,data:data}).then(function(){
         var o=Object.assign({},data);o.id=id;var i=idx(id);
@@ -1571,7 +1746,8 @@ function setView(v){
 }
 function viewFromHash(){
   var hs=(location.hash||"").replace("#","");
-  for(var i=0;i<VIEWS.length;i++)if(VIEWS[i][1]===hs)return VIEWS[i][0];
+  var vs=views();
+  for(var i=0;i<vs.length;i++)if(vs[i][1]===hs)return vs[i][0];
   return null;
 }
 function toast(msg){
@@ -1591,8 +1767,8 @@ function renderSide(){
   box.appendChild(h("button",{type:"button",class:"a-brand","aria-label":"Về trang chủ",title:"Về trang chủ",onclick:goHome},[h("span",{class:"a-logo"},[ico("brand",24)]),
     h("div",{class:"a-btx"},[h("span",{class:"a-bk"},["Ứng dụng tra cứu",h("br"),"thời hạn sử dụng"]),h("b",{text:"Dụng cụ an toàn điện"})])]));
   var nav=h("nav",{class:"nav","aria-label":"Chế độ xem"});
-  VIEWS.forEach(function(v){
-    nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){v[0]==="overview"?goHome():setView(v[0])}},[ico(v[3],18),h("span",{class:"a-ul",text:v[2]})]));
+  views().forEach(function(v){
+    nav.appendChild(h("button",{type:"button",class:"nx-nav","aria-current":S.view===v[0]?"true":"false",onclick:function(){v[0]==="overview"?goHome():setView(v[0])}},[ico(v[3],18),h("span",{class:"a-ul",text:v[2]}),acBadge(v[0])]));
   });
   box.appendChild(nav);
   box.appendChild(h("div",{class:"side-sec",text:"Nhà máy"}));
@@ -1619,13 +1795,13 @@ function renderSide(){
   box.appendChild(tn);
   if(S.canWrite&&S.items.some(function(i){return i.sample===true}))
     box.appendChild(h("div",{style:"padding-top:12px"},[h("button",{type:"button",class:"btn sm wide",onclick:clearSamples},["Xóa dữ liệu mẫu"])]));
-  if(AU.token)box.appendChild(h("div",{class:"a-acc"},[h("div",{},[h("b",{text:AU.user}),h("span",{text:"Đang nhập liệu"})]),outBtn()]));
+  if(AU.token)box.appendChild(h("div",{class:"a-acc"},[h("div",{},[h("b",{text:AU.name||AU.user}),h("span",{text:AU.admin?"Quản trị":"Nhập liệu"})]),outBtn()]));
 }
 
 /* ---------- Khung giữa ---------- */
-var VIEW_TITLE={overview:"Tổng quan dụng cụ an toàn điện",list:"Danh sách dụng cụ",schedule:"Lịch thử nghiệm",history:"Lịch sử thử nghiệm",scans:"Hồ sơ scan thử nghiệm",activity:"Hoạt động gần đây"};
+var VIEW_TITLE={overview:"Tổng quan dụng cụ an toàn điện",list:"Danh sách dụng cụ",schedule:"Lịch thử nghiệm",history:"Lịch sử thử nghiệm",scans:"Hồ sơ scan thử nghiệm",activity:"Hoạt động gần đây",accounts:"Tài khoản"};
 function viewSub(v){
-  return ({history:"Ghi nhận mọi lần thử, kể cả lần cũ bổ sung trong “Chi tiết”",
+  return ({accounts:AU.admin?"Duyệt yêu cầu, thêm, khóa hoặc đặt lại mật khẩu cho người nhập liệu":"Thông tin đăng nhập của bạn",history:"Ghi nhận mọi lần thử, kể cả lần cũ bổ sung trong “Chi tiết”",
     scans:"Bản scan biên bản, bảng theo dõi sau khi thử nghiệm · lưu trên Google Drive",
     schedule:"Dụng cụ xếp theo tháng đến hạn · nhắc trước "+S.warn+" ngày"})[v]||"";
 }
@@ -1634,6 +1810,7 @@ function outBtn(){
   return S.mode==="sheet"?h("button",{type:"button",class:"a-in",onclick:auOpen},[ico("user",16),"Đăng nhập"]):null;
 }
 function renderMain(){
+  if(S.view==="accounts"&&!AU.token)S.view="overview";
   var main=$("main");main.textContent="";
   var box=h("div",{class:"a-wrap"});main.appendChild(box);
   var t=S.syncedAt,upd=t?"Cập nhật lúc "+pad(t.getHours())+":"+pad(t.getMinutes()):"Đang tải…";
@@ -1666,11 +1843,11 @@ function renderMain(){
   if(S.mode==="db"&&!S.canWrite)msgs.push("Bạn chỉ có quyền xem ứng dụng này.");
   if(S.note)msgs.push(S.note);
   if(msgs.length)box.appendChild(h("div",{class:"notice",text:msgs.join(" ")}));
-  if(S.view!=="history"&&S.view!=="scans")box.appendChild(plantBar());
-  box.appendChild(h("div",{class:"tabs",role:"tablist","aria-label":"Chế độ xem"},VIEWS.map(function(v){
-    return h("button",{type:"button",role:"tab",class:"tab","aria-selected":S.view===v[0]?"true":"false",onclick:function(){v[0]==="overview"?goHome():setView(v[0])}},[ico(v[3],16),h("span",{class:"a-ul",text:v[2]})]);
+  if(S.view!=="history"&&S.view!=="scans"&&S.view!=="accounts")box.appendChild(plantBar());
+  box.appendChild(h("div",{class:"tabs",role:"tablist","aria-label":"Chế độ xem"},views().map(function(v){
+    return h("button",{type:"button",role:"tab",class:"tab","aria-selected":S.view===v[0]?"true":"false",onclick:function(){v[0]==="overview"?goHome():setView(v[0])}},[ico(v[3],16),h("span",{class:"a-ul",text:v[2]}),acBadge(v[0])]);
   })));
-  var view=S.view==="list"?viewList():(S.view==="schedule"?viewSchedule():(S.view==="activity"?viewActivity():(S.view==="history"?viewHistory():(S.view==="scans"?viewScans():viewOverview()))));
+  var view=S.view==="list"?viewList():(S.view==="schedule"?viewSchedule():(S.view==="activity"?viewActivity():(S.view==="history"?viewHistory():(S.view==="scans"?viewScans():(S.view==="accounts"?viewAccounts():viewOverview())))));
   box.appendChild(view);
   box.appendChild(h("footer",{class:"a-foot"},[h("span",{text:"© 2026 Công ty Thủy điện Ialy"}),h("span",{text:"— Phân xưởng Vận hành Ialy"})]));
 }
@@ -3805,7 +3982,15 @@ function wire(){
   $("auForgot").addEventListener("click",function(){auHint("auForgot","auFtip",$("auFtip").hidden)});
   $("auEye").addEventListener("click",function(){auEye($("auP").type==="password");$("auP").focus()});
   $("auF").addEventListener("submit",auSubmit);
-  $("au").addEventListener("close",function(){$("auP").value=""});
+  $("auRg").addEventListener("submit",rgSubmit);
+  $("auToUp").addEventListener("click",function(){auMode("up");$("rgN").focus()});
+  $("auToIn").addEventListener("click",function(){auMode("in");$("auU").focus()});
+  $("auOkGo").addEventListener("click",auClose);
+  $("rgEye").addEventListener("click",function(){var on=$("rgP").type==="password";$("rgP").type=$("rgP2").type=on?"text":"password";this.setAttribute("aria-pressed",on?"true":"false");this.setAttribute("aria-label",on?"Ẩn mật khẩu":"Hiện mật khẩu")});
+  $("acF").addEventListener("submit",acSubmit);
+  ["acX","acC"].forEach(function(i){$(i).addEventListener("click",function(){$("acDlg").close()})});
+  $("acDlg").addEventListener("close",function(){$("acB").textContent=""});
+  $("au").addEventListener("close",function(){$("auP").value=$("rgP").value=$("rgP2").value=""});
   setupTip();
 }
 
