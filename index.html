@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Dụng cụ ATĐ – PXVH Ialy</title>
+<title>Ứng dụng tra cứu thời hạn sử dụng dụng cụ an toàn điện</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23F59E0B%27/%3E%3Cpath d=%27M16 5l9 3.4v6.8c0 5.6-3.9 10.1-9 12.4-5.1-2.3-9-6.8-9-12.4V8.4zM17.2 10.5l-3.6 6h4.8l-3.6 6%27 fill=%27none%27 stroke=%27%230B1D36%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
-<meta name="description" content="Tra cứu hạn thử nghiệm găng, ủng, bút, sào, thảm cách điện · Phân xưởng Vận hành Ialy – Công ty Thủy điện Ialy">
-<meta property="og:title" content="Dụng cụ ATĐ – PX Vận hành Ialy">
-<meta property="og:description" content="Tra cứu hạn thử nghiệm găng, ủng, bút, sào, thảm cách điện · Phân xưởng Vận hành Ialy – Công ty Thủy điện Ialy">
+<meta name="description" content="Ứng dụng tra cứu hạn thử nghiệm găng, ủng, bút, sào, thảm cách điện · Phân xưởng Vận hành Ialy – Công ty Thủy điện Ialy">
+<meta property="og:title" content="Ứng dụng tra cứu thời hạn sử dụng dụng cụ an toàn điện">
+<meta property="og:description" content="Ứng dụng tra cứu hạn thử nghiệm găng, ủng, bút, sào, thảm cách điện · Phân xưởng Vận hành Ialy – Công ty Thủy điện Ialy">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://qlatd.vercel.app/">
 <meta property="og:image" content="https://qlatd.vercel.app/og-image.png">
@@ -981,7 +981,7 @@ body{background:var(--bg);padding:0;min-height:100vh}
 .au-go:hover:not(:disabled){background:#17337A}.au-go:disabled{opacity:.7;cursor:default}
 .au-ft2{flex:none;width:100%;padding:12px 16px;text-align:center;font-size:13px;color:#4B5563;text-wrap:balance}
 @media (max-width:760px){
-  .au-top{padding:8px 14px;gap:10px;min-height:64px}.au-bg{top:64px}.au-name b{font-size:13.5px}.au-name i{font-size:12.5px}
+  .au-top{padding:8px 14px;gap:10px;min-height:64px}.au-bg{top:64px}.au-name b{font-size:14px;text-wrap:wrap}.au-name b span{display:block;font-size:12px;font-weight:600;text-transform:none}.au-name i{font-size:12.5px}
   .au-back span{display:none}.au-back{width:44px;justify-content:center;padding:0}
   .au-art{width:100%;top:6px;-webkit-mask-image:linear-gradient(#000 38%,transparent 66%);mask-image:linear-gradient(#000 38%,transparent 66%)}
   .au-card{padding:26px 22px 24px}.au-card h2{font-size:26px}.au-sub{font-size:15.5px;margin-bottom:18px}
@@ -1024,6 +1024,7 @@ body{background:var(--bg);padding:0;min-height:100vh}
     .tbl.fit .acts .btn{white-space:normal;line-height:1.25;padding:3px 6px;max-width:66px}
   }
 }
+.a-mname{display:flex;flex-direction:column;text-align:left;line-height:1.3}.a-mname small{text-wrap:balance;font-size:11px;font-weight:600;color:#FBBF24}
 .sc-lock{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -1054,9 +1055,9 @@ body{background:var(--bg);padding:0;min-height:100vh}
   <div class="dlg-head"><h2 id="impTitle">Nhập dụng cụ từ Excel</h2><button type="button" class="icon-btn" id="impClose" aria-label="Đóng">&times;</button></div>
   <div class="imp-main">
     <ol class="imp-steps">
-      <li>Tải <button type="button" class="linkbtn" id="impTpl">file Excel mẫu</button>, điền mỗi dụng cụ một dòng (hoặc dùng file bạn đã xuất ra từ trang này).</li>
-      <li>Cột bắt buộc: <b>Loại dụng cụ</b>, <b>Số hiệu</b>, <b>Ngày thử nghiệm</b> (dạng 31/12/2026). Cột <b>Mã hiệu</b> tùy chọn, nhập vào sẽ hiện ở cột Mã hiệu của danh sách. Cột nào không có trong file thì sổ giữ nguyên.</li>
-      <li>Chọn file bên dưới. Dụng cụ đã có trong sổ (cùng nhà máy, loại, số hiệu) sẽ được <b>cập nhật đúng theo file</b>: ô nào bạn sửa hoặc để trống thì sổ đổi theo, và trang báo rõ từng thay đổi trước khi lưu. Ngày thử mới hơn thì lần thử cũ được lưu vào lịch sử.</li>
+      <li>Tải <button type="button" class="linkbtn" id="impTpl">file Excel mẫu</button>, điền mỗi dụng cụ một dòng (hoặc dùng file bạn đã xuất ra từ ứng dụng này).</li>
+      <li>Cột bắt buộc: <b>Loại dụng cụ</b>, <b>Số hiệu</b>, <b>Ngày thử nghiệm</b> (dạng 31/12/2026). Cột <b>Mã hiệu</b> tùy chọn, nhập vào sẽ hiện ở cột Mã hiệu của danh sách. Cột nào không có trong file thì ứng dụng giữ nguyên.</li>
+      <li>Chọn file bên dưới. Dụng cụ đã có trong ứng dụng (cùng nhà máy, loại, số hiệu) sẽ được <b>cập nhật đúng theo file</b>: ô nào bạn sửa hoặc để trống thì ứng dụng đổi theo, và báo rõ từng thay đổi trước khi lưu. Ngày thử mới hơn thì lần thử cũ được lưu vào lịch sử.</li>
     </ol>
     <label for="impPlant" class="imp-f"><span>Nhà máy dùng khi file không ghi nhà máy</span>
       <select id="impPlant"><option value="">Không chọn</option><option value="ialy">Nhà máy Ialy</option><option value="ialymr">Nhà máy Ialy mở rộng</option></select></label>
@@ -1065,7 +1066,7 @@ body{background:var(--bg);padding:0;min-height:100vh}
     <div id="impBody"></div>
     <label for="impPw" id="impPwRow" class="imp-f" hidden><span>Mật khẩu đăng nhập của bạn (cần vì có dụng cụ bị xóa)</span><input type="password" id="impPw" autocomplete="off" maxlength="200" placeholder="Mật khẩu đăng nhập"></label>
   </div>
-  <div class="dlg-foot"><span class="spacer"></span><button type="button" class="btn" id="impCancel">Đóng</button><button type="button" class="btn primary" id="impGo" disabled>Nhập vào sổ</button></div>
+  <div class="dlg-foot"><span class="spacer"></span><button type="button" class="btn" id="impCancel">Đóng</button><button type="button" class="btn primary" id="impGo" disabled>Nhập vào ứng dụng</button></div>
 </dialog>
 <dialog id="btDlg" aria-labelledby="btTitle" class="bp-dlg">
   <div class="dlg-head"><h2 id="btTitle">Chọn đợt thử nghiệm để tạo thông báo</h2><button type="button" class="icon-btn" id="btClose" aria-label="Đóng">&times;</button></div>
@@ -1164,8 +1165,8 @@ body{background:var(--bg);padding:0;min-height:100vh}
 
 <dialog class="au" id="au" aria-labelledby="auT">
 <header class="au-top"><span class="a-logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5zM13 7l-3 5h4l-3 5"/></svg></span>
-  <span class="au-name"><b>Sổ theo dõi dụng cụ an toàn điện</b><i>Phân xưởng Vận hành Ialy</i></span>
-  <button type="button" class="au-back" id="auBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Quay lại xem sổ</span></button></header>
+  <span class="au-name"><b><span>Ứng dụng tra cứu thời hạn sử dụng</span> dụng cụ an toàn điện</b><i>Phân xưởng Vận hành Ialy</i></span>
+  <button type="button" class="au-back" id="auBack"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>Quay lại ứng dụng</span></button></header>
 <div class="au-bg" aria-hidden="true"><svg class="au-art" viewBox="0 0 680 800" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
 <defs><linearGradient id="adF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7C6DB"/><stop offset="1" stop-color="#8DA3C3"/></linearGradient><linearGradient id="adW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2FB"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
 <path d="M0 236C60 190 96 176 150 186S250 128 330 150 430 120 500 132 620 100 680 112V800H0Z" fill="#BCC8D8"/>
@@ -1180,10 +1181,10 @@ body{background:var(--bg);padding:0;min-height:100vh}
     <h2 id="auT">Đăng nhập</h2>
     <p class="au-sub">Nhập thông tin đăng nhập</p>
     <div class="au-in"><label for="auU" class="sr">Tên đăng nhập</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20.5c.4-4 3.2-6 7-6s6.600 2 7 6"/></svg><input id="auU" name="username" type="text" placeholder="Tên đăng nhập" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60"><button type="button" id="auInfo" aria-label="Tên đăng nhập là gì?" aria-expanded="false" aria-controls="auTip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500h.01"/></svg></button></div>
-    <p class="au-tip" id="auTip" hidden>Tên đăng nhập do người quản lý sổ cấp riêng cho web này, viết liền không dấu, ví dụ: vanhanh01.</p>
+    <p class="au-tip" id="auTip" hidden>Tên đăng nhập do người quản lý ứng dụng cấp riêng, viết liền không dấu, ví dụ: vanhanh01.</p>
     <div class="au-in"><label for="auP" class="sr">Mật khẩu</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14v9.500H5zM8 11V7.500a4 4 0 0 1 8 0V11M12 14.500v2.500"/></svg><input id="auP" name="password" type="password" placeholder="Mật khẩu" autocomplete="current-password" maxlength="200"><button type="button" id="auEye" aria-label="Hiện mật khẩu" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><svg class="au-slash" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4"/></svg></button></div>
     <div class="au-row"><label class="au-ck"><input type="checkbox" id="auR" checked><span>Ghi nhớ tên</span></label><button type="button" class="au-forgot" id="auForgot" aria-expanded="false" aria-controls="auFtip">Bạn đã quên mật khẩu?</button></div>
-    <p class="au-tip" id="auFtip" hidden>Liên hệ người quản lý sổ để được đặt lại mật khẩu mới.</p>
+    <p class="au-tip" id="auFtip" hidden>Liên hệ người quản lý ứng dụng để được đặt lại mật khẩu mới.</p>
     <p class="au-err" id="auE" role="alert" hidden></p>
     <button type="submit" class="au-go" id="auGo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 12.200l2.800 2.800L16 9.500"/></svg><span>Đăng nhập</span></button>
   </form>
@@ -1426,9 +1427,9 @@ function auSubmit(ev){
   var u=$("auU").value.trim(),p=$("auP").value;
   if(!u){auErr("Nhập tên đăng nhập.");$("auU").focus();return}
   /* Tên có \\ hoặc @ là tài khoản nội bộ/email: không gửi đi, tránh lộ mật khẩu của hệ thống khác */
-  if(/[\\@]/.test(u)){$("auP").value="";auErr("Đây là tài khoản nội bộ hoặc email, không dùng được ở web này. Hãy nhập tên đăng nhập do người quản lý sổ cấp.");$("auU").select();return}
+  if(/[\\@]/.test(u)){$("auP").value="";auErr("Đây là tài khoản nội bộ hoặc email, không dùng được ở ứng dụng này. Hãy nhập tên đăng nhập do người quản lý ứng dụng cấp.");$("auU").select();return}
   if(!p){auErr("Nhập mật khẩu.");$("auP").focus();return}
-  if(!store||!store.login){auErr("Trang chưa kết nối với Google Sheets.");return}
+  if(!store||!store.login){auErr("Ứng dụng chưa kết nối với Google Sheets.");return}
   auErr("");auBusy(true);
   store.login(u,p).then(function(res){
     auBusy(false);
@@ -1506,8 +1507,8 @@ function describeErr(e){
     if(/function not found|không tìm thấy hàm|doPost/i.test(d))return "Apps Script chưa có hàm doPost: chưa dán Code.gs hoặc chưa triển khai bản có mã.";
     return "Apps Script trả về trang web thay vì dữ liệu (HTTP "+(e.status||"?")+"). Kiểm tra “Bất kỳ ai” đã được chọn và Code.gs đã được dán.";
   }
-  if(c==="cors")return "Trình duyệt kết nối được tới Google nhưng Google không cho trang đọc kết quả. Nguyên nhân thường gặp: bản triển khai chưa để “Ai có quyền truy cập: Bất kỳ ai”, “Thực thi với tư cách” chưa là Tôi, hoặc chưa cấp quyền cho script. Thử mở địa chỉ /exec?action=list&code=sai bằng cửa sổ ẩn danh: nếu thấy trang đăng nhập Google thì đúng là chưa công khai.";
-  if(c==="network")return "Trình duyệt không gọi được tới Google. Kiểm tra mạng, tắt tiện ích chặn quảng cáo, hoặc địa chỉ /exec trong trang bị sai.";
+  if(c==="cors")return "Trình duyệt kết nối được tới Google nhưng Google không cho ứng dụng đọc kết quả. Nguyên nhân thường gặp: bản triển khai chưa để “Ai có quyền truy cập: Bất kỳ ai”, “Thực thi với tư cách” chưa là Tôi, hoặc chưa cấp quyền cho script. Thử mở địa chỉ /exec?action=list&code=sai bằng cửa sổ ẩn danh: nếu thấy trang đăng nhập Google thì đúng là chưa công khai.";
+  if(c==="network")return "Trình duyệt không gọi được tới Google. Kiểm tra mạng, tắt tiện ích chặn quảng cáo, hoặc địa chỉ /exec trong ứng dụng bị sai.";
   if(c==="server_error")return "Apps Script báo lỗi"+(d?": "+d.slice(0,160):"")+". Nếu lỗi nhắc tới null hoặc getSheetByName, dự án chưa gắn với Google Sheet: hãy mở Apps Script từ trong Sheet (Tiện ích mở rộng → Apps Script).";
   if(c==="busy")return "Google Sheets đang bận. Danh sách sẽ tự cập nhật lại sau ít giây.";
   return "Không đọc được dữ liệu ("+(c||"lỗi")+").";
@@ -1525,7 +1526,7 @@ function onData(list,meta,size){
 function onDbError(err){
   S.loaded=true;
   var ec=err&&err.code;
-  S.note=ec==="revoked"?"Quyền truy cập dữ liệu của trang này đã bị thu hồi.":(ec==="network"?"Không kết nối được Google Sheets. Danh sách có thể chưa phải bản mới nhất.":(ec==="busy"?"Google Sheets đang bận. Danh sách sẽ tự cập nhật lại sau ít giây.":"Không đọc được dữ liệu ("+(ec||"lỗi")+"). Danh sách có thể chưa đầy đủ."));
+  S.note=ec==="revoked"?"Quyền truy cập dữ liệu của ứng dụng này đã bị thu hồi.":(ec==="network"?"Không kết nối được Google Sheets. Danh sách có thể chưa phải bản mới nhất.":(ec==="busy"?"Google Sheets đang bận. Danh sách sẽ tự cập nhật lại sau ít giây.":"Không đọc được dữ liệu ("+(ec||"lỗi")+"). Danh sách có thể chưa đầy đủ."));
   render();
 }
 function writeErrText(ex){
@@ -1535,11 +1536,11 @@ function writeErrText(ex){
   if(c==="bad_delete_code")return "Mật khẩu không đúng.";
   if(c==="network")return "Không kết nối được Google Sheets. Kiểm tra mạng rồi thử lại.";
   if(c==="busy")return "Google Sheets đang bận. Thử lại sau ít giây.";
-  if(c==="cors")return "Google không cho trang đọc kết quả. Kiểm tra bản triển khai đã để “Ai có quyền truy cập: Bất kỳ ai” chưa.";
+  if(c==="cors")return "Google không cho ứng dụng đọc kết quả. Kiểm tra bản triển khai đã để “Ai có quyền truy cập: Bất kỳ ai” chưa.";
   if(c==="not_json")return "Apps Script trả về trang web thay vì dữ liệu. Kiểm tra quyền truy cập “Bất kỳ ai” của bản triển khai.";
   if(c==="server_error")return "Apps Script báo lỗi: "+((ex&&ex.detail)||"không rõ")+".";
   if(c==="quota_exceeded")return "Kho dữ liệu đã đầy. Hãy xóa bớt dụng cụ không còn dùng rồi thử lại.";
-  if(c==="invalid_argument")return "Không lưu được. Có thể tài khoản của bạn chỉ có quyền xem; nhờ chủ trang cấp quyền Contributor trở lên.";
+  if(c==="invalid_argument")return "Không lưu được. Có thể tài khoản của bạn chỉ có quyền xem; nhờ người quản lý ứng dụng cấp quyền Contributor trở lên.";
   if(c==="unavailable"||c==="resource_exhausted")return "Kho dữ liệu tạm thời chưa phản hồi. Thử lại sau ít giây.";
   return "Không lưu được thay đổi. Thử lại sau.";
 }
@@ -1639,7 +1640,7 @@ function renderMain(){
   var live=S.mode==="db"?"Đồng bộ":(S.mode==="sheet"?"Google Sheets":(S.mode==="local"?"Cục bộ":"Đang kết nối"));
   function liveChip(){return h("span",{class:"chip"+((S.mode==="db"||S.mode==="sheet")?" live":"")},[h("span",{class:"dot"}),live])}
   /* Điện thoại: dải tên ứng dụng (thanh bên bị ẩn) */
-  box.appendChild(h("div",{class:"a-mbar"},[h("button",{type:"button",class:"a-mhome",onclick:goHome,"aria-label":"Về trang chủ"},[h("span",{class:"a-logo sm"},[ico("brand",18)]),h("b",{text:"Dụng cụ an toàn điện"})]),h("span",{style:"margin-left:auto"}),outBtn()]));
+  box.appendChild(h("div",{class:"a-mbar"},[h("button",{type:"button",class:"a-mhome",onclick:goHome,"aria-label":"Về trang chủ"},[h("span",{class:"a-logo sm"},[ico("brand",18)]),h("span",{class:"a-mname"},[h("small",{text:"Ứng dụng tra cứu thời hạn sử dụng"}),h("b",{text:"Dụng cụ an toàn điện"})])]),h("span",{style:"margin-left:auto"}),outBtn()]));
   var q=h("input",{id:"q",type:"search",placeholder:"Tìm số hiệu, vị trí…","aria-label":"Tìm dụng cụ theo số hiệu, vị trí, loại",autocomplete:"off",value:S.q,oninput:function(){
     S.q=this.value;
     if(S.view!=="list"){S.status="all";S.type="all";S.only=null;setView("list")}else renderListBody();
@@ -1661,8 +1662,8 @@ function renderMain(){
     S.view==="overview"?h("div",{class:"a-tools"},tools):null
   ]));
   var msgs=[];
-  if(S.mode==="local")msgs.push("Chưa kết nối kho dữ liệu chung nên sổ này chỉ lưu trong trình duyệt hiện tại. Đăng nhập Claude và mở lại trang để cả nhóm dùng chung một sổ.");
-  if(S.mode==="db"&&!S.canWrite)msgs.push("Bạn chỉ có quyền xem sổ này.");
+  if(S.mode==="local")msgs.push("Chưa kết nối kho dữ liệu chung nên dữ liệu chỉ lưu trong trình duyệt hiện tại. Đăng nhập Claude và mở lại ứng dụng để cả nhóm dùng chung dữ liệu.");
+  if(S.mode==="db"&&!S.canWrite)msgs.push("Bạn chỉ có quyền xem ứng dụng này.");
   if(S.note)msgs.push(S.note);
   if(msgs.length)box.appendChild(h("div",{class:"notice",text:msgs.join(" ")}));
   if(S.view!=="history"&&S.view!=="scans")box.appendChild(plantBar());
@@ -1710,10 +1711,10 @@ function actBlock(limit,withAll){
   return h("section",{style:"display:flex;flex-direction:column;gap:10px"},[head,list]);
 }
 function emptyState(){
-  var kids=[h("h2",{text:S.plant==="all"?"Chưa có dụng cụ nào trong sổ":"Chưa có dụng cụ nào của "+plantLabel(S.plant)}),
+  var kids=[h("h2",{text:S.plant==="all"?"Chưa có dụng cụ nào trong ứng dụng":"Chưa có dụng cụ nào của "+plantLabel(S.plant)}),
     h("p",{text:S.canWrite
       ?"Thêm ủng, găng, sào hoặc thảm cách điện bằng số hiệu và ngày thử nghiệm gần nhất. Hạn thử tiếp theo được tính theo chu kỳ: ủng và găng 6 tháng, sào và thảm 12 tháng. Chu kỳ này sửa được cho từng dụng cụ."
-      :"Chưa có dữ liệu. Chủ trang sẽ thêm dụng cụ vào sổ."})];
+      :"Chưa có dữ liệu. Người quản lý sẽ thêm dụng cụ vào ứng dụng."})];
   if(S.canWrite){
     kids.push(h("div",{class:"row"},[
       h("button",{type:"button",class:"btn primary",onclick:function(){openDlg("add")}},[ico("plus",16),"Thêm dụng cụ đầu tiên"]),
@@ -2826,7 +2827,7 @@ function viewScans(){
         h("label",{},[h("span",{},["Người tải lên ",h("b",{class:"req",text:"*"})]),h("input",{type:"text",id:"scWho",maxlength:"80",required:true,value:SC.upName,placeholder:"VD: Nguyễn Văn A",autocomplete:"name",oninput:function(){SC.upName=this.value}})]),
         h("label",{class:"w3"},[h("span",{text:"Ghi chú (không bắt buộc)"}),h("input",{type:"text",maxlength:"500",value:SC.upNote,placeholder:"VD: Biên bản số 12/TN, đơn vị thử PXSC",oninput:function(){SC.upNote=this.value}})])
       ]),
-      SC.upPlant==="auto"?h("p",{class:"sc-hint"},[ico("search",14),"Hệ thống sẽ đọc chữ trong bản scan, so số hiệu dụng cụ (VD: G35-PX1-02IMR) với danh sách trên web để xếp vào đúng nhà máy. Nếu không đọc được, web sẽ báo để anh/chị chọn nhà máy."]):null,
+      SC.upPlant==="auto"?h("p",{class:"sc-hint"},[ico("search",14),"Hệ thống sẽ đọc chữ trong bản scan, so số hiệu dụng cụ (VD: G35-PX1-02IMR) với danh sách trong ứng dụng để xếp vào đúng nhà máy. Nếu không đọc được, ứng dụng sẽ báo để anh/chị chọn nhà máy."]):null,
       h("p",{class:"sc-hint sc-namehint"},[ico("doc",14),h("span",{},["Tệp sẽ được tự đổi tên theo quy ước chung: ",h("code",{id:"scNamePrev",text:scanNamePreview()}),
         h("br"),h("small",{text:"[Mã nhà máy: IALY / IALYMR]_[ngày-tháng-năm thử nghiệm]_[số thứ tự trong ngày]_[tên hồ sơ không dấu]"+(SC.upPlant==="auto"?" · mã nhà máy điền sau khi nhận diện":"")})])]),
       fileIn,drop,
@@ -3033,7 +3034,7 @@ function openDlg(mode,id){
   ["fType","fSerial"].forEach(function(k){$(k).disabled=ro||mode==="retest"});
   ["fPlant","fModel","fVolt","fLoc","fDate","fCycle","fResult","fReport","fLab","fNote"].forEach(function(k){$(k).disabled=ro});
   $("btnSave").hidden=ro;
-  $("btnSave").textContent=mode==="add"?"Thêm vào sổ":(mode==="retest"?"Lưu kết quả thử":"Lưu thay đổi");
+  $("btnSave").textContent=mode==="add"?"Thêm vào ứng dụng":(mode==="retest"?"Lưu kết quả thử":"Lưu thay đổi");
   $("btnDel").hidden=ro||mode!=="edit";
   $("btnDel").textContent="Xóa dụng cụ";$("delBox").hidden=!(S.mode==="sheet"&&!ro&&mode==="edit");$("fDelPw").value="";
   $("btnCancel").textContent=ro?"Đóng":"Hủy";
@@ -3086,7 +3087,7 @@ function onDelete(){
   var btn=$("btnDel"),needPw=S.mode==="sheet",pw="";
   if(!needPw&&!D.delArmed){D.delArmed=true;btn.textContent="Bấm lần nữa để xóa";return}
   if(needPw){
-    if(S.guard!==true){showErr("Apps Script trên Google vẫn là bản cũ nên trang không cho xóa. Hãy dán Code.gs mới vào Apps Script rồi triển khai “Phiên bản mới”.");return}
+    if(S.guard!==true){showErr("Apps Script trên Google vẫn là bản cũ nên ứng dụng không cho xóa. Hãy dán Code.gs mới vào Apps Script rồi triển khai “Phiên bản mới”.");return}
     pw=$("fDelPw").value;
     if(!pw){showErr("Hãy nhập mật khẩu đăng nhập rồi bấm “Xóa dụng cụ”.");$("fDelPw").focus();return}
   }
@@ -3582,7 +3583,7 @@ function impChanges(r){
   var out=["Sửa: "];
   r.changed.forEach(function(c,i){
     if(i)out.push("; ");
-    if(impLost(c))out.push(h("b",{class:"imp-lost",text:"THIẾU "+IMP_LABELS[c.k]+" (web đang có "+impShow(c.k,c.from)+", file để trống)"}));
+    if(impLost(c))out.push(h("b",{class:"imp-lost",text:"THIẾU "+IMP_LABELS[c.k]+" (ứng dụng đang có "+impShow(c.k,c.from)+", file để trống)"}));
     else out.push(IMP_LABELS[c.k]+" "+impShow(c.k,c.from)+" → "+impShow(c.k,c.to));
   });
   if(r.note2)out.push(" ("+r.note2+")");
@@ -3606,7 +3607,7 @@ function impPlan(r,old,has){
     if(r.resultGiven)ch("result",r.result);
     if(r.cycGiven)ch("cycle",r.cycle);
   }
-  r.note2=newer||same?"":"file ghi ngày thử cũ hơn ngày trong sổ, sổ sẽ đổi theo file";
+  r.note2=newer||same?"":"file ghi ngày thử cũ hơn ngày trong ứng dụng, ứng dụng sẽ đổi theo file";
   r.changed=changed;r.old=old;
   if(!changed.length){r.action="same";r.data=null;return}
   d.updatedAt=new Date().toISOString();d.lastAction=newer?"test":"edit";
@@ -3659,8 +3660,8 @@ function renderImport(){
   var nLost=rs.filter(function(r){return !r.err&&r.action==="update"&&r.changed.some(impLost)}).length;
   var ok=nNew+nUp+miss.length;IMP.ok=ok;
   $("impPwRow").hidden=!(miss.length&&S.mode==="sheet");
-  if(!rs.length){$("impGo").disabled=true;$("impGo").textContent="Nhập vào sổ";$("impPwRow").hidden=true;return}
-  box.appendChild(h("p",{class:"imp-sum"},[h("b",{text:nNew+" thêm mới"})," · ",h("b",{text:nUp+" cập nhật"})," · "+nSame+" không đổi"].concat(miss.length?[" · ",h("b",{class:"imp-badn",text:miss.length+" xóa"})]:[]).concat(bad?[" · ",h("b",{class:"imp-badn",text:bad+" dòng lỗi (bỏ qua)"})]:[]).concat(nLost?[" · ",h("b",{class:"imp-badn",text:nLost+" dòng bị trống dữ liệu so với web"})]:[])));
+  if(!rs.length){$("impGo").disabled=true;$("impGo").textContent="Nhập vào ứng dụng";$("impPwRow").hidden=true;return}
+  box.appendChild(h("p",{class:"imp-sum"},[h("b",{text:nNew+" thêm mới"})," · ",h("b",{text:nUp+" cập nhật"})," · "+nSame+" không đổi"].concat(miss.length?[" · ",h("b",{class:"imp-badn",text:miss.length+" xóa"})]:[]).concat(bad?[" · ",h("b",{class:"imp-badn",text:bad+" dòng lỗi (bỏ qua)"})]:[]).concat(nLost?[" · ",h("b",{class:"imp-badn",text:nLost+" dòng bị trống dữ liệu so với ứng dụng"})]:[])));
   var tb=h("tbody");
   function rowOf(r){
     return h("tr",{class:r.err?"imp-bad":"imp-"+(r.action==="update"?"chg":r.action)},[
@@ -3672,7 +3673,7 @@ function renderImport(){
   miss.forEach(function(o){
     tb.appendChild(h("tr",{class:"imp-del"},[
       h("td",{text:"—"}),h("td",{text:PLANTS[o.plant]?PLANTS[o.plant].short:"—"}),h("td",{text:TYPES[o.type]?TYPES[o.type].short:"—"}),
-      h("td",{text:o.serial||"—"}),h("td",{text:validISO(o.testDate)?fmt(o.testDate):"—"}),h("td",{text:"Đã xóa khỏi sổ (không có trong file)"})]));
+      h("td",{text:o.serial||"—"}),h("td",{text:validISO(o.testDate)?fmt(o.testDate):"—"}),h("td",{text:"Đã xóa khỏi ứng dụng (không có trong file)"})]));
   });
   var sameRows=rs.filter(function(r){return !r.err&&r.action==="same"});
   sameRows.slice(0,200).forEach(function(r){tb.appendChild(rowOf(r))});
@@ -3685,7 +3686,7 @@ function openImport(){
   if(!S.canWrite)return;
   IMP.rows=[];IMP.missing=[];IMP.busy=false;$("impPw").value="";$("impPwRow").hidden=true;$("impFile").value="";$("impErr").hidden=true;$("impBody").textContent="";
   $("impPlant").value=PLANTS[S.plant]?S.plant:"";
-  $("impGo").disabled=true;$("impGo").textContent="Nhập vào sổ";
+  $("impGo").disabled=true;$("impGo").textContent="Nhập vào ứng dụng";
   var d=$("impDlg");try{d.showModal()}catch(e){d.setAttribute("open","")}
 }
 function closeImport(){if(IMP.busy)return;var d=$("impDlg");try{d.close()}catch(e){d.removeAttribute("open")}}
@@ -3712,7 +3713,7 @@ function runImport(){
   var dels=(IMP.missing||[]).slice(),pw="";
   if((!list.length&&!dels.length)||IMP.busy||!S.canWrite)return;
   if(dels.length&&S.mode==="sheet"){
-    if(S.guard!==true){impError("Apps Script trên Google vẫn là bản cũ nên trang không cho xóa. Hãy dán Code.gs mới vào Apps Script rồi triển khai “Phiên bản mới”.");return}
+    if(S.guard!==true){impError("Apps Script trên Google vẫn là bản cũ nên ứng dụng không cho xóa. Hãy dán Code.gs mới vào Apps Script rồi triển khai “Phiên bản mới”.");return}
     pw=$("impPw").value;if(!pw){impError("Hãy nhập mật khẩu đăng nhập để xóa các dụng cụ không có trong file.");$("impPw").focus();return}
   }
   var total=list.length+dels.length;
@@ -3720,8 +3721,8 @@ function runImport(){
   var done=0;
   function fail(ex){
     IMP.busy=false;$("impCancel").disabled=false;
-    impError("Dừng lại sau khi lưu "+done+" thay đổi. "+writeErrText(ex)+" Các thay đổi đã lưu vẫn nằm trong sổ; bạn có thể chọn lại cùng file để kiểm tra phần còn lại.");
-    IMP.rows=[];IMP.missing=[];IMP.table=null;$("impFile").value="";$("impBody").textContent="";$("impPwRow").hidden=true;$("impGo").textContent="Nhập vào sổ";
+    impError("Dừng lại sau khi lưu "+done+" thay đổi. "+writeErrText(ex)+" Các thay đổi đã lưu vẫn nằm trong ứng dụng; bạn có thể chọn lại cùng file để kiểm tra phần còn lại.");
+    IMP.rows=[];IMP.missing=[];IMP.table=null;$("impFile").value="";$("impBody").textContent="";$("impPwRow").hidden=true;$("impGo").textContent="Nhập vào ứng dụng";
   }
   (function next(){
     if(done>=total){IMP.busy=false;$("impCancel").disabled=false;closeImport();toast("Đã áp dụng "+done+" thay đổi");return}
