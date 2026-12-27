@@ -772,6 +772,14 @@ body{background:var(--bg);padding:0;min-height:100vh}
 .a-head{display:flex;flex-direction:column;gap:16px;margin-bottom:16px}
 .a-htop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px}
 .a-ht{min-width:0}
+/* Ngày và đồng hồ là một khối, không bao giờ tách thành hai hàng */
+.a-dt{display:inline-flex;align-items:center;gap:10px;flex-wrap:nowrap;white-space:nowrap}
+.a-clk{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#0B1D36;font-size:13.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.a-clk svg{color:#1D4ED8}
+/* Mỗi chữ số một ô rộng bằng nhau để đồng hồ không co giãn theo từng giây */
+.a-clt{display:inline-flex}.a-clt i{width:.66em;font-style:normal;text-align:center}.a-clt i:nth-child(3n){width:.34em}
+@media (max-width:480px){.a-head .a-chips{gap:5px}.a-caprow,.a-dt{gap:6px}.a-clk{padding:0 8px;font-size:13px}.a-clk svg{display:none}.a-caprow .a-cap{font-size:11.5px;letter-spacing:.03em}}
+@media (max-width:380px){.a-caprow,.a-dt{gap:5px}.a-caprow .a-home{padding:0 8px;gap:4px}.a-clk{padding:0 6px}.a-caprow .a-cap{letter-spacing:.01em}}
 .a-cap{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B}
 .a-head h1{margin:4px 0 0;font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:#0F172A}
 .a-hsub{margin-top:4px;color:#64748B;font-size:13.5px}
@@ -1860,6 +1868,18 @@ function meBtn(){
     [h("span",{class:"avw"},[avEl(AU.name,AU.user),acBadge("accounts")]),h("span",{class:"nm",text:ten}),h("span",{class:"cr"})]);
   return h("div",{class:"a-me"},[b,p]);
 }
+/* Đồng hồ giờ, phút, giây theo giờ của máy đang mở; chỉ đổi chữ, không vẽ lại trang */
+function gioText(d){return pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())}
+function gioChay(){
+  var ngay=todayISO();
+  (function nhip(){
+    var d=new Date(),t=gioText(d);
+    [].forEach.call(document.querySelectorAll(".a-clt"),function(e){for(var i=0;i<8;i++)if(e.children[i].textContent!==t.charAt(i))e.children[i].textContent=t.charAt(i)});
+    /* Qua nửa đêm: vẽ lại để ngày và số ngày còn hạn đúng ngày mới (đợi nếu đang gõ ô tìm kiếm) */
+    if(todayISO()!==ngay&&(document.activeElement||{}).id!=="q"){ngay=todayISO();render()}
+    setTimeout(nhip,1000-Date.now()%1000+5);
+  })();
+}
 function outBtn(){
   if(AU.token)return meBtn();
   return S.mode==="sheet"?h("button",{type:"button",class:"a-in",onclick:auOpen},[ico("user",16),"Đăng nhập"]):null;
@@ -1888,7 +1908,7 @@ function renderMain(){
   var sub=viewSub(S.view),now=new Date();
   box.appendChild(h("header",{class:"a-head"},[
     h("div",{class:"a-htop"},[
-      h("div",{class:"a-ht"},[h("div",{class:"a-caprow"},[h("button",{type:"button",class:"a-home",onclick:goHome,title:"Về trang chủ và làm mới dữ liệu"},[ico("home",14),"Trang chủ"]),h("span",{class:"a-cap",text:WEEKDAYS[now.getDay()]+", "+fmt(todayISO())})]),h("h1",{text:VIEW_TITLE[S.view]||VIEW_TITLE.overview}),sub?h("p",{class:"a-hsub",text:sub}):null]),
+      h("div",{class:"a-ht"},[h("div",{class:"a-caprow"},[h("button",{type:"button",class:"a-home",onclick:goHome,title:"Về trang chủ và làm mới dữ liệu"},[ico("home",14),"Trang chủ"]),h("span",{class:"a-dt"},[h("span",{class:"a-cap",text:WEEKDAYS[now.getDay()]+", "+fmt(todayISO())}),h("span",{class:"a-clk",role:"timer","aria-label":"Giờ hiện tại"},[ico("clock",14),h("span",{class:"a-clt"},gioText(now).split("").map(function(x){return h("i",{text:x})}))])])]),h("h1",{text:VIEW_TITLE[S.view]||VIEW_TITLE.overview}),sub?h("p",{class:"a-hsub",text:sub}):null]),
       h("div",{class:"a-chips"},[warnEl,h("span",{class:"chip"},[ico("clock",14),upd]),h("span",{class:"a-live"},[liveChip()]),outBtn()])
     ]),
     S.view==="overview"?h("div",{class:"a-tools"},tools):null
@@ -4052,6 +4072,7 @@ function wire(){
 }
 
 async function init(){
+  gioChay();
   auLoad();if(AU.token)S.canWrite=true;
   wire();render();
   var db=null,user=null;
