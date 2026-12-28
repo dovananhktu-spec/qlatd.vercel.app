@@ -2216,7 +2216,7 @@ function actBlock(limit,withAll){
 function emptyState(){
   var kids=[h("h2",{text:S.plant==="all"?"Chưa có dụng cụ nào trong ứng dụng":"Chưa có dụng cụ nào của "+plantLabel(S.plant)}),
     h("p",{text:S.canWrite
-      ?"Thêm ủng, găng, sào hoặc thảm cách điện bằng số hiệu và ngày thử nghiệm gần nhất. Hạn thử tiếp theo được tính theo chu kỳ: ủng và găng 6 tháng, sào và thảm 12 tháng. Chu kỳ này sửa được cho từng dụng cụ."
+      ?"Thêm ủng, găng, bút thử điện, sào hoặc thảm cách điện bằng số hiệu và ngày thử nghiệm gần nhất. Hạn thử tiếp theo được tính theo chu kỳ: ủng, găng và bút thử điện 6 tháng, sào 12 tháng, thảm 24 tháng. Chu kỳ này sửa được cho từng dụng cụ."
       :"Chưa có dữ liệu. Người quản lý sẽ thêm dụng cụ vào ứng dụng."})];
   if(S.canWrite){
     kids.push(h("div",{class:"row"},[
