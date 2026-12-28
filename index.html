@@ -19,9 +19,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* ===== Màu của ba giao diện. Mặc định là Xanh đậm; người xem chọn trong nút Giao diện ===== */
-:root{--gx:#2470C2;--gd:#185596;--go:#1C62AE;--gk:#6CA3DE;--gk2:#6CA3DE;--gv:#BBD7F5;--gv2:#BBD7F5;--gc:#0D427C;--g1:#F6FAFF;--g2:#F4F9FF;--g3:#F4F9FF;--g4:#F6FAFF;--g5:#FFFFFF;--gl:#2470C2;--gl2:#185596;--gy1:#FFF6D1;--gr1:#FFD0D0;--gr2:#FFE0E0;--h1:#0F417C;--h2:#4C1D95;--n1:#60A2E2;--n2:#0D2D53;--n3:#9B1414;--n4:#582500;--n5:#0B5651;--n6:#6123C0;--n7:#2C71BA;--n8:#0C263F;--n9:#082448;--n10:#542600;--n11:#4B90D8;--n12:#154D8E;--n13:#4C90D5;--n14:#80B4EB;--n15:#3F85CE;--n16:#3F84CC;--n17:#5B9ADF;--n18:#2463A9;--tg:#951249;--tp:#1942B7;--to:#0C5468;--tm:#36550C;--dr:#851414;}
-:root[data-mau="4a"]{--n1:#B4D3F3;--n2:#12365F;--n3:#C81E1E;--n4:#A34A06;--n5:#0F766E;--n6:#7C3AED;--n7:#7DAEE0;--n8:#274B71;--n9:#0B2E59;--n10:#7A3A02;--n11:#9CC4EC;--n12:#1D62AE;--n13:#94BEE9;--n14:#C8DFF7;--n15:#93BCE8;--n16:#8DB8E6;--n17:#A6CBF0;--n18:#6FA3DA;--h1:#1D62AE;--h2:#5B21B6;--tg:#BE185D;--tp:#1D4ED8;--to:#0E7490;--tm:#4D7C0F;--dr:#B91C1C;}
+/* ===== Màu của ba giao diện. Mặc định là Xanh vừa; người xem chọn trong nút Giao diện ===== */
+:root{--gx:#2470C2;--gd:#185596;--go:#1C62AE;--gk:#6CA3DE;--gk2:#6CA3DE;--gv:#BBD7F5;--gv2:#BBD7F5;--gc:#0D427C;--g1:#F6FAFF;--g2:#F4F9FF;--g3:#F4F9FF;--g4:#F6FAFF;--g5:#FFFFFF;--gl:#2470C2;--gl2:#185596;--gy1:#FFF6D1;--gr1:#FFD0D0;--gr2:#FFE0E0;--h1:#124A8C;--h2:#4C1D95;--n1:#97C2ED;--n2:#0E2F56;--n3:#A81616;--n4:#8A3B00;--n5:#0B5E57;--n6:#6D28D9;--n7:#6199D3;--n8:#163A60;--n9:#08264B;--n10:#642E00;--n11:#80B2E5;--n12:#17539A;--n13:#7BAEE2;--n14:#AFD0F3;--n15:#76A9DF;--n16:#72A6DD;--n17:#8CBAEA;--n18:#558DC9;}
+:root[data-mau="4a"]{--n1:#B4D3F3;--n2:#12365F;--n3:#C81E1E;--n4:#A34A06;--n5:#0F766E;--n6:#7C3AED;--n7:#7DAEE0;--n8:#274B71;--n9:#0B2E59;--n10:#7A3A02;--n11:#9CC4EC;--n12:#1D62AE;--n13:#94BEE9;--n14:#C8DFF7;--n15:#93BCE8;--n16:#8DB8E6;--n17:#A6CBF0;--n18:#6FA3DA;--h1:#1D62AE;--h2:#5B21B6;}
 :root[data-mau="navy"]{--gx:#0B1D36;--go:#13294A;--gd:#1B3A66;--gk:#1F3A63;--gk2:#23406B;--gv2:#2F5080;--gv:#36588A;--g1:#B8C6DB;--g2:#93A8C8;--g3:#7F93B2;--g4:#C7D3E6;--g5:#DCE5F2;--gl:#1E4094;--gl2:#17337A;--gc:#0B1D36;--gy1:#F59E0B;--gr1:#F87171;--gr2:#FCA5A5;--h1:#93C5FD;--h2:#C4B5FD;}
 /* Bố cục: khung ứng dụng ba cột. Trái: bộ lọc nhanh. Giữa: tab Tổng quan, Danh sách, Lịch thử, Hoạt động. Phải: tóm tắt và lịch sắp tới. */
 :root{
@@ -1096,7 +1096,7 @@ body{background:var(--bg);padding:0;min-height:100vh}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Hai giao diện xanh nhạt: nền sáng, chữ xanh đậm */
 html:not([data-mau="navy"]) .side,html:not([data-mau="navy"]) .a-mbar,html:not([data-mau="navy"]) .a-foot{background:var(--n1);color:var(--n2)}
-html:not([data-mau="navy"]) .side{--crit:var(--n3);--warn-mark:var(--n4);--ok-mark:var(--n5);--fail:var(--n6);--t-boot:var(--n6);--t-glove:var(--tg);--t-pen:var(--tp);--t-pole:var(--to);--t-mat:var(--tm)}
+html:not([data-mau="navy"]) .side{--crit:var(--n3);--warn-mark:var(--n4);--ok-mark:var(--n5);--fail:var(--n6);--t-boot:var(--n6);--t-glove:#BE185D;--t-pen:#1D4ED8;--t-pole:#0E7490;--t-mat:#4D7C0F}
 html:not([data-mau="navy"]) .a-org{border-bottom-color:var(--n7);color:var(--n8)}
 html:not([data-mau="navy"]) .a-org b,html:not([data-mau="navy"]) .a-btx b,html:not([data-mau="navy"]) .side .a-pl .cnt{color:var(--n9)}
 html:not([data-mau="navy"]) .a-bk,html:not([data-mau="navy"]) .a-mname small{color:var(--n10)}
@@ -1115,7 +1115,7 @@ html:not([data-mau="navy"]) .a-mbar .a-meb .ac-badge{border-color:var(--n1)}
 html:not([data-mau="navy"]) .a-hero{background:var(--n14);color:var(--n9);box-shadow:inset 0 0 0 1px var(--n15)}
 html:not([data-mau="navy"]) .a-big{color:var(--n4)}
 html:not([data-mau="navy"]) .a-bigl{color:var(--n10)}
-html:not([data-mau="navy"]) .a-count.over .a-big,html:not([data-mau="navy"]) .a-count.over .a-bigl{color:var(--dr)}
+html:not([data-mau="navy"]) .a-count.over .a-big,html:not([data-mau="navy"]) .a-count.over .a-bigl{color:#B91C1C}
 html:not([data-mau="navy"]) .a-hk,html:not([data-mau="navy"]) .a-fh,html:not([data-mau="navy"]) .a-zl{color:var(--n8)}
 html:not([data-mau="navy"]) .a-count,html:not([data-mau="navy"]) .a-flow{border-color:var(--n16)}
 html:not([data-mau="navy"]) .a-chip{background:var(--n17);color:var(--n2)}
@@ -2070,11 +2070,11 @@ function viewSub(v){
     schedule:"Dụng cụ xếp theo tháng đến hạn · nhắc trước "+S.warn+" ngày"})[v]||"";
 }
 /* ---------- Chọn giao diện: lưu riêng trên từng máy, không ảnh hưởng người khác ---------- */
-var LS_MAU="ccdc.mau",MAU=[["4a","Xanh nhạt","Nền nhạt","#B4D3F3","#2470C2"],["4d","Xanh đậm","Mặc định","#60A2E2","#2470C2"],["navy","Xanh navy","Nền tối","#0B1D36","#FBBF24"]];
-function mauNay(){return document.documentElement.getAttribute("data-mau")||"4d"}
+var LS_MAU="ccdc.mau",MAU=[["4a","Xanh nhạt","Nhạt hơn một chút","#B4D3F3","#2470C2"],["4b","Xanh vừa","Mặc định","#97C2ED","#2470C2"],["navy","Xanh navy","Nền tối","#0B1D36","#FBBF24"]];
+function mauNay(){return document.documentElement.getAttribute("data-mau")||"4b"}
 function mauDat(id){
-  if(id==="4d")document.documentElement.removeAttribute("data-mau");else document.documentElement.setAttribute("data-mau",id);
-  try{if(id==="4d")localStorage.removeItem(LS_MAU);else localStorage.setItem(LS_MAU,id)}catch(e){}
+  if(id==="4b")document.documentElement.removeAttribute("data-mau");else document.documentElement.setAttribute("data-mau",id);
+  try{if(id==="4b")localStorage.removeItem(LS_MAU);else localStorage.setItem(LS_MAU,id)}catch(e){}
   mauVe();
 }
 function mauVe(){
